@@ -1,0 +1,288 @@
+{
+ "teachers": [
+  {
+   "title": "TS. Nguyễn Minh Thư",
+   "img": "p/t1.jpg",
+   "degree": "TS",
+   "subtitle": "Tiến sĩ Hán ngữ",
+   "role": "Giám đốc học thuật · Tiến sĩ Hán ngữ · 12 năm giảng dạy",
+   "quote": "Mỗi chữ Hán là một bức tranh nhỏ. Hiểu cách chữ được ghép lại, bạn sẽ nhớ lâu hơn học thuộc.",
+   "spec": "HSK 5–6, biên soạn giáo trình chuẩn HSK 3.0",
+   "lead": 1
+  },
+  {
+   "title": "ThS. Trần Hoài An",
+   "img": "p/t2.jpg",
+   "degree": "ThS",
+   "subtitle": "Thạc sĩ Hán ngữ",
+   "role": "",
+   "quote": "",
+   "spec": "Phát âm, thanh điệu · HSK 1–3",
+   "lead": 0
+  },
+  {
+   "title": "ThS. Lê Gia Hân",
+   "img": "p/t3.jpg",
+   "degree": "ThS",
+   "subtitle": "Thạc sĩ Giáo dục Hán ngữ",
+   "role": "",
+   "quote": "",
+   "spec": "Luyện thi HSK 4–5 · HSKK",
+   "lead": 0
+  },
+  {
+   "title": "ThS. Phạm Đức Long",
+   "img": "p/t4.jpg",
+   "degree": "ThS",
+   "subtitle": "Thạc sĩ Ngôn ngữ Trung Quốc",
+   "role": "",
+   "quote": "",
+   "spec": "Tiếng Trung công sở, thương mại",
+   "lead": 0
+  },
+  {
+   "title": "ThS. Vũ Thanh Mai",
+   "img": "p/t5.jpg",
+   "degree": "ThS",
+   "subtitle": "Thạc sĩ Hán ngữ quốc tế",
+   "role": "",
+   "quote": "",
+   "spec": "Tiếng Trung trẻ em",
+   "lead": 0
+  },
+  {
+   "title": "ThS. Đỗ Quang Huy",
+   "img": "p/t6.jpg",
+   "degree": "ThS",
+   "subtitle": "Thạc sĩ Biên – phiên dịch",
+   "role": "",
+   "quote": "",
+   "spec": "Doanh nghiệp, phiên dịch",
+   "lead": 0
+  },
+  {
+   "title": "ThS. Hoàng Ngọc Ánh",
+   "img": "p/t7.jpg",
+   "degree": "ThS",
+   "subtitle": "Thạc sĩ Hán ngữ",
+   "role": "",
+   "quote": "",
+   "spec": "Giao tiếp · HSKK cao cấp",
+   "lead": 0
+  },
+  {
+   "title": "ThS. Bùi Khánh Linh",
+   "img": "p/t8.jpg",
+   "degree": "ThS",
+   "subtitle": "Thạc sĩ Văn học Trung Quốc",
+   "role": "",
+   "quote": "",
+   "spec": "Luyện thi HSK 5–6",
+   "lead": 0
+  }
+ ],
+ "courses": [
+  {
+   "title": "Tiếng Trung trẻ em",
+   "img": "p/kids.jpg",
+   "cats": [
+    "org"
+   ],
+   "han": "儿童",
+   "pinyin": "értóng",
+   "badge": "",
+   "excerpt": "Làm quen tiếng Trung qua trò chơi, bài hát và chữ Hán tượng hình, phù hợp lứa tuổi."
+  },
+  {
+   "title": "Tiếng Trung cho người mới bắt đầu (0 – HSK 6)",
+   "img": "p/g1.jpg",
+   "cats": [
+    "cert"
+   ],
+   "han": "初级",
+   "pinyin": "chūjí",
+   "badge": "Phổ biến",
+   "excerpt": "Dành cho người học từ số 0, tập trung phát âm, từ vựng, ngữ pháp và giao tiếp cơ bản."
+  },
+  {
+   "title": "Luyện thi HSK / HSKK / D4",
+   "img": "p/exam.jpg",
+   "cats": [
+    "cert"
+   ],
+   "han": "考试",
+   "pinyin": "kǎoshì",
+   "badge": "",
+   "excerpt": "Hệ thống kiến thức theo cấp độ, rèn phát âm, phản xạ, nghe hiểu và diễn đạt theo yêu cầu bài thi."
+  },
+  {
+   "title": "Tiếng Trung giao tiếp",
+   "img": "p/g7.jpg",
+   "cats": [
+    "work"
+   ],
+   "han": "口语",
+   "pinyin": "kǒuyǔ",
+   "badge": "",
+   "excerpt": "Tăng cường nghe – nói, luyện phản xạ trong các tình huống thực tế."
+  },
+  {
+   "title": "Tiếng Trung công sở",
+   "img": "p/talk.jpg",
+   "cats": [
+    "work"
+   ],
+   "han": "职场",
+   "pinyin": "zhíchǎng",
+   "badge": "",
+   "excerpt": "Thực hành trao đổi công việc, hội thoại công sở, email và tin nhắn."
+  },
+  {
+   "title": "Tiếng Trung theo nhu cầu",
+   "img": "p/online.jpg",
+   "cats": [
+    "work",
+    "cert"
+   ],
+   "han": "定制",
+   "pinyin": "dìngzhì",
+   "badge": "",
+   "excerpt": "Chương trình linh hoạt cho mục tiêu và kỹ năng riêng, học 1-1, 1-2, 1-3."
+  },
+  {
+   "title": "Tiếng Trung doanh nghiệp",
+   "img": "p/office.jpg",
+   "cats": [
+    "org"
+   ],
+   "han": "企业",
+   "pinyin": "qǐyè",
+   "badge": "",
+   "excerpt": "Đào tạo tại doanh nghiệp, nội dung thiết kế theo ngành nghề và vị trí công việc."
+  },
+  {
+   "title": "Câu lạc bộ tiếng Trung trong trường học",
+   "img": "p/g2.jpg",
+   "cats": [
+    "org"
+   ],
+   "han": "社团",
+   "pinyin": "shètuán",
+   "badge": "",
+   "excerpt": "Câu lạc bộ ngoại khoá cho học sinh, sinh viên, kết hợp ngôn ngữ và văn hoá."
+  }
+ ],
+ "classes": [
+  {
+   "title": "HSK 1 · Lớp K12A",
+   "level": "12",
+   "campus": "cs1",
+   "mode": "offline",
+   "date": "2026-12-02",
+   "time": "T3 – T5 · 18:30–20:30",
+   "seats": 4
+  },
+  {
+   "title": "HSK 1 · Lớp OL12",
+   "level": "12",
+   "campus": "online",
+   "mode": "online",
+   "date": "2026-12-05",
+   "time": "T2 – T4 – T6 · 20:00–21:30",
+   "seats": 6
+  },
+  {
+   "title": "HSK 2 · Lớp K12B",
+   "level": "12",
+   "campus": "cs2",
+   "mode": "offline",
+   "date": "2026-12-09",
+   "time": "T7 – CN · 09:00–11:00",
+   "seats": 3
+  },
+  {
+   "title": "HSK 3 · Lớp K12C",
+   "level": "34",
+   "campus": "cs1",
+   "mode": "offline",
+   "date": "2026-12-07",
+   "time": "T2 – T4 · 18:30–20:30",
+   "seats": 5
+  },
+  {
+   "title": "HSK 4 · Lớp OL34",
+   "level": "34",
+   "campus": "online",
+   "mode": "online",
+   "date": "2026-12-14",
+   "time": "T3 – T5 · 20:00–21:45",
+   "seats": 7
+  },
+  {
+   "title": "HSK 5 · Lớp K12D",
+   "level": "56",
+   "campus": "cs2",
+   "mode": "offline",
+   "date": "2026-12-12",
+   "time": "T7 – CN · 14:00–16:30",
+   "seats": 4
+  },
+  {
+   "title": "HSK 6 · Lớp OL56",
+   "level": "56",
+   "campus": "online",
+   "mode": "online",
+   "date": "2027-01-04",
+   "time": "T2 – T5 · 20:00–22:00",
+   "seats": 6
+  },
+  {
+   "title": "Giao tiếp phản xạ · GT01",
+   "level": "gt",
+   "campus": "cs1",
+   "mode": "offline",
+   "date": "2026-12-03",
+   "time": "T4 – T6 · 18:30–20:00",
+   "seats": 5
+  },
+  {
+   "title": "HSKK trung cấp · KK02",
+   "level": "gt",
+   "campus": "online",
+   "mode": "online",
+   "date": "2026-12-10",
+   "time": "T3 – T5 · 20:00–21:30",
+   "seats": 8
+  }
+ ],
+ "stories": [
+  {
+   "title": "Ngọc Linh",
+   "img": "p/a1.jpg",
+   "quote": "Mình từng sợ thanh điệu nhất. Sau 3 tháng, Coach sửa từng âm nên giờ nói không còn ngại nữa.",
+   "meta": "Giao tiếp · Sinh viên",
+   "score": "HSKK sơ cấp"
+  },
+  {
+   "title": "Minh Quân",
+   "img": "p/a4.jpg",
+   "quote": "Lớp ít người nên lúc nào cũng được nói. Đề luyện bám sát format mới, vào phòng thi không bất ngờ.",
+   "meta": "Luyện thi HSK 4 · Lớp 12",
+   "score": "HSK 4 · 251"
+  },
+  {
+   "title": "Thu Hằng",
+   "img": "p/a3.jpg",
+   "quote": "Học xong khoá công sở, mình tự viết email và nhắn WeChat với đối tác mà không cần nhờ phiên dịch.",
+   "meta": "Tiếng Trung công sở · Kế toán",
+   "score": "Công việc"
+  },
+  {
+   "title": "Bảo Trâm",
+   "img": "p/a2.jpg",
+   "quote": "Coach lên lộ trình HSK 5 rất rõ, tuần nào cũng có bài kiểm tra nhỏ. Mình đạt học bổng sau 14 tháng.",
+   "meta": "Lộ trình HSK 5 · Du học",
+   "score": "Học bổng CSC"
+  }
+ ]
+}

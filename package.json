@@ -1,0 +1,12 @@
+{
+  "name": "tcc-theme",
+  "private": true,
+  "description": "Dev tools for The Chinese Coach WordPress theme (not needed on the server).",
+  "scripts": {
+    "qa": "node .claude/skills/tcc-mobile-qa/scripts/qa.js",
+    "zip": "git archive --format=zip --prefix=tcc/ -o ../tcc-theme.zip HEAD"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

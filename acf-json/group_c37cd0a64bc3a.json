@@ -1,0 +1,66 @@
+{
+    "key": "group_c37cd0a64bc3a",
+    "title": "Lớp học",
+    "fields": [
+        {
+            "key": "field_b50edab856008",
+            "label": "Ngày khai giảng",
+            "name": "class_start_date",
+            "type": "date_picker",
+            "instructions": "",
+            "required": 1,
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "first_day": 1
+        },
+        {
+            "key": "field_1aa8805cb1bf1",
+            "label": "Lịch học",
+            "name": "class_time",
+            "type": "text",
+            "instructions": "VD: T3 – T5 · 18:30–20:30",
+            "required": 1
+        },
+        {
+            "key": "field_53b0d6d976cc7",
+            "label": "Hình thức",
+            "name": "class_mode",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "choices": {
+                "offline": "Offline",
+                "online": "Online"
+            },
+            "default_value": "offline"
+        },
+        {
+            "key": "field_722649b2a5465",
+            "label": "Số chỗ còn",
+            "name": "class_seats",
+            "type": "number",
+            "instructions": "0 = Hết chỗ",
+            "required": 0,
+            "min": 0,
+            "default_value": 6
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "lop_hoc"
+            }
+        ]
+    ],
+    "menu_order": 2,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795525515
+}

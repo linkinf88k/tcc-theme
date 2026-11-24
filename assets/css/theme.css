@@ -1,0 +1,12 @@
+/* WordPress-only additions. Loaded after style.css (the Demo E design, kept unchanged). */
+
+/* Generic content from the editor (pages / posts without a ported template). */
+.tcc-content > * + * { margin-top: 1em; }
+.tcc-content img { max-width: 100%; height: auto; }
+.tcc-content .alignwide { max-width: none; }
+
+/* Admin bar must not cover the sticky header. */
+body.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
+
+/* Notice shown to editors when a section has no data yet. */
+.tcc-empty-note { padding: 1rem 1.25rem; border: 2px dashed var(--violet, #57068C); border-radius: 12px; font-size: 1rem; }

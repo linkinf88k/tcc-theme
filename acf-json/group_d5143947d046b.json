@@ -1,0 +1,80 @@
+{
+    "key": "group_d5143947d046b",
+    "title": "Giáo viên",
+    "fields": [
+        {
+            "key": "field_4679bd59d38dc",
+            "label": "Học vị",
+            "name": "teacher_degree",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "choices": {
+                "TS": "TS",
+                "ThS": "ThS",
+                "CN": "CN"
+            },
+            "default_value": "ThS"
+        },
+        {
+            "key": "field_ac67de9b31bbd",
+            "label": "Chức danh ngắn",
+            "name": "teacher_title",
+            "type": "text",
+            "instructions": "VD: Thạc sĩ Hán ngữ. Hiện dưới tên trên thẻ.",
+            "required": 0
+        },
+        {
+            "key": "field_8802c286178e5",
+            "label": "Chuyên môn",
+            "name": "teacher_spec",
+            "type": "text",
+            "instructions": "VD: Luyện thi HSK 4–5 · HSKK",
+            "required": 0
+        },
+        {
+            "key": "field_2bad64459c67a",
+            "label": "Giáo viên chính (hiện lớn ở trang chủ)",
+            "name": "teacher_is_lead",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_ec66285a31e5b",
+            "label": "Dòng giới thiệu (giáo viên chính)",
+            "name": "teacher_role",
+            "type": "text",
+            "instructions": "VD: Giám đốc học thuật · Tiến sĩ Hán ngữ · 12 năm giảng dạy",
+            "required": 0
+        },
+        {
+            "key": "field_f6313363f72b4",
+            "label": "Câu nói (giáo viên chính)",
+            "name": "teacher_quote",
+            "type": "textarea",
+            "instructions": "Không cần dấu ngoặc kép.",
+            "required": 0,
+            "rows": 2
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "giao_vien"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795525515
+}

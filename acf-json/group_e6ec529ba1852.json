@@ -1,0 +1,43 @@
+{
+    "key": "group_e6ec529ba1852",
+    "title": "Trang chủ: Hero",
+    "fields": [
+        {
+            "key": "field_65b819d15096b",
+            "label": "Tiêu đề hero",
+            "name": "hero_title",
+            "type": "text",
+            "instructions": "Có thể bọc chữ nổi bật bằng <mark class=\"e-hl\">…</mark>",
+            "required": 0,
+            "default_value": "Không đạt mục tiêu, hoàn <mark class=\"e-hl\">100% học phí</mark>"
+        },
+        {
+            "key": "field_4c9bd13c1bff6",
+            "label": "Mô tả ngắn",
+            "name": "hero_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "default_value": "Học tiếng Trung chuẩn HSK 3.0 cùng các Thạc sĩ, Tiến sĩ Hán ngữ."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 4,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795525515
+}

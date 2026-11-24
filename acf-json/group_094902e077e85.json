@@ -1,0 +1,49 @@
+{
+    "key": "group_094902e077e85",
+    "title": "Khóa học",
+    "fields": [
+        {
+            "key": "field_0ec292755571f",
+            "label": "Chữ Hán trên ảnh",
+            "name": "course_han",
+            "type": "text",
+            "instructions": "2 chữ, VD: 初级",
+            "required": 1,
+            "maxlength": 4
+        },
+        {
+            "key": "field_8e802f337e20f",
+            "label": "Pinyin",
+            "name": "course_pinyin",
+            "type": "text",
+            "instructions": "VD: chūjí",
+            "required": 1
+        },
+        {
+            "key": "field_212e11feabbfb",
+            "label": "Nhãn nổi bật",
+            "name": "course_badge",
+            "type": "text",
+            "instructions": "VD: Phổ biến. Để trống nếu không có.",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "khoa_hoc"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795525515
+}

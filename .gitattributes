@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.docx binary
+# Not shipped in the theme zip ("npm run zip")
+design/ export-ignore
+.claude/ export-ignore
+AGENTS.md export-ignore
+CLAUDE.md export-ignore
+package.json export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+.editorconfig export-ignore
+.vscode/ export-ignore
