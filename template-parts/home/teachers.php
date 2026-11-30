@@ -58,7 +58,7 @@ foreach ( $tcc_posts as $tcc_t ) {
     <div class="e-team">
       <?php if ( $tcc_lead_id ) : ?>
       <article class="e-lead">
-        <?php echo tcc_post_image( $tcc_lead_id, 'tcc-portrait', array( 'alt' => sprintf( __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_lead_id ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+        <?php echo tcc_post_image( $tcc_lead_id, 'tcc-portrait', array( 'alt' => sprintf( /* translators: %s: person name. */ __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_lead_id ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         <div>
           <span class="e-deg gold"><?php echo esc_html( tcc_field( 'teacher_degree', $tcc_lead_id ) ); ?></span>
           <h3><?php echo esc_html( get_the_title( $tcc_lead_id ) ); ?></h3>
@@ -75,7 +75,7 @@ foreach ( $tcc_posts as $tcc_t ) {
       <div class="e-rail-wrap">
         <ul class="e-rail" tabindex="0" aria-label="<?php esc_attr_e( 'Giáo viên, cuộn ngang để xem thêm', 'tcc' ); ?>">
           <?php foreach ( $tcc_cards as $tcc_id ) : ?>
-          <li><a class="e-tcard" href="<?php echo esc_url( get_permalink( $tcc_id ) ); ?>"><?php echo tcc_post_image( $tcc_id, 'tcc-portrait', array( 'alt' => sprintf( __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_id ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="e-deg"><?php echo esc_html( tcc_field( 'teacher_degree', $tcc_id ) ); ?></span><b><?php echo esc_html( get_the_title( $tcc_id ) ); ?></b><span><?php echo esc_html( tcc_field( 'teacher_title', $tcc_id ) ); ?></span><small><?php echo esc_html( tcc_field( 'teacher_spec', $tcc_id ) ); ?></small></a></li>
+          <li><a class="e-tcard" href="<?php echo esc_url( get_permalink( $tcc_id ) ); ?>"><?php echo tcc_post_image( $tcc_id, 'tcc-portrait', array( 'alt' => sprintf( /* translators: %s: person name. */ __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_id ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="e-deg"><?php echo esc_html( tcc_field( 'teacher_degree', $tcc_id ) ); ?></span><b><?php echo esc_html( get_the_title( $tcc_id ) ); ?></b><span><?php echo esc_html( tcc_field( 'teacher_title', $tcc_id ) ); ?></span><small><?php echo esc_html( tcc_field( 'teacher_spec', $tcc_id ) ); ?></small></a></li>
           <?php endforeach; ?>
         </ul>
         <div class="e-rail-nav" data-rail-nav>

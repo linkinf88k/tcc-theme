@@ -38,4 +38,3 @@ get_template_part(
 </div></section>
 
 <?php get_template_part( 'template-parts/register' ); ?>
-

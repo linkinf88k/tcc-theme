@@ -72,10 +72,10 @@ add_action(
  * Value from an options page (archive page text).
  *
  * @param string $name Field name.
- * @param mixed  $default Value when empty.
+ * @param mixed  $fallback Value when empty.
  */
-function tcc_opt( $name, $default = '' ) {
-	return tcc_field( $name, 'option', $default );
+function tcc_opt( $name, $fallback = '' ) {
+	return tcc_field( $name, 'option', $fallback );
 }
 
 /**
@@ -102,12 +102,12 @@ function tcc_lines( $text ) {
  * Print paragraphs from a textarea (blank line = new paragraph).
  *
  * @param string $text  Text.
- * @param string $class Optional class for every <p>.
+ * @param string $css_class Optional class for every <p>.
  */
-function tcc_paras( $text, $class = '' ) {
+function tcc_paras( $text, $css_class = '' ) {
 	foreach ( preg_split( '~\R\s*\R~', trim( (string) $text ) ) as $para ) {
 		if ( '' !== trim( $para ) ) {
-			printf( '<p%s>%s</p>', $class ? ' class="' . esc_attr( $class ) . '"' : '', esc_html( trim( $para ) ) );
+			printf( '<p%s>%s</p>', $css_class ? ' class="' . esc_attr( $css_class ) . '"' : '', esc_html( trim( $para ) ) );
 		}
 	}
 }

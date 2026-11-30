@@ -10,6 +10,9 @@ AGENTS.md export-ignore
 CLAUDE.md export-ignore
 PLAN.md export-ignore
 package.json export-ignore
+composer.json export-ignore
+phpcs.xml.dist export-ignore
+.github/ export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
 .editorconfig export-ignore

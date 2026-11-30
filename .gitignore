@@ -1,4 +1,7 @@
 node_modules/
+vendor/
+composer.lock
+phpcs-report.xml
 .DS_Store
 Thumbs.db
 *.log

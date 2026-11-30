@@ -1,0 +1,19 @@
+{
+    "name": "tcc/theme",
+    "description": "Dev tools for The Chinese Coach WordPress theme (not needed on the server).",
+    "type": "wordpress-theme",
+    "license": "proprietary",
+    "require-dev": {
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "wp-coding-standards/wpcs": "^3.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "lint": "phpcs",
+        "fix": "phpcbf"
+    }
+}

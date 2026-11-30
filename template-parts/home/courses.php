@@ -15,7 +15,7 @@ $tcc_c = function ( $key ) {
 };
 
 $tcc_opp_han = array( 1 => '考试', 2 => '留学', 3 => '工作', 4 => '交流' );
-$tcc_opps= array_filter(
+$tcc_opps = array_filter(
 	array_keys( $tcc_opp_han ),
 	function ( $n ) use ( $tcc_c ) {
 		return (bool) $tcc_c( "opp_{$n}_title" );

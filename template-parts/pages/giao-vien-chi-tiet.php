@@ -60,7 +60,7 @@ get_template_part(
 
 <section class="band x-sec"><div class="wrap">
   <div class="x-profile">
-    <div class="x-portrait"><?php if ( $tcc_f( 'teacher_tag' ) ) : ?><span class="x-tag gold"><?php echo esc_html( $tcc_f( 'teacher_tag' ) ); ?></span><?php endif; ?><?php echo tcc_post_image( $tcc_id, 'tcc-portrait', array( 'alt' => sprintf( __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_id ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+    <div class="x-portrait"><?php if ( $tcc_f( 'teacher_tag' ) ) : ?><span class="x-tag gold"><?php echo esc_html( $tcc_f( 'teacher_tag' ) ); ?></span><?php endif; ?><?php echo tcc_post_image( $tcc_id, 'tcc-portrait', array( 'alt' => sprintf( /* translators: %s: person name. */ __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_id ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
     <div class="x-profile-body">
       <span class="x-role"><?php echo esc_html( $tcc_f( 'teacher_role' ) ? $tcc_f( 'teacher_role' ) : $tcc_f( 'teacher_title' ) ); ?></span>
       <h2><?php echo esc_html( $tcc_name ); ?></h2>
@@ -102,7 +102,7 @@ get_template_part(
       <?php endif; ?>
       <?php if ( $tcc_stories ) : ?>
       <div class="x-block">
-        <h2><?php echo esc_html( sprintf( __( 'Học viên nói về %s', 'tcc' ), $tcc_name ) ); ?></h2>
+        <h2><?php echo esc_html( sprintf( /* translators: %s: teacher name. */ __( 'Học viên nói về %s', 'tcc' ), $tcc_name ) ); ?></h2>
         <div class="x-cards two">
           <?php foreach ( $tcc_stories as $tcc_sid ) : ?>
           <div class="x-card"><div class="x-card-body"><p>“<?php echo esc_html( tcc_field( 'story_quote', $tcc_sid ) ); ?>”</p><span class="x-meta"><b><?php echo esc_html( get_the_title( $tcc_sid ) ); ?></b><?php if ( tcc_field( 'story_score', $tcc_sid ) ) : ?> · <?php echo esc_html( tcc_field( 'story_score', $tcc_sid ) ); ?><?php endif; ?></span></div></div>
@@ -118,11 +118,11 @@ get_template_part(
     </div>
     <aside class="x-aside">
       <div class="x-card-cta">
-        <h3><?php echo esc_html( $tcc_f( 'teacher_cta' ) ? $tcc_f( 'teacher_cta' ) : sprintf( __( 'Học cùng %s', 'tcc' ), $tcc_name ) ); ?></h3>
+        <h3><?php echo esc_html( $tcc_f( 'teacher_cta' ) ? $tcc_f( 'teacher_cta' ) : sprintf( /* translators: %s: teacher name. */ __( 'Học cùng %s', 'tcc' ), $tcc_name ) ); ?></h3>
         <?php if ( $tcc_classes ) : ?>
         <ul>
           <?php foreach ( $tcc_classes as $tcc_class ) : ?>
-          <li><?php echo $tcc_check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( get_the_title( $tcc_class ) . ' · ' . sprintf( __( 'khai giảng %s', 'tcc' ), tcc_class_date( $tcc_class->ID ) ) ); ?></li>
+          <li><?php echo $tcc_check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( get_the_title( $tcc_class ) . ' · ' . sprintf( /* translators: %s: start date d/m. */ __( 'khai giảng %s', 'tcc' ), tcc_class_date( $tcc_class->ID ) ) ); ?></li>
           <?php endforeach; ?>
         </ul>
         <?php endif; ?>

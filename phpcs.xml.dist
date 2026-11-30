@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<ruleset name="TCC">
+	<description>Coding standard for The Chinese Coach theme: WordPress-Extra, run by "composer run lint" and the GitHub Action.</description>
+
+	<file>.</file>
+	<exclude-pattern>/design/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/acf-json/*</exclude-pattern>
+	<exclude-pattern>/assets/*</exclude-pattern>
+	<exclude-pattern>/.claude/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress-Extra"/>
+
+	<!-- Security, i18n and prefixes are what matter most: keep them as errors. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array"><element value="tcc"/></property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array"><element value="tcc"/></property>
+		</properties>
+	</rule>
+
+	<!--
+	Template parts keep the Demo E HTML (2-space indents, several tags per line, inline PHP), so the
+	whitespace/layout sniffs would only fight the design markup. AGENTS.md D7: page copy is not wrapped in __().
+	-->
+	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+		<exclude-pattern>/header.php</exclude-pattern>
+		<exclude-pattern>/footer.php</exclude-pattern>
+		<exclude-pattern>/page-templates/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.WhiteSpace.ScopeIndent">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+		<exclude-pattern>/header.php</exclude-pattern>
+		<exclude-pattern>/footer.php</exclude-pattern>
+	</rule>
+	<rule ref="PEAR.Functions.FunctionCallSignature.Indent">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+	</rule>
+	<rule ref="PEAR.Functions.FunctionCallSignature.OpeningIndent">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Arrays.ArrayIndentation">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+		<exclude-pattern>/header.php</exclude-pattern>
+		<exclude-pattern>/footer.php</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.PHP.EmbeddedPhp">
+		<severity>0</severity>
+	</rule>
+	<!-- WordPress template hierarchy needs the post type slug in the file name (archive-giao_vien.php). -->
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<severity>0</severity>
+	</rule>
+	<!-- "tcc" is the project prefix (AGENTS.md); WPCS only warns that it is short. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Generic.Formatting.MultipleStatementAlignment">
+		<severity>0</severity>
+	</rule>
+	<rule ref="WordPress.Arrays.MultipleStatementAlignment">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Universal.WhiteSpace.PrecisionAlignment">
+		<severity>0</severity>
+	</rule>
+	<!-- One-line field definitions (tcc_cf(...), array( 'a' => 1, 'b' => 2 )) read better on one line here. -->
+	<rule ref="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound">
+		<severity>0</severity>
+	</rule>
+	<!-- Short file docblocks are enough for templates. -->
+	<rule ref="Squiz.Commenting.FileComment.Missing">
+		<exclude-pattern>/template-parts/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.InlineComment.InvalidEndChar">
+		<severity>0</severity>
+	</rule>
+</ruleset>

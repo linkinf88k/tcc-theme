@@ -1,0 +1,72 @@
+# Checks for every push and pull request (PLAN.md 4.7).
+# - PHP syntax on the oldest and newest supported PHP.
+# - Coding standard: phpcs with phpcs.xml.dist (WordPress-Extra, template layout sniffs relaxed).
+# - Mobile QA (.claude/skills/tcc-mobile-qa): needs a running WordPress with the demo content, so it is
+#   started by hand (Actions › Checks › Run workflow) with the URL of a staging site.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      qa_url:
+        description: 'Base URL for the mobile QA (e.g. https://staging.example.vn). Empty = skip QA.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: none
+          coverage: none
+      - name: php -l
+        run: |
+          find . -name '*.php' -not -path './design/*' -not -path './vendor/*' -not -path './node_modules/*' -print0 \
+            | xargs -0 -n1 -P4 php -l -n | (! grep -v '^No syntax errors')
+
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: vendor/bin/phpcs --report-full --report-checkstyle=./phpcs-report.xml
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpcs-report
+          path: phpcs-report.xml
+
+  mobile-qa:
+    if: github.event_name == 'workflow_dispatch' && inputs.qa_url != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: QA every page type
+        env:
+          QA_URL: ${{ inputs.qa_url }}
+        run: >
+          npm run qa -- "$QA_URL"
+          / /gioi-thieu/ /lo-trinh/ /khoa-hoc/ /giao-vien/ /lich-khai-giang/ /hoc-vien/ /tai-lieu/ /lien-he/

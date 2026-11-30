@@ -41,7 +41,7 @@ $tcc_cats    = get_categories(
       $tcc_photo   = tcc_post_image( get_the_ID(), 'tcc-card', array( 'loading' => 'lazy' ) );
       $tcc_caption = tcc_field( 'image_caption' );
       ?>
-    <a class="x-card" href="<?php the_permalink(); ?>"><?php if ( $tcc_photo ) : ?><figure class="x-img"><?php echo $tcc_photo; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php if ( $tcc_caption ) : ?><figcaption><?php echo esc_html( $tcc_caption ); ?></figcaption><?php endif; ?></figure><?php endif; ?><div class="x-card-body"><?php if ( $tcc_cat ) : ?><span class="x-tag"><?php echo esc_html( $tcc_cat[0]->name ); ?></span><?php endif; ?><h3><?php the_title(); ?></h3><span class="x-meta"><?php echo esc_html( sprintf( __( '%d phút đọc', 'tcc' ), tcc_read_time( get_the_ID() ) ) ); ?></span></div></a>
+    <a class="x-card" href="<?php the_permalink(); ?>"><?php if ( $tcc_photo ) : ?><figure class="x-img"><?php echo $tcc_photo; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php if ( $tcc_caption ) : ?><figcaption><?php echo esc_html( $tcc_caption ); ?></figcaption><?php endif; ?></figure><?php endif; ?><div class="x-card-body"><?php if ( $tcc_cat ) : ?><span class="x-tag"><?php echo esc_html( $tcc_cat[0]->name ); ?></span><?php endif; ?><h3><?php the_title(); ?></h3><span class="x-meta"><?php echo esc_html( sprintf( /* translators: %d: minutes. */ __( '%d phút đọc', 'tcc' ), tcc_read_time( get_the_ID() ) ) ); ?></span></div></a>
       <?php
     endwhile;
     wp_reset_postdata();
