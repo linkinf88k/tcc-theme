@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
       <blockquote>“Coach không bao giờ để mình học vẹt. Chữ nào khó nhớ thì cô tách ra từng bộ, kể câu chuyện của chữ. Đến giờ mình vẫn nhớ chữ 学 là đứa trẻ dưới mái nhà học bài.”</blockquote>
       <h2>Kết quả</h2>
       <p>Sau 18 tháng, Vy đạt HSK 5 với 268/300 điểm và HSKK trung cấp, đủ điều kiện nộp hồ sơ học bổng. Vy đang chuẩn bị nhập học tại Bắc Kinh.</p>
-      <p class="x-sample">Câu chuyện mẫu để minh hoạ bố cục trang.</p>
+      <?php tcc_sample_note( 'Câu chuyện mẫu để minh hoạ bố cục trang.' ); ?>
     </article>
     <aside class="x-aside">
       <div class="x-card-plain">

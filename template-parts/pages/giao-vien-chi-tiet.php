@@ -52,7 +52,7 @@ defined( 'ABSPATH' ) || exit;
           <div class="x-card"><div class="x-card-body"><p>“Phần nói HSKK mình hay bí ý. Cô cho khung trả lời 3 bước, giờ nói trôi hơn hẳn.”</p><span class="x-meta"><b>Hải Yến</b> · HSKK trung cấp</span></div></div>
         </div>
       </div>
-      <p class="x-sample">Hồ sơ mẫu, sẽ thay bằng thông tin giáo viên đã xác nhận.</p>
+      <?php tcc_sample_note( 'Hồ sơ mẫu, sẽ thay bằng thông tin giáo viên đã xác nhận.' ); ?>
     </div>
     <aside class="x-aside">
       <div class="x-card-cta">

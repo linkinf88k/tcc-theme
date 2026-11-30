@@ -53,7 +53,7 @@ defined( 'ABSPATH' ) || exit;
       </tbody>
     </table>
   </div>
-  <p class="x-sample">Phần này chi tiết cần đợi chốt chương trình học thuật.</p>
+  <?php tcc_sample_note( 'Phần này chi tiết cần đợi chốt chương trình học thuật.' ); ?>
 </div></section>
 
 <section class="band band-deep x-sec"><div class="wrap">

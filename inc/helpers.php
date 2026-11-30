@@ -133,6 +133,26 @@ function tcc_empty_note( $what ) {
 }
 
 /**
+ * "Sample content" reminder (Demo E's .x-sample / .demo-flag notes), shown only to logged-in editors
+ * so visitors never see it. Remove the call once the real content is in.
+ *
+ * @param string $text  Note text.
+ * @param string $class CSS class (x-sample or demo-flag).
+ * @param string $style Optional inline style kept from Demo E.
+ */
+function tcc_sample_note( $text, $class = 'x-sample', $style = '' ) {
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+	printf(
+		'<p class="%s"%s>%s</p>',
+		esc_attr( $class ),
+		$style ? ' style="' . esc_attr( $style ) . '"' : '',
+		esc_html( $text )
+	);
+}
+
+/**
  * Render a static demo port from template-parts/pages/{slug}.php.
  *
  * @param string $slug Demo page name.

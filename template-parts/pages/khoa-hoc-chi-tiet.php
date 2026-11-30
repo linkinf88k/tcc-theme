@@ -95,7 +95,7 @@ defined( 'ABSPATH' ) || exit;
       </div>
     </aside>
   </div>
-  <p class="x-sample">Thông tin khóa học là nội dung mẫu, chờ chốt chương trình học thuật.</p>
+  <?php tcc_sample_note( 'Thông tin khóa học là nội dung mẫu, chờ chốt chương trình học thuật.' ); ?>
 </div></section>
 
 <section class="band band-soft x-sec"><div class="wrap">

@@ -34,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
     <a class="x-card" href="<?php echo esc_url( tcc_url( 'cau-chuyen-hoc-vien' ) ); ?>" data-cat="study"><figure class="x-img"><img src="<?php echo esc_url( tcc_asset( 'img/p/talk.jpg' ) ); ?>" alt=""><figcaption>Ảnh trao đổi sinh viên</figcaption></figure><div class="x-card-body"><span class="x-tag">Du học</span><h3>Trao đổi sinh viên một học kỳ tại Thượng Hải</h3><p>Phương Thảo chuẩn bị HSK 4 và phỏng vấn trong 8 tháng.</p><span class="x-meta">HSK 4 · Trao đổi</span></div></a>
   </div>
   <nav class="x-pager" aria-label="Phân trang"><span aria-current="page">1</span><a href="<?php echo esc_url( tcc_url( 'hoc-vien' ) ); ?>">2</a><a href="<?php echo esc_url( tcc_url( 'hoc-vien' ) ); ?>">3</a><a href="<?php echo esc_url( tcc_url( 'hoc-vien' ) ); ?>" aria-label="Trang sau"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>
-  <p class="x-sample">Câu chuyện và kết quả là nội dung mẫu, sẽ thay bằng dữ liệu thật được học viên đồng ý chia sẻ.</p>
+  <?php tcc_sample_note( 'Câu chuyện và kết quả là nội dung mẫu, sẽ thay bằng dữ liệu thật được học viên đồng ý chia sẻ.' ); ?>
 </div></section>
 
 <section class="band band-soft x-sec" id="cam-nhan"><div class="wrap">

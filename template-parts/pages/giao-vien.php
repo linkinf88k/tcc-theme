@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
       <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="talk"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t7.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Hoàng Ngọc Ánh</h3><span class="x-role">Thạc sĩ Hán ngữ · HSKK cao cấp</span><p>Giao tiếp phản xạ và luyện thi HSKK.</p><div class="x-pills"><span>Giao tiếp</span><span>HSKK</span></div></div></a>
       <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="exam"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t8.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Bùi Khánh Linh</h3><span class="x-role">Thạc sĩ Văn học Trung Quốc</span><p>Đọc hiểu, viết luận cho HSK 5–6.</p><div class="x-pills"><span>HSK 5–6</span><span>Viết</span></div></div></a>
   </div>
-  <p class="x-sample">Hồ sơ giáo viên là thông tin mẫu để minh hoạ bố cục.</p>
+  <?php tcc_sample_note( 'Hồ sơ giáo viên là thông tin mẫu để minh hoạ bố cục.' ); ?>
 </div></section>
 
 <section class="band band-soft x-sec"><div class="wrap">

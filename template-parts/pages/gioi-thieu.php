@@ -105,7 +105,7 @@ defined( 'ABSPATH' ) || exit;
       <article class="win"><span class="win-kicker">Học bổng &amp; du học</span><span class="win-big">CSC <small>· Bắc Kinh</small></span><p>Học viên nhận học bổng sau lộ trình HSK 4–5.</p><span class="ghost" aria-hidden="true">学</span></article>
       <article class="win"><span class="win-kicker">Ứng dụng trong công việc</span><span class="win-big">+1 <small>vị trí mới</small></span><p>Chuyển sang vị trí phiên dịch tại doanh nghiệp FDI.</p><span class="ghost" aria-hidden="true">业</span></article>
     </div>
-    <p class="demo-flag" style="margin-top:1rem">Nội dung mẫu.</p>
+    <?php tcc_sample_note( 'Nội dung mẫu.', 'demo-flag', 'margin-top:1rem' ); ?>
   </div>
 </section>
 

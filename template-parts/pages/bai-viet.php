@@ -47,7 +47,7 @@ defined( 'ABSPATH' ) || exit;
       <h2>Muốn Coach chữa phát âm cho bạn?</h2>
       <p>Buổi học thử miễn phí có phần kiểm tra thanh điệu. Coach ghi âm, chỉ ra lỗi và gợi ý bài luyện riêng.</p>
       <p><a class="btn btn-violet" href="#dang-ky">Đăng ký học thử miễn phí</a></p>
-      <p class="x-sample">Bài viết mẫu. Chữ Hán và pinyin cần bộ phận học thuật kiểm tra trước khi đăng.</p>
+      <?php tcc_sample_note( 'Bài viết mẫu. Chữ Hán và pinyin cần bộ phận học thuật kiểm tra trước khi đăng.' ); ?>
     </article>
     <aside class="x-aside">
       <div class="x-card-plain x-toc"><h3>Trong bài này</h3><ol><li><a href="#loi-1">Đọc thanh 3 như thanh hỏi</a></li><li><a href="#loi-2">Thanh 4 không dứt khoát</a></li><li><a href="#loi-3">Quên biến điệu của 不 và 一</a></li></ol></div>
