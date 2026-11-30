@@ -12,12 +12,19 @@
 defined( 'ABSPATH' ) || exit;
 
 $tcc_limit  = isset( $args['limit'] ) ? (int) $args['limit'] : -1;
+// Tabs: the 4 trinh_do terms (slugs fixed, tab ids t-12…). Label = term name, short mobile label = term description.
 $tcc_levels = array(
 	'12' => array( 'HSK 1–2', '' ),
 	'34' => array( 'HSK 3–4', '' ),
 	'56' => array( 'HSK 5–6', '' ),
-	'gt' => array( 'Giao tiếp – HSKK', 'Giao tiếp' ), // [long label, short label on mobile].
+	'gt' => array( 'Giao tiếp – HSKK', 'Giao tiếp' ), // Fallback [long label, short label on mobile].
 );
+foreach ( array_keys( $tcc_levels ) as $tcc_slug ) {
+	$tcc_term = get_term_by( 'slug', (string) $tcc_slug, 'trinh_do' );
+	if ( $tcc_term ) {
+		$tcc_levels[ $tcc_slug ] = array( $tcc_term->name, wp_strip_all_tags( $tcc_term->description ) );
+	}
+}
 $tcc_campuses = get_terms(
 	array(
 		'taxonomy'   => 'co_so',

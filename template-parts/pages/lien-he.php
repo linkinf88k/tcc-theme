@@ -1,6 +1,7 @@
 <?php
 /**
- * lien-he
+ * Liên hệ page (template "TCC: Liên hệ"). Channels: Customizer "Thông tin liên hệ"; campuses: co_so terms;
+ * hero, section titles and FAQ: SCF groups "Đầu trang (trang TCC)" + "Trang Liên hệ".
  * Static port of design/demo-e/lien-he.html. Replace hard-coded content with
  * fields/loops section by section (skill: tcc-port-section).
  *
@@ -9,7 +10,24 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<section class="page-hero"><div class="wrap ph-grid"><div class="ph-copy"><p class="crumbs"><a href="<?php echo esc_url( tcc_url( 'index' ) ); ?>">Trang chủ</a> / <span aria-current="page">Liên hệ</span></p><p class="e-ph-tag"><span class="e-tag"><b lang="zh">联系</b>liánxì</span></p><h1>Liên hệ The Chinese Coach</h1><p>Ghé cơ sở gần bạn, gọi hotline hoặc để lại thông tin. Đội ngũ tư vấn sẽ liên hệ để hỗ trợ xác định trình độ và chọn khóa học phù hợp.</p></div><div class="ph-word" aria-hidden="true"><div class="ph-cells"><div class="tzg"><span>联</span></div><div class="tzg fill-gold"><span>系</span></div></div><span class="py">liánxì</span><span class="vi">Liên hệ</span></div></div></section>
+<?php
+$tcc_page = get_queried_object_id();
+$tcc_f    = function ( $key ) use ( $tcc_page ) {
+	return tcc_field( $key, $tcc_page );
+};
+$tcc_faq  = tcc_rows( 'contact_faq', $tcc_page );
+get_template_part(
+	'template-parts/page-hero',
+	null,
+	array(
+		'current' => get_the_title( $tcc_page ),
+		'tag'     => array( '联系', 'liánxì' ),
+		'title'   => $tcc_f( 'hero_title' ) ? $tcc_f( 'hero_title' ) : get_the_title( $tcc_page ),
+		'lead'    => $tcc_f( 'hero_lead' ),
+		'word'    => array( $tcc_f( 'hero_han' ), $tcc_f( 'hero_pinyin' ), $tcc_f( 'hero_vi' ) ),
+	)
+);
+?>
 
 <section class="band x-sec"><div class="wrap">
   <div class="x-channels">
@@ -29,7 +47,9 @@ defined( 'ABSPATH' ) || exit;
 </div></section>
 
 <section class="band band-soft x-sec"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Hệ thống cơ sở</p><h2>Học tại cơ sở hoặc học online</h2></div>
+  <?php if ( $tcc_f( 'contact_campus_title' ) ) : ?>
+  <div class="sec-head"><?php if ( $tcc_f( 'contact_campus_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( $tcc_f( 'contact_campus_eyebrow' ) ); ?></p><?php endif; ?><h2><?php echo esc_html( $tcc_f( 'contact_campus_title' ) ); ?></h2></div>
+  <?php endif; ?>
   <div class="x-campuses">
     <?php
     // Campuses: co_so terms (Lịch khai giảng › Cơ sở), see inc/contact.php. Layout fixed per type (offline / online).
@@ -55,13 +75,16 @@ defined( 'ABSPATH' ) || exit;
 <?php get_template_part( 'template-parts/register' ); ?>
 
 
+<?php if ( $tcc_faq ) : ?>
 <section class="band x-sec" id="chinh-sach"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Chính sách</p><h2>Câu hỏi thường gặp về học phí và cam kết</h2></div>
+  <?php if ( $tcc_f( 'contact_faq_title' ) ) : ?>
+  <div class="sec-head"><?php if ( $tcc_f( 'contact_faq_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( $tcc_f( 'contact_faq_eyebrow' ) ); ?></p><?php endif; ?><h2><?php echo esc_html( $tcc_f( 'contact_faq_title' ) ); ?></h2></div>
+  <?php endif; ?>
   <div class="x-acc faq">
-    <details><summary>Cam kết hoàn học phí áp dụng như thế nào?</summary><div class="body"><p>Không đạt mục tiêu, hoàn 100% học phí. Mục tiêu được ghi rõ khi bạn đăng ký khóa học.</p></div></details>
-    <details><summary>Tôi có được học thử trước khi đóng học phí?</summary><div class="body"><p>Có. Bạn được kiểm tra trình độ và học thử một buổi miễn phí.</p></div></details>
-    <details><summary>Có thể chuyển lớp hoặc bảo lưu không?</summary><div class="body"><p>Bạn có thể chuyển lớp cùng trình độ hoặc bảo lưu theo quy định của trung tâm. Tư vấn viên sẽ hướng dẫn chi tiết.</p></div></details>
-    <details><summary>Thông tin cá nhân của tôi được dùng vào việc gì?</summary><div class="body"><p>Thông tin chỉ dùng để tư vấn và chăm sóc học tập, không chia sẻ cho bên thứ ba.</p></div></details>
+    <?php foreach ( $tcc_faq as $tcc_row ) : ?>
+    <details><summary><?php echo esc_html( $tcc_row['question'] ); ?></summary><div class="body"><p><?php echo esc_html( $tcc_row['answer'] ); ?></p></div></details>
+    <?php endforeach; ?>
   </div>
   <?php tcc_sample_note( 'Điều kiện hoàn học phí đang chờ chốt bằng văn bản theo brand guideline.' ); ?>
 </div></section>
+<?php endif; ?>
