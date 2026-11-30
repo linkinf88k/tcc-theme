@@ -13,13 +13,12 @@ defined( 'ABSPATH' ) || exit;
 $tcc_f = function ( $key ) {
 	return tcc_mod( 'footer', $key );
 };
-$tcc_svg        = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
 $tcc_icons      = array(
-	'facebook'  => $tcc_svg . '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.6-1.5H17V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9v2.2H8.5v3H11V21"/></svg>',
-	'tiktok'    => $tcc_svg . '<path d="M14 3.5v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.5 2.6 2.4 4.3 5 4.5"/></svg>',
-	'zalo'      => $tcc_svg . '<rect x="3" y="4" width="18" height="16" rx="5"/><path d="M8 9.5h5l-5 5h5M15.5 9.5v5"/></svg>',
-	'messenger' => $tcc_svg . '<path d="M12 3.5c-4.8 0-8.5 3.5-8.5 8 0 2.5 1.2 4.7 3 6.2V21l3-1.6c.8.2 1.6.3 2.5.3 4.8 0 8.5-3.5 8.5-8s-3.7-8.2-8.5-8.2z"/><path d="M7.5 13.5l3-3 2.5 2 3.5-3"/></svg>',
-	'folder'    => $tcc_svg . '<path d="M3 6.5h6l2 2.5h10v10H3z"/></svg>',
+	'facebook'  => tcc_icon( 'facebook' ),
+	'tiktok'    => tcc_icon( 'tiktok' ),
+	'zalo'      => tcc_icon( 'zalo' ),
+	'messenger' => tcc_icon( 'messenger' ),
+	'folder'    => tcc_icon( 'folder' ),
 );
 $tcc_comm_icons = array( 1 => $tcc_icons['facebook'], 2 => $tcc_icons['zalo'], 3 => $tcc_icons['folder'] );
 $tcc_socials    = array_filter(
@@ -109,7 +108,7 @@ $tcc_has_float = $tcc_phone || tcc_contact( 'zalo_url' ) || tcc_contact( 'messen
 <?php if ( $tcc_has_float ) : ?>
 <div class="float-contact" aria-label="Liên hệ nhanh">
   <?php if ( $tcc_phone ) : ?>
-  <a class="call" href="<?php echo esc_url( tcc_tel( $tcc_phone ) ); ?>" aria-label="<?php echo esc_attr( 'Gọi hotline ' . $tcc_phone ); ?>"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></a>
+  <a class="call" href="<?php echo esc_url( tcc_tel( $tcc_phone ) ); ?>" aria-label="<?php echo esc_attr( 'Gọi hotline ' . $tcc_phone ); ?>"><?php echo tcc_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
   <?php endif; ?>
   <?php if ( tcc_contact( 'zalo_url' ) ) : ?>
   <a href="<?php echo esc_url( tcc_contact( 'zalo_url' ) ); ?>" aria-label="Chat Zalo"><?php echo $tcc_icons['zalo']; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></a>

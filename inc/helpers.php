@@ -105,9 +105,9 @@ function tcc_url( $page ) {
  *
  * @param string   $name    Field name (snake_case, see AGENTS.md).
  * @param int|null $post_id Post ID, defaults to the current post.
- * @param mixed    $default Value when the field is empty.
+ * @param mixed    $fallback Value when the field is empty.
  */
-function tcc_field( $name, $post_id = null, $default = '' ) {
+function tcc_field( $name, $post_id = null, $fallback = '' ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	if ( function_exists( 'get_field' ) ) {
 		$value = get_field( $name, $post_id );
@@ -116,7 +116,7 @@ function tcc_field( $name, $post_id = null, $default = '' ) {
 	} else {
 		$value = get_post_meta( $post_id, $name, true );
 	}
-	return ( '' === $value || null === $value || false === $value ) ? $default : $value;
+	return ( '' === $value || null === $value || false === $value ) ? $fallback : $value;
 }
 
 /**
@@ -138,17 +138,38 @@ function tcc_post_image( $post_id, $size = 'tcc-card', $attr = array() ) {
 }
 
 /**
- * Inline SVG icon from the Demo E set.
+ * Inline SVG icon from the Demo E set (24×24, stroke 1.8, decorative: aria-hidden).
+ * Every icon in the theme comes from here; add new ones to this list instead of pasting SVG into templates.
  *
  * @param string $name Icon name.
  */
 function tcc_icon( $name ) {
 	$paths = array(
-		'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
-		'clock' => '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-		'pin'   => '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
-		'check' => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-		'prev'  => '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+		// Arrows and UI.
+		'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'prev'      => '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+		'check'     => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+		'menu'      => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+		'close'     => '<path d="M6 6l12 12M18 6L6 18"/>',
+		'play'      => '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+		// Contact and social.
+		'phone'     => '<path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>',
+		'mail'      => '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/>',
+		'zalo'      => '<rect x="3" y="4" width="18" height="16" rx="5"/><path d="M8 9.5h5l-5 5h5M15.5 9.5v5"/>',
+		'messenger' => '<path d="M12 3.5c-4.8 0-8.5 3.5-8.5 8 0 2.5 1.2 4.7 3 6.2V21l3-1.6c.8.2 1.6.3 2.5.3 4.8 0 8.5-3.5 8.5-8s-3.7-8.2-8.5-8.2z"/><path d="M7.5 13.5l3-3 2.5 2 3.5-3"/>',
+		'facebook'  => '<path d="M14 21v-7.5h2.6l.4-3H14V8.7c0-.9.3-1.5 1.6-1.5H17V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9v2.2H8.5v3H11V21"/>',
+		'tiktok'    => '<path d="M14 3.5v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3.5c.5 2.6 2.4 4.3 5 4.5"/>',
+		'pin'       => '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+		'clock'     => '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+		// Content.
+		'folder'    => '<path d="M3 6.5h6l2 2.5h10v10H3z"/>',
+		'medal'     => '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>',
+		'coach'     => '<circle cx="12" cy="7" r="3.5"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/><path d="M17 4.5l3-1.5v4"/>',
+		'book'      => '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>',
+		'audio'     => '<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+		'chat'      => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+		'chart'     => '<path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/>',
+		'target'    => '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
 		return '';
@@ -165,13 +186,12 @@ function tcc_empty_note( $what ) {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		return;
 	}
-	printf(
-		'<p class="tcc-empty-note">%s <a href="%s">%s</a></p>',
-		/* translators: %s: content type */
-		esc_html( sprintf( __( 'Chưa có %s.', 'tcc' ), $what ) ),
-		esc_url( admin_url( 'themes.php?page=tcc-demo' ) ),
-		esc_html__( 'Nhập dữ liệu mẫu', 'tcc' )
-	);
+	/* translators: %s: content type */
+	$text = esc_html( sprintf( __( 'Chưa có %s.', 'tcc' ), $what ) );
+	if ( function_exists( 'tcc_demo_allowed' ) && tcc_demo_allowed() ) {
+		$text .= sprintf( ' <a href="%s">%s</a>', esc_url( admin_url( 'themes.php?page=tcc-demo' ) ), esc_html__( 'Nhập dữ liệu mẫu', 'tcc' ) );
+	}
+	echo '<p class="tcc-empty-note">' . $text . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
 }
 
 /**
@@ -179,16 +199,16 @@ function tcc_empty_note( $what ) {
  * so visitors never see it. Remove the call once the real content is in.
  *
  * @param string $text  Note text.
- * @param string $class CSS class (x-sample or demo-flag).
+ * @param string $css_class CSS class (x-sample or demo-flag).
  * @param string $style Optional inline style kept from Demo E.
  */
-function tcc_sample_note( $text, $class = 'x-sample', $style = '' ) {
+function tcc_sample_note( $text, $css_class = 'x-sample', $style = '' ) {
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		return;
 	}
 	printf(
 		'<p class="%s"%s>%s</p>',
-		esc_attr( $class ),
+		esc_attr( $css_class ),
 		$style ? ' style="' . esc_attr( $style ) . '"' : '',
 		esc_html( $text )
 	);

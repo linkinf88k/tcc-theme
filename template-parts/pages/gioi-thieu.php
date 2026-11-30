@@ -67,7 +67,7 @@ $tcc_rows = function ( $key ) use ( $tcc_page ) {
       <?php if ( $tcc_f( 'about_s3_intro' ) ) : ?><p><?php echo esc_html( $tcc_f( 'about_s3_intro' ) ); ?></p><?php endif; ?>
     </div>
     <?php if ( $tcc_rows( 'about_s3_cols' ) ) : ?>
-    <div class="split" style="align-items:start">
+    <div class="split is-top">
       <?php foreach ( $tcc_rows( 'about_s3_cols' ) as $tcc_row ) : ?>
       <div class="prose">
         <h3><?php echo esc_html( $tcc_row['title'] ); ?></h3>
@@ -77,7 +77,7 @@ $tcc_rows = function ( $key ) use ( $tcc_page ) {
     </div>
     <?php endif; ?>
     <?php if ( $tcc_rows( 'about_s3_pains' ) ) : ?>
-    <div class="pain band-soft" style="padding:1rem;border-radius:4px">
+    <div class="pain band-soft is-boxed">
       <?php foreach ( $tcc_rows( 'about_s3_pains' ) as $tcc_row ) : ?>
       <div><span class="han"><?php echo esc_html( $tcc_row['han'] ); ?></span><b><?php echo esc_html( $tcc_row['title'] ); ?></b><span><?php echo esc_html( $tcc_row['text'] ); ?></span></div>
       <?php endforeach; ?>
@@ -115,7 +115,7 @@ $tcc_rows = function ( $key ) use ( $tcc_page ) {
       <?php if ( $tcc_f( 'about_s5_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( $tcc_f( 'about_s5_eyebrow' ) ); ?></p><?php endif; ?>
       <h2 id="s5-title"><?php echo esc_html( $tcc_f( 'about_s5_title' ) ); ?></h2>
     </div>
-    <div class="wins" style="margin-bottom:0">
+    <div class="wins is-flush">
       <?php foreach ( $tcc_rows( 'about_wins' ) as $tcc_row ) : ?>
       <article class="win"><?php if ( $tcc_row['kicker'] ) : ?><span class="win-kicker"><?php echo esc_html( $tcc_row['kicker'] ); ?></span><?php endif; ?><span class="win-big"><?php echo esc_html( $tcc_row['big'] ); ?><?php if ( $tcc_row['small'] ) : ?> <small><?php echo esc_html( $tcc_row['small'] ); ?></small><?php endif; ?></span><?php if ( $tcc_row['text'] ) : ?><p><?php echo esc_html( $tcc_row['text'] ); ?></p><?php endif; ?><?php if ( $tcc_row['ghost'] ) : ?><span class="ghost" aria-hidden="true"><?php echo esc_html( $tcc_row['ghost'] ); ?></span><?php endif; ?></article>
       <?php endforeach; ?>

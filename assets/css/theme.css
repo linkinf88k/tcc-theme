@@ -41,3 +41,15 @@ body.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
 
 /* Schedule: full class (0 seats) keeps the "Đăng ký" label but cannot be clicked (PLAN.md D6, cards/class.php). */
 .e-class .btn.is-full { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+/* Layout variants that were inline style="" in the page templates (PLAN.md 4.8). Specificity beats style.css media queries, as the inline styles did. */
+.x-facts.x-facts-2 { grid-template-columns: 1fr 1fr; }
+.x-facts.x-facts-2x2 > div:nth-child(2) { border-right: 0; }
+.x-facts.x-facts-2x2 > div:nth-child(3) { border-bottom: 0; }
+.x-facts.x-facts-2x2 > div:nth-child(4) { border: 0; }
+.x-info.is-flush { margin-top: 0; }
+.wins.is-flush { margin-bottom: 0; }
+.split.is-top { align-items: start; }
+.pain.is-boxed { padding: 1rem; border-radius: 4px; }
+.x-person.is-row { flex-direction: row; max-width: 560px; }
+.x-person.is-row .x-portrait { width: 140px; flex: none; aspect-ratio: auto; }

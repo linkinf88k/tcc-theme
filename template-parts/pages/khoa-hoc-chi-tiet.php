@@ -99,8 +99,8 @@ get_template_part(
       <?php if ( $tcc_teacher && 'publish' === get_post_status( $tcc_teacher ) ) : ?>
       <div class="x-block">
         <h2><?php esc_html_e( 'Giáo viên phụ trách', 'tcc' ); ?></h2>
-        <a class="x-person" href="<?php echo esc_url( get_permalink( $tcc_teacher ) ); ?>" style="flex-direction:row;max-width:560px">
-          <div class="x-portrait" style="width:140px;flex:none;aspect-ratio:auto"><?php echo tcc_post_image( $tcc_teacher, 'tcc-portrait', array( 'alt' => sprintf( __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_teacher ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+        <a class="x-person is-row" href="<?php echo esc_url( get_permalink( $tcc_teacher ) ); ?>">
+          <div class="x-portrait"><?php echo tcc_post_image( $tcc_teacher, 'tcc-portrait', array( 'alt' => sprintf( /* translators: %s: person name. */ __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_teacher ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
           <div class="x-card-body"><h3><?php echo esc_html( get_the_title( $tcc_teacher ) ); ?></h3><span class="x-role"><?php echo esc_html( tcc_field( 'teacher_title', $tcc_teacher ) ); ?></span><?php if ( has_excerpt( $tcc_teacher ) ) : ?><p><?php echo esc_html( get_the_excerpt( $tcc_teacher ) ); ?></p><?php endif; ?><span class="link-arrow"><?php esc_html_e( 'Xem hồ sơ', 'tcc' ); ?> <?php echo $tcc_arrow; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div>
         </a>
       </div>
@@ -127,7 +127,7 @@ get_template_part(
     <aside class="x-aside">
       <div class="x-card-cta">
         <?php if ( $tcc_next ) : ?>
-        <span class="x-tag gold"><?php echo esc_html( sprintf( __( 'Khai giảng %s', 'tcc' ), $tcc_next ) ); ?></span>
+        <span class="x-tag gold"><?php echo esc_html( sprintf( /* translators: %s: start date d/m. */ __( 'Khai giảng %s', 'tcc' ), $tcc_next ) ); ?></span>
         <?php endif; ?>
         <h3><?php echo esc_html( get_the_title( $tcc_id ) ); ?></h3>
         <?php if ( $tcc_f( 'course_price' ) ) : ?>

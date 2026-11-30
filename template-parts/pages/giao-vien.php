@@ -53,7 +53,7 @@ get_template_part(
       $tcc_cats  = get_the_terms( get_the_ID(), 'chuyen_mon' );
       $tcc_pills = array_slice( tcc_lines( tcc_field( 'teacher_pills' ) ), 0, 2 );
       ?>
-      <a class="x-person" href="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( is_array( $tcc_cats ) ? implode( ' ', wp_list_pluck( $tcc_cats, 'slug' ) ) : '' ); ?>"><div class="x-portrait"><?php if ( tcc_field( 'teacher_tag' ) ) : ?><span class="x-tag gold"><?php echo esc_html( tcc_field( 'teacher_tag' ) ); ?></span><?php endif; ?><?php echo tcc_post_image( get_the_ID(), 'tcc-portrait', array( 'alt' => sprintf( __( 'Ảnh %s', 'tcc' ), get_the_title() ), 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div><div class="x-card-body"><h3><?php the_title(); ?></h3><?php if ( tcc_field( 'teacher_title' ) ) : ?><span class="x-role"><?php echo esc_html( tcc_field( 'teacher_title' ) ); ?></span><?php endif; ?><?php if ( has_excerpt() ) : ?><p><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?><?php if ( $tcc_pills ) : ?><div class="x-pills"><?php foreach ( $tcc_pills as $tcc_pill ) : ?><span><?php echo esc_html( $tcc_pill ); ?></span><?php endforeach; ?></div><?php endif; ?></div></a>
+      <a class="x-person" href="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( is_array( $tcc_cats ) ? implode( ' ', wp_list_pluck( $tcc_cats, 'slug' ) ) : '' ); ?>"><div class="x-portrait"><?php if ( tcc_field( 'teacher_tag' ) ) : ?><span class="x-tag gold"><?php echo esc_html( tcc_field( 'teacher_tag' ) ); ?></span><?php endif; ?><?php echo tcc_post_image( get_the_ID(), 'tcc-portrait', array( 'alt' => sprintf( /* translators: %s: person name. */ __( 'Ảnh %s', 'tcc' ), get_the_title() ), 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div><div class="x-card-body"><h3><?php the_title(); ?></h3><?php if ( tcc_field( 'teacher_title' ) ) : ?><span class="x-role"><?php echo esc_html( tcc_field( 'teacher_title' ) ); ?></span><?php endif; ?><?php if ( has_excerpt() ) : ?><p><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?><?php if ( $tcc_pills ) : ?><div class="x-pills"><?php foreach ( $tcc_pills as $tcc_pill ) : ?><span><?php echo esc_html( $tcc_pill ); ?></span><?php endforeach; ?></div><?php endif; ?></div></a>
     <?php endwhile; ?>
   </div>
   <?php tcc_sample_note( 'Hồ sơ giáo viên là thông tin mẫu để minh hoạ bố cục.' ); ?>
@@ -64,7 +64,7 @@ get_template_part(
   <?php if ( tcc_opt( 'gv_criteria_heading' ) ) : ?>
   <div class="sec-head"><?php if ( tcc_opt( 'gv_criteria_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( tcc_opt( 'gv_criteria_eyebrow' ) ); ?></p><?php endif; ?><h2><?php echo esc_html( tcc_opt( 'gv_criteria_heading' ) ); ?></h2></div>
   <?php endif; ?>
-  <div class="x-info" style="margin-top:0">
+  <div class="x-info is-flush">
     <?php foreach ( $tcc_criteria as $tcc_row ) : ?>
     <div><b><?php echo esc_html( $tcc_row['title'] ); ?></b><span><?php echo esc_html( $tcc_row['text'] ); ?></span></div>
     <?php endforeach; ?>

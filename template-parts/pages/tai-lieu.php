@@ -26,12 +26,11 @@ $tcc_query  = new WP_Query(
 	)
 );
 $tcc_files  = tcc_rows( 'docs_files', $tcc_page );
-$tcc_svg    = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
 $tcc_icons  = array(
-	'book'  => $tcc_svg . '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>',
-	'medal' => $tcc_svg . '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/></svg>',
-	'audio' => $tcc_svg . '<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
-	'chat'  => $tcc_svg . '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+	'book'  => tcc_icon( 'book' ),
+	'medal' => tcc_icon( 'medal' ),
+	'audio' => tcc_icon( 'audio' ),
+	'chat'  => tcc_icon( 'chat' ),
 );
 
 get_template_part(
@@ -56,7 +55,7 @@ get_template_part(
     ?>
   <a class="x-feature" href="<?php echo esc_url( get_permalink( $tcc_feat ) ); ?>">
     <?php if ( $tcc_photo ) : ?><figure class="x-img"><?php echo $tcc_photo; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php if ( $tcc_caption ) : ?><figcaption><?php echo esc_html( $tcc_caption ); ?></figcaption><?php endif; ?></figure><?php endif; ?>
-    <div class="x-card-body"><span class="x-tag gold"><?php esc_html_e( 'Bài nổi bật', 'tcc' ); ?></span><h3><?php echo esc_html( get_the_title( $tcc_feat ) ); ?></h3><?php if ( has_excerpt( $tcc_feat ) ) : ?><p><?php echo esc_html( get_the_excerpt( $tcc_feat ) ); ?></p><?php endif; ?><span class="x-meta"><?php echo esc_html( ( $tcc_cat ? $tcc_cat[0]->name . ' · ' : '' ) . sprintf( __( '%d phút đọc', 'tcc' ), tcc_read_time( $tcc_feat ) ) ); ?></span><span class="link-arrow"><?php esc_html_e( 'Đọc bài viết', 'tcc' ); ?> <?php echo tcc_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div>
+    <div class="x-card-body"><span class="x-tag gold"><?php esc_html_e( 'Bài nổi bật', 'tcc' ); ?></span><h3><?php echo esc_html( get_the_title( $tcc_feat ) ); ?></h3><?php if ( has_excerpt( $tcc_feat ) ) : ?><p><?php echo esc_html( get_the_excerpt( $tcc_feat ) ); ?></p><?php endif; ?><span class="x-meta"><?php echo esc_html( ( $tcc_cat ? $tcc_cat[0]->name . ' · ' : '' ) . sprintf( /* translators: %d: minutes. */ __( '%d phút đọc', 'tcc' ), tcc_read_time( $tcc_feat ) ) ); ?></span><span class="link-arrow"><?php esc_html_e( 'Đọc bài viết', 'tcc' ); ?> <?php echo tcc_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div>
   </a>
   <?php endif; ?>
   <?php get_template_part( 'template-parts/posts-board', null, array( 'query' => $tcc_query ) ); ?>

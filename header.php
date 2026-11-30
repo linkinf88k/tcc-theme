@@ -41,7 +41,7 @@ if ( $tcc_promo_title || $tcc_promo_text ) :
     </nav>
     <a class="btn btn-gold btn-sm header-cta" href="<?php echo esc_url( tcc_mod( 'header', 'cta_url' ) ); ?>"><?php echo esc_html( tcc_mod( 'header', 'cta_text' ) ); ?></a>
     <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="<?php esc_attr_e( 'Mở menu', 'tcc' ); ?>" data-label-close="<?php esc_attr_e( 'Đóng menu', 'tcc' ); ?>">
-      <span class="ico-open"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="ico-close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <span class="ico-open"><?php echo tcc_icon( 'menu' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span class="ico-close"><?php echo tcc_icon( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
     </button>
   </div>
 </header>

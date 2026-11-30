@@ -66,13 +66,10 @@ get_template_part(
       <?php if ( $tcc_facts ) : ?>
       <div class="x-card-plain">
         <h3><?php esc_html_e( 'Kết quả', 'tcc' ); ?></h3>
-        <dl class="x-facts" style="grid-template-columns:1fr 1fr">
-          <?php
-          // 2×2 grid: drop the inner borders like Demo E (only for exactly 4 facts).
-          $tcc_borders = 4 === count( $tcc_facts ) ? array( '', 'border-right:0', 'border-bottom:0', 'border:0' ) : array();
-          foreach ( $tcc_facts as $tcc_i => $tcc_row ) :
-            ?>
-          <div<?php echo ! empty( $tcc_borders[ $tcc_i ] ) ? ' style="' . esc_attr( $tcc_borders[ $tcc_i ] ) . '"' : ''; ?>><dt><?php echo esc_html( $tcc_row['label'] ); ?></dt><dd><?php echo esc_html( $tcc_row['value'] ); ?></dd></div>
+        <dl class="x-facts x-facts-2<?php echo 4 === count( $tcc_facts ) ? ' x-facts-2x2' : ''; ?>">
+          <?php // 2×2 grid; .x-facts-2x2 drops the inner borders like Demo E (only for exactly 4 facts, theme.css). ?>
+          <?php foreach ( $tcc_facts as $tcc_row ) : ?>
+          <div><dt><?php echo esc_html( $tcc_row['label'] ); ?></dt><dd><?php echo esc_html( $tcc_row['value'] ); ?></dd></div>
           <?php endforeach; ?>
         </dl>
       </div>
