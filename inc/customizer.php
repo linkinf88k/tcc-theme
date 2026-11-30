@@ -361,6 +361,9 @@ function tcc_customizer_sections() {
 			'topbar_link_url'  => tcc_cf( __( 'Thanh ưu đãi: liên kết', 'tcc' ), 'url', 'lich-khai-giang', false, array( 'description' => __( 'Để trống sẽ dẫn tới trang Lịch khai giảng.', 'tcc' ) ) ),
 			'cta_text'         => tcc_cf( __( 'Nút đầu trang (vàng): chữ', 'tcc' ), 'text', 'Đăng ký học thử miễn phí', true ),
 			'cta_url'          => tcc_cf( __( 'Nút đầu trang: liên kết', 'tcc' ), 'url', '#dang-ky', false, array( 'description' => __( 'Mặc định #dang-ky (form đăng ký cuối trang).', 'tcc' ) ) ),
+			'mega_title'       => tcc_cf( __( 'Menu Khóa học, khối bên phải: tiêu đề', 'tcc' ), 'text', 'Chưa biết chọn khóa nào?', false, array( 'description' => __( 'Các khóa trong menu: sửa từng khóa học › tab "Menu Khóa học".', 'tcc' ) ) ),
+			'mega_text'        => tcc_cf( __( 'Menu Khóa học, khối bên phải: mô tả', 'tcc' ), 'textarea', 'Buổi học thử có bài kiểm tra trình độ 15 phút, Coach gợi ý lộ trình cho bạn.' ),
+			'mega_all'         => tcc_cf( __( 'Menu Khóa học: chữ liên kết "tất cả"', 'tcc' ), 'text', 'Xem tất cả khóa học', true ),
 		),
 	);
 

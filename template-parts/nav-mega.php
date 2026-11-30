@@ -1,26 +1,47 @@
 <?php
 /**
  * Mega menu panel for the "Khóa học" item (menu item CSS class: has-mega).
+ * Items: courses with "Hiện trong menu" ticked (course_in_menu, max 6, course order); if none is ticked,
+ * the first 6 courses. Side box text: Customizer "Đầu trang (mọi trang)".
  *
  * @package tcc
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$tcc_base  = array(
+	'post_type'      => 'khoa_hoc',
+	'posts_per_page' => 6,
+	'orderby'        => 'menu_order date',
+	'order'          => 'ASC',
+);
+$tcc_items = get_posts(
+	array_merge(
+		$tcc_base,
+		array(
+			'meta_key'   => 'course_in_menu', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value' => '1', // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	)
+);
+if ( ! $tcc_items ) {
+	$tcc_items = get_posts( $tcc_base );
+}
 ?>
 <div class="sub mega">
             <ul class="mega-grid">
-              <li><a class="mega-item" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><img src="<?php echo esc_url( tcc_asset( 'img/p/write.jpg' ) ); ?>" alt=""><span><b>Người mới bắt đầu</b><small>Từ số 0 đến HSK 6</small></span></a></li>
-              <li><a class="mega-item" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><img src="<?php echo esc_url( tcc_asset( 'img/p/exam.jpg' ) ); ?>" alt=""><span><b>Luyện thi HSK – HSKK – D4</b><small>Đề sát format HSK 3.0</small></span></a></li>
-              <li><a class="mega-item" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><img src="<?php echo esc_url( tcc_asset( 'img/p/talk.jpg' ) ); ?>" alt=""><span><b>Tiếng Trung giao tiếp</b><small>Phản xạ qua tình huống thật</small></span></a></li>
-              <li><a class="mega-item" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><img src="<?php echo esc_url( tcc_asset( 'img/p/office.jpg' ) ); ?>" alt=""><span><b>Tiếng Trung công sở</b><small>Email, WeChat, họp với đối tác</small></span></a></li>
-              <li><a class="mega-item" href="<?php echo esc_url( tcc_url( 'khoa-hoc' ) ); ?>"><img src="<?php echo esc_url( tcc_asset( 'img/p/kids.jpg' ) ); ?>" alt=""><span><b>Trẻ em</b><small>Học qua trò chơi, bài hát</small></span></a></li>
-              <li><a class="mega-item" href="<?php echo esc_url( tcc_url( 'khoa-hoc' ) ); ?>"><img src="<?php echo esc_url( tcc_asset( 'img/p/online.jpg' ) ); ?>" alt=""><span><b>Học online 1-1</b><small>Lịch linh hoạt theo bạn</small></span></a></li>
+              <?php
+              foreach ( $tcc_items as $tcc_course ) :
+                $tcc_title = tcc_field( 'course_menu_title', $tcc_course->ID );
+                ?>
+              <li><a class="mega-item" href="<?php echo esc_url( get_permalink( $tcc_course ) ); ?>"><?php echo tcc_post_image( $tcc_course->ID, 'tcc-card', array( 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><b><?php echo esc_html( $tcc_title ? $tcc_title : get_the_title( $tcc_course ) ); ?></b><?php if ( tcc_field( 'course_menu_line', $tcc_course->ID ) ) : ?><small><?php echo esc_html( tcc_field( 'course_menu_line', $tcc_course->ID ) ); ?></small><?php endif; ?></span></a></li>
+              <?php endforeach; ?>
             </ul>
             <div class="mega-cta">
               <p class="han" aria-hidden="true">学</p>
-              <b>Chưa biết chọn khóa nào?</b>
-              <span>Buổi học thử có bài kiểm tra trình độ 15 phút, Coach gợi ý lộ trình cho bạn.</span>
-              <a class="btn btn-gold btn-sm" href="#dang-ky">Đăng ký học thử miễn phí</a>
-              <a class="mega-all" href="<?php echo esc_url( tcc_url( 'khoa-hoc' ) ); ?>">Xem tất cả khóa học <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <?php if ( tcc_mod( 'header', 'mega_title' ) ) : ?><b><?php echo esc_html( tcc_mod( 'header', 'mega_title' ) ); ?></b><?php endif; ?>
+              <?php if ( tcc_mod( 'header', 'mega_text' ) ) : ?><span><?php echo esc_html( tcc_mod( 'header', 'mega_text' ) ); ?></span><?php endif; ?>
+              <a class="btn btn-gold btn-sm" href="#dang-ky"><?php esc_html_e( 'Đăng ký học thử miễn phí', 'tcc' ); ?></a>
+              <a class="mega-all" href="<?php echo esc_url( tcc_url( 'khoa-hoc' ) ); ?>"><?php echo esc_html( tcc_mod( 'header', 'mega_all' ) ); ?> <?php echo tcc_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
             </div>
           </div>
