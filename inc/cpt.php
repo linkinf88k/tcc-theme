@@ -59,12 +59,58 @@ function tcc_register_types() {
 				'hierarchical'      => true,
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
-				'rewrite'           => array( 'slug' => $slug ),
+				// No public term pages: the terms only feed filters and tabs (PLAN.md 1.4, thin pages).
+				'publicly_queryable' => false,
+				'show_in_nav_menus' => false,
+				'rewrite'           => false,
 			)
 		);
 	}
 }
 add_action( 'init', 'tcc_register_types' );
+
+// A class has no page of its own: send /lop-hoc/<slug>/ to the schedule (301).
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_singular( 'lop_hoc' ) ) {
+			wp_safe_redirect( tcc_url( 'lich-khai-giang' ), 301 );
+			exit;
+		}
+	}
+);
+
+// Keep classes out of the WordPress sitemap (taxonomies above drop out by themselves).
+add_filter(
+	'wp_sitemaps_post_types',
+	function ( $types ) {
+		unset( $types['lop_hoc'] );
+		return $types;
+	}
+);
+
+// No author sitemap: it only lists admin usernames, there are no author pages worth indexing.
+add_filter(
+	'wp_sitemaps_add_provider',
+	function ( $provider, $name ) {
+		return 'users' === $name ? false : $provider;
+	},
+	10,
+	2
+);
+
+// Rebuild rewrite rules once after an update that changes post types or taxonomies (bump the number).
+add_action(
+	'init',
+	function () {
+		$version = '2';
+		if ( get_option( 'tcc_rewrite_version' ) !== $version ) {
+			flush_rewrite_rules( false );
+			update_option( 'tcc_rewrite_version', $version, true );
+		}
+	},
+	99
+);
 
 add_action(
 	'after_switch_theme',
