@@ -1,111 +1,188 @@
 <?php
 /**
- * khoa-hoc-chi-tiet
- * Static port of design/demo-e/khoa-hoc-chi-tiet.html. Replace hard-coded content with
- * fields/loops section by section (skill: tcc-port-section).
+ * Course detail (single khoa_hoc). Fields: SCF group "Khóa học: trang chi tiết & menu" (course_*).
+ * Next classes: lop_hoc whose "Khóa học" (class_course) is this course. Empty blocks are hidden.
  *
  * @package tcc
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$tcc_id      = get_queried_object_id();
+$tcc_f       = function ( $key ) use ( $tcc_id ) {
+	return tcc_field( $key, $tcc_id );
+};
+$tcc_check   = tcc_icon( 'check' );
+$tcc_arrow   = tcc_icon( 'arrow' );
+$tcc_facts   = tcc_rows( 'course_facts', $tcc_id );
+$tcc_modules = tcc_rows( 'course_modules', $tcc_id );
+$tcc_faq     = tcc_rows( 'course_faq', $tcc_id );
+$tcc_teacher = (int) $tcc_f( 'course_teacher' );
+$tcc_classes = tcc_upcoming_classes( array( $tcc_id ), 3 );
+$tcc_next    = $tcc_classes ? tcc_class_date( $tcc_classes[0]->ID ) : '';
+$tcc_groups  = get_the_terms( $tcc_id, 'nhom_khoa_hoc' );
+$tcc_groups  = is_array( $tcc_groups ) ? $tcc_groups : array();
+$tcc_related = $tcc_groups ? get_posts(
+	array(
+		'post_type'      => 'khoa_hoc',
+		'posts_per_page' => 3,
+		'post__not_in'   => array( $tcc_id ),
+		'orderby'        => 'menu_order date',
+		'order'          => 'ASC',
+		'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+			array(
+				'taxonomy' => 'nhom_khoa_hoc',
+				'terms'    => wp_list_pluck( $tcc_groups, 'term_id' ),
+			),
+		),
+	)
+) : array();
+
+get_template_part(
+	'template-parts/page-hero',
+	null,
+	array(
+		'crumbs'  => array( array( __( 'Khóa học', 'tcc' ), tcc_url( 'khoa-hoc' ) ) ),
+		'current' => get_the_title( $tcc_id ),
+		'tag'     => array( '课程', 'kèchéng' ),
+		'title'   => get_the_title( $tcc_id ),
+		'lead'    => $tcc_f( 'course_intro' ) ? $tcc_f( 'course_intro' ) : get_the_excerpt( $tcc_id ),
+		'word'    => array( $tcc_f( 'course_han' ), $tcc_f( 'course_pinyin' ), $tcc_f( 'course_vi' ) ),
+	)
+);
 ?>
-<section class="page-hero"><div class="wrap ph-grid"><div class="ph-copy"><p class="crumbs"><a href="<?php echo esc_url( tcc_url( 'index' ) ); ?>">Trang chủ</a> / <a href="<?php echo esc_url( tcc_url( 'khoa-hoc' ) ); ?>">Khóa học</a> / <span aria-current="page">Luyện thi HSK 3–4</span></p><p class="e-ph-tag"><span class="e-tag"><b lang="zh">课程</b>kèchéng</span></p><h1>Luyện thi HSK 3–4</h1><p>Hệ thống kiến thức theo cấp độ, rèn phát âm, phản xạ, nghe hiểu và diễn đạt theo yêu cầu bài thi. Dành cho bạn đã có nền tảng HSK 2 và cần chứng chỉ để du học, xét tuyển hoặc đi làm.</p></div><div class="ph-word" aria-hidden="true"><div class="ph-cells"><div class="tzg"><span>考</span></div><div class="tzg fill-gold"><span>试</span></div></div><span class="py">kǎoshì</span><span class="vi">Kỳ thi</span></div></div></section>
 
 <section class="band x-sec"><div class="wrap">
   <div class="x-layout">
     <div class="x-main">
+      <?php if ( $tcc_facts ) : ?>
       <dl class="x-facts">
-        <div><dt>Đầu vào</dt><dd>HSK 2 hoặc tương đương</dd></div>
-        <div><dt>Đầu ra cam kết</dt><dd>HSK 4 · từ 210 điểm</dd></div>
-        <div><dt>Thời lượng</dt><dd>6 tháng · 48 buổi</dd></div>
-        <div><dt>Mỗi buổi</dt><dd>2 giờ</dd></div>
-        <div><dt>Sĩ số</dt><dd>6 – 10 học viên</dd></div>
-        <div><dt>Hình thức</dt><dd>Offline &amp; Online</dd></div>
+        <?php foreach ( $tcc_facts as $tcc_row ) : ?>
+        <div><dt><?php echo esc_html( $tcc_row['label'] ); ?></dt><dd><?php echo esc_html( $tcc_row['value'] ); ?></dd></div>
+        <?php endforeach; ?>
       </dl>
+      <?php endif; ?>
 
+      <?php if ( tcc_lines( $tcc_f( 'course_outcomes' ) ) ) : ?>
       <div class="x-block">
-        <h2>Bạn sẽ đạt được gì</h2>
+        <h2><?php esc_html_e( 'Bạn sẽ đạt được gì', 'tcc' ); ?></h2>
         <ul class="x-checks">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nắm vững từ vựng và ngữ pháp trọng tâm HSK 3–4 theo khung HSK 3.0</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Đọc hiểu đoạn văn, thông báo, email ngắn bằng tiếng Trung</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nghe hiểu hội thoại tốc độ thường, bắt ý chính và chi tiết</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Viết câu, đoạn văn đúng cấu trúc theo yêu cầu đề thi</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Chiến lược làm bài và quản lý thời gian cho từng phần thi</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Thi thử định kỳ, nhận bảng điểm và nhận xét chi tiết</span></li>
+          <?php foreach ( tcc_lines( $tcc_f( 'course_outcomes' ) ) as $tcc_line ) : ?>
+          <li><?php echo $tcc_check; // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $tcc_line ); ?></span></li>
+          <?php endforeach; ?>
         </ul>
       </div>
+      <?php endif; ?>
 
+      <?php if ( $tcc_modules ) : ?>
       <div class="x-block">
-        <h2>Nội dung chương trình</h2>
+        <h2><?php esc_html_e( 'Nội dung chương trình', 'tcc' ); ?></h2>
         <div class="x-acc">
-          <details open><summary><span class="n">01</span>Củng cố nền tảng HSK 2<span class="sr-only">Mở</span></summary><div class="body"><p>8 buổi · Rà soát phát âm, thanh điệu và cấu trúc câu cơ bản.</p><ul><li>Kiểm tra đầu vào, xác định lỗ hổng kiến thức</li><li>Biến điệu thanh 3, 不 và 一</li><li>Trật tự câu, trợ từ 了, 过, 着</li></ul></div></details>
-          <details><summary><span class="n">02</span>Từ vựng và ngữ pháp HSK 3</summary><div class="body"><p>12 buổi · Chủ đề đời sống, học tập, công việc.</p><ul><li>Câu so sánh, bổ ngữ kết quả, bổ ngữ xu hướng</li><li>Câu chữ 把 và câu bị động 被</li><li>Thi thử HSK 3 giữa khóa</li></ul></div></details>
-          <details><summary><span class="n">03</span>Mở rộng lên HSK 4</summary><div class="body"><p>16 buổi · Đọc hiểu đoạn văn dài, diễn đạt ý kiến.</p><ul><li>Liên từ và câu phức</li><li>Luyện nghe hội thoại dài, ghi chú ý chính</li><li>Viết đoạn văn theo tranh và từ gợi ý</li></ul></div></details>
-          <details><summary><span class="n">04</span>Luyện đề và chiến lược thi</summary><div class="body"><p>12 buổi · Đề thi thử theo định dạng mới nhất.</p><ul><li>3 bài thi thử có chấm điểm</li><li>Chữa đề theo từng kỹ năng</li><li>Tư vấn đăng ký thi và hồ sơ</li></ul></div></details>
+          <?php foreach ( $tcc_modules as $tcc_i => $tcc_mod_row ) : ?>
+          <details<?php echo 0 === $tcc_i ? ' open' : ''; ?>><summary><span class="n"><?php echo esc_html( sprintf( '%02d', $tcc_i + 1 ) ); ?></span><?php echo esc_html( $tcc_mod_row['title'] ); ?></summary><div class="body"><?php if ( $tcc_mod_row['meta'] ) : ?><p><?php echo esc_html( $tcc_mod_row['meta'] ); ?></p><?php endif; ?><?php if ( tcc_lines( $tcc_mod_row['items'] ) ) : ?><ul><?php foreach ( tcc_lines( $tcc_mod_row['items'] ) as $tcc_line ) : ?><li><?php echo esc_html( $tcc_line ); ?></li><?php endforeach; ?></ul><?php endif; ?></div></details>
+          <?php endforeach; ?>
         </div>
       </div>
+      <?php endif; ?>
 
+      <?php if ( tcc_lines( $tcc_f( 'course_audience' ) ) ) : ?>
       <div class="x-block">
-        <h2>Khóa học này dành cho</h2>
+        <h2><?php esc_html_e( 'Khóa học này dành cho', 'tcc' ); ?></h2>
         <ul class="x-checks one">
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Học sinh THPT cần HSK để xét tuyển đại học hoặc du học</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sinh viên chuẩn bị hồ sơ học bổng du học Trung Quốc</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Người đi làm cần chứng chỉ để ứng tuyển, thăng tiến</span></li>
+          <?php foreach ( tcc_lines( $tcc_f( 'course_audience' ) ) as $tcc_line ) : ?>
+          <li><?php echo $tcc_check; // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $tcc_line ); ?></span></li>
+          <?php endforeach; ?>
         </ul>
       </div>
+      <?php endif; ?>
 
+      <?php if ( $tcc_teacher && 'publish' === get_post_status( $tcc_teacher ) ) : ?>
       <div class="x-block">
-        <h2>Giáo viên phụ trách</h2>
-        <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" style="flex-direction:row;max-width:560px">
-          <div class="x-portrait" style="width:140px;flex:none;aspect-ratio:auto"><img src="<?php echo esc_url( tcc_asset( 'img/p/t3.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div>
-          <div class="x-card-body"><h3>ThS. Lê Gia Hân</h3><span class="x-role">Thạc sĩ Giáo dục Hán ngữ</span><p>Chuyên luyện thi HSK 4–5 và HSKK trung cấp.</p><span class="link-arrow">Xem hồ sơ <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <h2><?php esc_html_e( 'Giáo viên phụ trách', 'tcc' ); ?></h2>
+        <a class="x-person" href="<?php echo esc_url( get_permalink( $tcc_teacher ) ); ?>" style="flex-direction:row;max-width:560px">
+          <div class="x-portrait" style="width:140px;flex:none;aspect-ratio:auto"><?php echo tcc_post_image( $tcc_teacher, 'tcc-portrait', array( 'alt' => sprintf( __( 'Ảnh %s', 'tcc' ), get_the_title( $tcc_teacher ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+          <div class="x-card-body"><h3><?php echo esc_html( get_the_title( $tcc_teacher ) ); ?></h3><span class="x-role"><?php echo esc_html( tcc_field( 'teacher_title', $tcc_teacher ) ); ?></span><?php if ( has_excerpt( $tcc_teacher ) ) : ?><p><?php echo esc_html( get_the_excerpt( $tcc_teacher ) ); ?></p><?php endif; ?><span class="link-arrow"><?php esc_html_e( 'Xem hồ sơ', 'tcc' ); ?> <?php echo $tcc_arrow; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div>
         </a>
       </div>
+      <?php endif; ?>
 
+      <?php if ( $tcc_faq ) : ?>
       <div class="x-block">
-        <h2>Câu hỏi thường gặp</h2>
+        <h2><?php esc_html_e( 'Câu hỏi thường gặp', 'tcc' ); ?></h2>
         <div class="x-acc faq">
-          <details><summary>Tôi chưa biết mình đang ở trình độ nào?</summary><div class="body"><p>Bạn làm bài kiểm tra đầu vào 15 phút miễn phí. Coach sẽ đọc kết quả và gợi ý lớp phù hợp.</p></div></details>
-          <details><summary>Nếu không đạt mục tiêu thì sao?</summary><div class="body"><p>Không đạt mục tiêu, hoàn 100% học phí.</p></div></details>
-          <details><summary>Nghỉ một buổi có được học bù không?</summary><div class="body"><p>Có. Bạn học bù ở lớp cùng trình độ hoặc xem lại bài giảng và làm bài tập với trợ giảng.</p></div></details>
-          <details><summary>Học online có khác học tại lớp không?</summary><div class="body"><p>Cùng giáo trình, cùng sĩ số nhỏ, cùng cam kết. Lớp online học qua Zoom, có tài liệu và bài tập trên hệ thống.</p></div></details>
+          <?php foreach ( $tcc_faq as $tcc_row ) : ?>
+          <details><summary><?php echo esc_html( $tcc_row['question'] ); ?></summary><div class="body"><p><?php echo esc_html( $tcc_row['answer'] ); ?></p></div></details>
+          <?php endforeach; ?>
         </div>
       </div>
+      <?php endif; ?>
+
+      <?php
+      if ( ! $tcc_facts && ! $tcc_modules && ! tcc_lines( $tcc_f( 'course_outcomes' ) ) ) {
+        tcc_empty_note( __( 'nội dung chi tiết (sửa khóa học › Khóa học: trang chi tiết)', 'tcc' ) );
+      }
+      ?>
     </div>
 
     <aside class="x-aside">
       <div class="x-card-cta">
-        <span class="x-tag gold">Khai giảng 07/12</span>
-        <h3>Luyện thi HSK 3–4</h3>
-        <p class="price">Liên hệ<small>Ưu đãi học phí khi đăng ký trước 01/12</small></p>
+        <?php if ( $tcc_next ) : ?>
+        <span class="x-tag gold"><?php echo esc_html( sprintf( __( 'Khai giảng %s', 'tcc' ), $tcc_next ) ); ?></span>
+        <?php endif; ?>
+        <h3><?php echo esc_html( get_the_title( $tcc_id ) ); ?></h3>
+        <?php if ( $tcc_f( 'course_price' ) ) : ?>
+        <p class="price"><?php echo esc_html( $tcc_f( 'course_price' ) ); ?><?php if ( $tcc_f( 'course_price_note' ) ) : ?><small><?php echo esc_html( $tcc_f( 'course_price_note' ) ); ?></small><?php endif; ?></p>
+        <?php endif; ?>
+        <?php if ( tcc_lines( $tcc_f( 'course_ticks' ) ) ) : ?>
         <ul>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Kiểm tra trình độ miễn phí</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tài liệu và đề thi thử</li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Hoàn 100% học phí nếu không đạt</li>
+          <?php foreach ( tcc_lines( $tcc_f( 'course_ticks' ) ) as $tcc_line ) : ?>
+          <li><?php echo $tcc_check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $tcc_line ); ?></li>
+          <?php endforeach; ?>
         </ul>
-        <a class="btn btn-gold" href="#dang-ky">Đăng ký học thử miễn phí</a>
+        <?php endif; ?>
+        <a class="btn btn-gold" href="#dang-ky"><?php esc_html_e( 'Đăng ký học thử miễn phí', 'tcc' ); ?></a>
       </div>
       <div class="x-card-plain">
-        <h3>Lớp sắp khai giảng</h3>
+        <h3><?php esc_html_e( 'Lớp sắp khai giảng', 'tcc' ); ?></h3>
+        <?php if ( $tcc_classes ) : ?>
         <ul>
-          <li><b>07/12</b> · HSK 3 · T2 – T4 · Cơ sở 1</li>
-          <li><b>14/12</b> · HSK 4 · T3 – T5 · Online</li>
+          <?php
+          foreach ( $tcc_classes as $tcc_class ) :
+            $tcc_campus = get_the_terms( $tcc_class->ID, 'co_so' );
+            ?>
+          <li><b><?php echo esc_html( tcc_class_date( $tcc_class->ID ) ); ?></b> · <?php echo esc_html( get_the_title( $tcc_class ) ); ?><?php echo is_array( $tcc_campus ) ? ' · ' . esc_html( $tcc_campus[0]->name ) : ''; ?></li>
+          <?php endforeach; ?>
         </ul>
-        <a class="link-arrow" href="<?php echo esc_url( tcc_url( 'lich-khai-giang' ) ); ?>">Xem toàn bộ lịch <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <?php else : ?>
+        <p><?php esc_html_e( 'Lớp mới sẽ được cập nhật sớm. Để lại thông tin để Coach báo lịch.', 'tcc' ); ?></p>
+        <?php endif; ?>
+        <a class="link-arrow" href="<?php echo esc_url( tcc_url( 'lich-khai-giang' ) ); ?>"><?php esc_html_e( 'Xem toàn bộ lịch', 'tcc' ); ?> <?php echo $tcc_arrow; // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
       </div>
     </aside>
   </div>
-  <?php tcc_sample_note( 'Thông tin khóa học là nội dung mẫu, chờ chốt chương trình học thuật.' ); ?>
+  <?php
+  if ( get_post_meta( $tcc_id, '_tcc_demo_img', true ) ) {
+    tcc_sample_note( 'Thông tin khóa học là nội dung mẫu, chờ chốt chương trình học thuật.' );
+  }
+  ?>
 </div></section>
 
+<?php if ( $tcc_related ) : ?>
 <section class="band band-soft x-sec"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Khóa học liên quan</p><h2>Có thể bạn quan tâm</h2></div>
+  <div class="sec-head"><p class="eyebrow"><?php esc_html_e( 'Khóa học liên quan', 'tcc' ); ?></p><h2><?php esc_html_e( 'Có thể bạn quan tâm', 'tcc' ); ?></h2></div>
   <div class="x-cards">
-    <a class="x-card" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><div class="x-card-body"><span class="x-tag">HSK 1–2</span><h3>Tiếng Trung cho người mới bắt đầu</h3><p>Dành cho người học từ số 0, tập trung phát âm, từ vựng, ngữ pháp và giao tiếp cơ bản.</p></div></a>
-    <a class="x-card" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><div class="x-card-body"><span class="x-tag">HSKK</span><h3>Luyện thi HSKK trung cấp</h3><p>Rèn phát âm, phản xạ, nghe hiểu và diễn đạt theo yêu cầu bài thi nói.</p></div></a>
-    <a class="x-card" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><div class="x-card-body"><span class="x-tag">HSK 5–6</span><h3>Luyện thi HSK 5–6</h3><p>Ngôn ngữ chuyên sâu cho học thuật và công việc, luyện đề cường độ cao.</p></div></a>
+    <?php
+    foreach ( $tcc_related as $tcc_course ) :
+      $tcc_level = tcc_field( 'course_level', $tcc_course->ID );
+      if ( ! $tcc_level ) {
+        $tcc_terms = get_the_terms( $tcc_course->ID, 'nhom_khoa_hoc' );
+        $tcc_level = is_array( $tcc_terms ) ? $tcc_terms[0]->name : '';
+      }
+      ?>
+    <a class="x-card" href="<?php echo esc_url( get_permalink( $tcc_course ) ); ?>"><div class="x-card-body"><?php if ( $tcc_level ) : ?><span class="x-tag"><?php echo esc_html( $tcc_level ); ?></span><?php endif; ?><h3><?php echo esc_html( get_the_title( $tcc_course ) ); ?></h3><p><?php echo esc_html( get_the_excerpt( $tcc_course ) ); ?></p></div></a>
+    <?php endforeach; ?>
   </div>
 </div></section>
+<?php endif; ?>
 
 <?php get_template_part( 'template-parts/register' ); ?>
-

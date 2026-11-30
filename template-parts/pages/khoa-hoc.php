@@ -1,46 +1,63 @@
 <?php
 /**
- * khoa-hoc
- * Static port of design/demo-e/khoa-hoc.html. Replace hard-coded content with
- * fields/loops section by section (skill: tcc-port-section).
+ * Course list (archive of khoa_hoc, /khoa-hoc/).
+ * Courses: post type khoa_hoc (cards/course.php). Page text: Khóa học › Trang danh sách (SCF options, kh_* fields).
+ * Chips: same labels as the homepage (Customizer "Trang chủ: Khóa học").
  *
  * @package tcc
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$tcc_count = (int) $GLOBALS['wp_query']->post_count;
+$tcc_goals = tcc_rows( 'kh_goals', 'option' );
+
+get_template_part(
+	'template-parts/page-hero',
+	null,
+	array(
+		'current' => __( 'Khóa học', 'tcc' ),
+		'tag'     => array( '课程', 'kèchéng' ),
+		'title'   => tcc_opt( 'kh_hero_title', __( 'Khóa học', 'tcc' ) ),
+		'lead'    => tcc_opt( 'kh_hero_lead' ),
+		'word'    => array( tcc_opt( 'kh_hero_han' ), tcc_opt( 'kh_hero_pinyin' ), tcc_opt( 'kh_hero_vi' ) ),
+	)
+);
 ?>
-<section class="page-hero"><div class="wrap ph-grid"><div class="ph-copy"><p class="crumbs"><a href="<?php echo esc_url( tcc_url( 'index' ) ); ?>">Trang chủ</a> / <span aria-current="page">Khóa học</span></p><p class="e-ph-tag"><span class="e-tag"><b lang="zh">课程</b>kèchéng</span></p><h1>Khóa học phù hợp, chinh phục đúng mục tiêu</h1><p>Từ xây dựng nền tảng đến luyện thi chứng chỉ và ứng dụng tiếng Trung trong thực tế, hãy lựa chọn chương trình tương ứng với nhu cầu của bạn.</p></div><div class="ph-word" aria-hidden="true"><div class="ph-cells"><div class="tzg"><span>课</span></div><div class="tzg fill-gold"><span>程</span></div></div><span class="py">kèchéng</span><span class="vi">Khóa học</span></div></div></section>
 
 <section class="band x-sec"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Tất cả khóa học</p><h2>8 chương trình cho từng mục tiêu</h2><p>Mỗi khóa học có giáo trình theo chuẩn HSK 3.0, sĩ số nhỏ và cam kết đầu ra. Không đạt mục tiêu, hoàn 100% học phí.</p></div>
-  <div class="e-filter" data-chips="course-list" role="group" aria-label="Lọc khóa học">
-        <button type="button" data-chip="all" aria-pressed="true">Tất cả</button>
-        <button type="button" data-chip="cert" aria-pressed="false">Nền tảng &amp; chứng chỉ</button>
-        <button type="button" data-chip="work" aria-pressed="false">Giao tiếp &amp; công việc</button>
-        <button type="button" data-chip="org" aria-pressed="false"><span class="e-long">Trẻ em, doanh nghiệp, trường học</span><span class="e-short" aria-hidden="true">Trẻ em &amp; tổ chức</span></button>
-      </div>
+  <div class="sec-head"><?php if ( tcc_opt( 'kh_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( tcc_opt( 'kh_eyebrow' ) ); ?></p><?php endif; ?><?php if ( tcc_opt( 'kh_title' ) ) : ?><h2><?php echo esc_html( str_replace( '{count}', (string) $tcc_count, tcc_opt( 'kh_title' ) ) ); ?></h2><?php endif; ?><?php if ( tcc_opt( 'kh_intro' ) ) : ?><p><?php echo esc_html( tcc_opt( 'kh_intro' ) ); ?></p><?php endif; ?></div>
+  <?php get_template_part( 'template-parts/course-chips' ); ?>
       <div class="e-courses" id="course-list">
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="org"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/kids.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>儿</span></div><div class="e-tzg"><span>童</span></div></div><span class="py">értóng</span></div></div><div><h3>Tiếng Trung trẻ em</h3><p>Làm quen tiếng Trung qua trò chơi, bài hát và chữ Hán tượng hình, phù hợp lứa tuổi.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="cert"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/g1.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>初</span></div><div class="e-tzg"><span>级</span></div></div><span class="py">chūjí</span></div></div><div><h3>Tiếng Trung cho người mới bắt đầu (0 – HSK 6)<span class="e-pill">Phổ biến</span></h3><p>Dành cho người học từ số 0, tập trung phát âm, từ vựng, ngữ pháp và giao tiếp cơ bản.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="cert"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/exam.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>考</span></div><div class="e-tzg"><span>试</span></div></div><span class="py">kǎoshì</span></div></div><div><h3>Luyện thi HSK / HSKK / D4</h3><p>Hệ thống kiến thức theo cấp độ, rèn phát âm, phản xạ, nghe hiểu và diễn đạt theo yêu cầu bài thi.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="work"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/g7.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>口</span></div><div class="e-tzg"><span>语</span></div></div><span class="py">kǒuyǔ</span></div></div><div><h3>Tiếng Trung giao tiếp</h3><p>Tăng cường nghe – nói, luyện phản xạ trong các tình huống thực tế.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="work"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/talk.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>职</span></div><div class="e-tzg"><span>场</span></div></div><span class="py">zhíchǎng</span></div></div><div><h3>Tiếng Trung công sở</h3><p>Thực hành trao đổi công việc, hội thoại công sở, email và tin nhắn.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="work cert"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/online.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>定</span></div><div class="e-tzg"><span>制</span></div></div><span class="py">dìngzhì</span></div></div><div><h3>Tiếng Trung theo nhu cầu</h3><p>Chương trình linh hoạt cho mục tiêu và kỹ năng riêng, học 1-1, 1-2, 1-3.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="org"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/office.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>企</span></div><div class="e-tzg"><span>业</span></div></div><span class="py">qǐyè</span></div></div><div><h3>Tiếng Trung doanh nghiệp</h3><p>Đào tạo tại doanh nghiệp, nội dung thiết kế theo ngành nghề và vị trí công việc.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="e-course" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>" data-cat="org"><div class="e-thumb"><img src="<?php echo esc_url( tcc_asset( 'img/p/g2.jpg' ) ); ?>" alt="" loading="lazy"><div class="e-face"><div class="e-cells"><div class="e-tzg"><span>社</span></div><div class="e-tzg"><span>团</span></div></div><span class="py">shètuán</span></div></div><div><h3>Câu lạc bộ tiếng Trung trong trường học</h3><p>Câu lạc bộ ngoại khoá cho học sinh, sinh viên, kết hợp ngôn ngữ và văn hoá.</p></div><span class="e-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <?php
+        if ( ! have_posts() ) {
+          tcc_empty_note( __( 'khóa học', 'tcc' ) );
+        }
+        while ( have_posts() ) :
+          the_post();
+          get_template_part( 'template-parts/cards/course' );
+        endwhile;
+        ?>
       </div>
 
 </div></section>
 
+<?php if ( $tcc_goals || tcc_opt( 'kh_btn1_text' ) || tcc_opt( 'kh_btn2_text' ) ) : ?>
 <section class="band band-soft x-sec"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Chưa biết chọn khóa nào?</p><h2>Chọn theo mục tiêu của bạn</h2></div>
+  <?php if ( tcc_opt( 'kh_goals_heading' ) ) : ?>
+  <div class="sec-head"><?php if ( tcc_opt( 'kh_goals_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( tcc_opt( 'kh_goals_eyebrow' ) ); ?></p><?php endif; ?><h2><?php echo esc_html( tcc_opt( 'kh_goals_heading' ) ); ?></h2></div>
+  <?php endif; ?>
+  <?php if ( $tcc_goals ) : ?>
   <div class="x-cards">
-    <a class="x-card" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><div class="x-card-body"><span class="x-tag">Mới bắt đầu</span><h3>Bạn chưa biết gì về tiếng Trung</h3><p>Bắt đầu với khóa người mới: Pinyin, thanh điệu và những câu giao tiếp quen thuộc ngay từ tháng đầu.</p><span class="link-arrow">Xem khóa học <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="x-card" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><div class="x-card-body"><span class="x-tag">Có mục tiêu chứng chỉ</span><h3>Bạn cần HSK để du học, xét tuyển, đi làm</h3><p>Học luyện thi theo đúng cấp độ, có thi thử định kỳ và chữa bài từng kỹ năng.</p><span class="link-arrow">Xem khóa học <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-    <a class="x-card" href="<?php echo esc_url( tcc_url( 'khoa-hoc-chi-tiet' ) ); ?>"><div class="x-card-body"><span class="x-tag">Dùng trong công việc</span><h3>Bạn làm việc với đối tác Trung Quốc</h3><p>Học công sở: hội thoại họp, đàm phán, email, WeChat, theo đúng ngành nghề của bạn.</p><span class="link-arrow">Xem khóa học <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <?php foreach ( $tcc_goals as $tcc_goal ) : ?>
+    <a class="x-card" href="<?php echo esc_url( ! empty( $tcc_goal['course'] ) ? get_permalink( $tcc_goal['course'] ) : tcc_url( 'khoa-hoc' ) ); ?>"><div class="x-card-body"><?php if ( $tcc_goal['tag'] ) : ?><span class="x-tag"><?php echo esc_html( $tcc_goal['tag'] ); ?></span><?php endif; ?><h3><?php echo esc_html( $tcc_goal['title'] ); ?></h3><p><?php echo esc_html( $tcc_goal['text'] ); ?></p><span class="link-arrow"><?php esc_html_e( 'Xem khóa học', 'tcc' ); ?> <?php echo tcc_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div></a>
+    <?php endforeach; ?>
   </div>
-  <div class="x-center"><a class="btn btn-violet" href="<?php echo esc_url( tcc_url( 'lo-trinh' ) ); ?>">Đăng ký học thử miễn phí</a><a class="btn btn-line" href="<?php echo esc_url( tcc_url( 'lich-khai-giang' ) ); ?>">Xem lịch khai giảng</a></div>
+  <?php endif; ?>
+  <?php if ( tcc_opt( 'kh_btn1_text' ) || tcc_opt( 'kh_btn2_text' ) ) : ?>
+  <div class="x-center"><?php if ( tcc_opt( 'kh_btn1_text' ) ) : ?><a class="btn btn-violet" href="<?php echo esc_url( tcc_opt( 'kh_btn1_url', tcc_url( 'lo-trinh' ) ) ); ?>"><?php echo esc_html( tcc_opt( 'kh_btn1_text' ) ); ?></a><?php endif; ?><?php if ( tcc_opt( 'kh_btn2_text' ) ) : ?><a class="btn btn-line" href="<?php echo esc_url( tcc_opt( 'kh_btn2_url', tcc_url( 'lich-khai-giang' ) ) ); ?>"><?php echo esc_html( tcc_opt( 'kh_btn2_text' ) ); ?></a><?php endif; ?></div>
+  <?php endif; ?>
 </div></section>
+<?php endif; ?>
 
 <?php get_template_part( 'template-parts/register' ); ?>
-
