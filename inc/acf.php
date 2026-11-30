@@ -1,7 +1,10 @@
 <?php
 /**
- * ACF Pro: field groups are stored as JSON in acf-json/ so they travel with git.
- * After pulling on another machine: Custom Fields > Field Groups > "Sync available".
+ * Secure Custom Fields (SCF, free on wordpress.org; fork of ACF with the same API).
+ * SCF keeps ACF's function names (get_field…), "acf/" hooks and acf-json format,
+ * so those names stay as they are here.
+ * Field groups are stored as JSON in acf-json/ so they travel with git.
+ * After pulling on another machine: SCF > Field Groups > "Sync available".
  *
  * @package tcc
  */
@@ -29,6 +32,6 @@ add_action(
 		if ( function_exists( 'acf_add_local_field_group' ) || ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
-		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Theme The Chinese Coach cần plugin ACF Pro để sửa nội dung trong trang quản trị. Giao diện vẫn hiển thị được khi chưa cài.', 'tcc' ) . '</p></div>';
+		echo '<div class="notice notice-warning"><p>' . esc_html__( 'Theme The Chinese Coach cần plugin Secure Custom Fields (Plugins › Cài mới › tìm "Secure Custom Fields") để sửa nội dung trong trang quản trị. Giao diện vẫn hiển thị được khi chưa cài.', 'tcc' ) . '</p></div>';
 	}
 );

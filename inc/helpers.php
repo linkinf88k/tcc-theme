@@ -59,8 +59,8 @@ function tcc_url( $page ) {
 }
 
 /**
- * Read a field. Uses ACF when active, falls back to post meta so the theme
- * still renders on a site without ACF (e.g. right after cloning).
+ * Read a field. Uses Secure Custom Fields (get_field) when active, falls back to
+ * post meta so the theme still renders without the plugin (e.g. right after cloning).
  *
  * @param string   $name    Field name (snake_case, see AGENTS.md).
  * @param int|null $post_id Post ID, defaults to the current post.

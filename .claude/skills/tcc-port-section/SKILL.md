@@ -1,6 +1,6 @@
 ---
 name: tcc-port-section
-description: Convert one section or page of the TCC Demo E static design (design/demo-e) into a WordPress template part with ACF fields, keeping markup, classes and data-attributes identical. Use when building or editing theme templates for The Chinese Coach.
+description: Convert one section or page of the TCC Demo E static design (design/demo-e) into a WordPress template part with Secure Custom Fields (SCF) fields, keeping markup, classes and data-attributes identical. Use when building or editing theme templates for The Chinese Coach.
 ---
 
 # Port a Demo E section to WordPress
@@ -14,7 +14,7 @@ Follow `AGENTS.md`. The goal is pixel parity with Demo E while making the conten
    - repeater (lists such as 6 advantages, 4 steps, 4 opportunities), or
    - query of a custom post type (teachers `giao_vien`, courses `khoa_hoc`, classes `lop_hoc`, stories `cau_chuyen`, articles = Posts).
    Chinese labels are always two fields: `*_han` + `*_pinyin`.
-3. **Create/extend the ACF field group** and let ACF save it to `acf-json/`. Field names `snake_case` with a context prefix (`why_items`, `teacher_degree`…). Add sensible defaults from the docx copy.
+3. **Create/extend the SCF field group** and let Secure Custom Fields save it to `acf-json/` (SCF keeps ACF's folder name and API). Field names `snake_case` with a context prefix (`why_items`, `teacher_degree`…). Add sensible defaults from the docx copy.
 4. **Write the template part** in `template-parts/…/<name>.php`. Most pages already exist as static ports in `template-parts/pages/` and `template-parts/home/`: edit those in place instead of starting from scratch. Copy the pattern of the already dynamic parts (`template-parts/home/teachers.php`, `template-parts/cards/course.php`, `template-parts/schedule-board.php`):
    - keep the demo markup; replace only the content with escaped field output;
    - read fields with `tcc_field( 'name', $post_id, 'Demo E default' )`, images with `tcc_post_image()` for CPT items;

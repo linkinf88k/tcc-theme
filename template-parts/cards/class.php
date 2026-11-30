@@ -1,6 +1,6 @@
 <?php
 /**
- * One class in the schedule (.e-class). Date is stored as Ymd (ACF date picker "Return format: Ymd").
+ * One class in the schedule (.e-class). Date is stored as Ymd (SCF date picker "Return format: Ymd").
  *
  * @package tcc
  */
