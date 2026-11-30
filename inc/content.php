@@ -41,6 +41,34 @@ add_action(
 );
 
 /**
+ * Autoload the options-page values (kh_ / gv_ / lk_ and their SCF references), so they come with
+ * WordPress' first options query instead of one query each. Values saved from the options pages are
+ * autoloaded already ('autoload' => true above); this covers values written by update_field() (importer).
+ */
+function tcc_autoload_options() {
+	global $wpdb;
+	$names = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		"SELECT option_name FROM {$wpdb->options}
+		WHERE option_name REGEXP '^_?options_(kh|gv|lk)_'
+		AND autoload NOT IN ('yes','on','auto-on')"
+	);
+	if ( $names ) {
+		wp_set_option_autoload_values( array_fill_keys( $names, true ) );
+	}
+	return count( $names );
+}
+add_action(
+	'init',
+	function () {
+		if ( ! get_option( 'tcc_options_autoloaded' ) ) {
+			tcc_autoload_options();
+			update_option( 'tcc_options_autoloaded', 1, true );
+		}
+	},
+	30
+);
+
+/**
  * Value from an options page (archive page text).
  *
  * @param string $name Field name.
@@ -99,11 +127,7 @@ function tcc_image( $id, $fallback, $attr = array(), $size = 'large' ) {
 	if ( ! $fallback ) {
 		return '';
 	}
-	$html = '<img src="' . esc_url( tcc_asset( $fallback ) ) . '"';
-	foreach ( wp_parse_args( $attr, array( 'alt' => '' ) ) as $k => $v ) {
-		$html .= ' ' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
-	}
-	return $html . '>';
+	return tcc_asset_img( $fallback, $attr );
 }
 
 /**
@@ -145,23 +169,31 @@ function tcc_page_templates() {
  * @param string $page Demo E page name, e.g. "lien-he".
  */
 function tcc_page_id( $page ) {
-	static $cache = array();
-	if ( isset( $cache[ $page ] ) ) {
-		return $cache[ $page ];
+	static $map = null;
+	if ( null === $map ) {
+		// One query for all TCC templates (oldest page wins if two use the same template).
+		$map = array();
+		$ids = get_posts(
+			array(
+				'post_type'      => 'page',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'orderby'        => 'ID',
+				'order'          => 'DESC',
+				'meta_key'       => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => array_values( tcc_page_templates() ), // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_compare'   => 'IN',
+			)
+		);
+		$by_tpl = array_flip( tcc_page_templates() );
+		foreach ( $ids as $p ) {
+			$tpl = get_post_meta( $p->ID, '_wp_page_template', true );
+			if ( isset( $by_tpl[ $tpl ] ) ) {
+				$map[ $by_tpl[ $tpl ] ] = $p->ID;
+			}
+		}
 	}
-	$tpl = tcc_page_templates()[ $page ] ?? '';
-	$ids = $tpl ? get_posts(
-		array(
-			'post_type'      => 'page',
-			'post_status'    => 'publish',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'meta_key'       => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'     => $tpl, // phpcs:ignore WordPress.DB.SlowDBQuery
-		)
-	) : array();
-	$cache[ $page ] = $ids ? (int) $ids[0] : 0;
-	return $cache[ $page ];
+	return $map[ $page ] ?? 0;
 }
 
 // Existing sites: give the pages created before phase 2 their template once (matched by slug).

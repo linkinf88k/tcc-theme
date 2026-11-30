@@ -368,6 +368,7 @@ function tcc_demo_fill() {
 	}
 
 	tcc_demo_set( 'option', $d['options'] );
+	tcc_autoload_options();
 
 	return $count;
 }

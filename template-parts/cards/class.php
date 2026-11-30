@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $tcc_date   = DateTime::createFromFormat( 'Ymd', (string) tcc_field( 'class_start_date' ) );
-$tcc_campus = wp_get_post_terms( get_the_ID(), 'co_so' );
+$tcc_campus = get_the_terms( get_the_ID(), 'co_so' ); // Uses the term cache primed by the query.
 $tcc_campus = ( ! is_wp_error( $tcc_campus ) && $tcc_campus ) ? $tcc_campus[0] : null;
 $tcc_mode   = tcc_field( 'class_mode', null, 'offline' );
 $tcc_seats  = (int) tcc_field( 'class_seats', null, 0 );

@@ -19,11 +19,15 @@ $tcc_levels = array(
 	'56' => array( 'HSK 5–6', '' ),
 	'gt' => array( 'Giao tiếp – HSKK', 'Giao tiếp' ), // Fallback [long label, short label on mobile].
 );
-foreach ( array_keys( $tcc_levels ) as $tcc_slug ) {
-	$tcc_term = get_term_by( 'slug', (string) $tcc_slug, 'trinh_do' );
-	if ( $tcc_term ) {
-		$tcc_levels[ $tcc_slug ] = array( $tcc_term->name, wp_strip_all_tags( $tcc_term->description ) );
-	}
+$tcc_terms  = get_terms(
+	array(
+		'taxonomy'   => 'trinh_do',
+		'hide_empty' => false,
+		'slug'       => array_map( 'strval', array_keys( $tcc_levels ) ),
+	)
+);
+foreach ( is_array( $tcc_terms ) ? $tcc_terms : array() as $tcc_term ) {
+	$tcc_levels[ $tcc_term->slug ] = array( $tcc_term->name, wp_strip_all_tags( $tcc_term->description ) );
 }
 $tcc_campuses = get_terms(
 	array(
@@ -49,42 +53,52 @@ $tcc_first = true;
   <label for="f-mode"><?php esc_html_e( 'Hình thức', 'tcc' ); ?> <select id="f-mode" data-filter="mode"><option value=""><?php esc_html_e( 'Tất cả', 'tcc' ); ?></option><option value="offline">Offline</option><option value="online">Online</option></select></label>
 </div>
 <?php
+// One query for all upcoming classes of the 4 levels, grouped per tab (term cache is primed by WP_Query).
+$tcc_all    = new WP_Query(
+	array(
+		'post_type'      => 'lop_hoc',
+		'posts_per_page' => -1,
+		'no_found_rows'  => true,
+		'meta_key'       => 'class_start_date', // phpcs:ignore WordPress.DB.SlowDBQuery
+		'orderby'        => 'meta_value',
+		'order'          => 'ASC',
+		'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+			array(
+				'key'     => 'class_start_date',
+				'value'   => wp_date( 'Ymd' ),
+				'compare' => '>=',
+			),
+		),
+		'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
+			array(
+				'taxonomy' => 'trinh_do',
+				'field'    => 'slug',
+				'terms'    => array_map( 'strval', array_keys( $tcc_levels ) ),
+			),
+		),
+	)
+);
+$tcc_groups = array_fill_keys( array_map( 'strval', array_keys( $tcc_levels ) ), array() );
+foreach ( $tcc_all->posts as $tcc_post ) {
+	foreach ( (array) get_the_terms( $tcc_post, 'trinh_do' ) as $tcc_term ) {
+		if ( $tcc_term && isset( $tcc_groups[ $tcc_term->slug ] ) && ( $tcc_limit < 0 || count( $tcc_groups[ $tcc_term->slug ] ) < $tcc_limit ) ) {
+			$tcc_groups[ $tcc_term->slug ][] = $tcc_post;
+		}
+	}
+}
 $tcc_first = true;
-foreach ( $tcc_levels as $tcc_slug => $tcc_label ) :
-	$tcc_classes = new WP_Query(
-		array(
-			'post_type'      => 'lop_hoc',
-			'posts_per_page' => $tcc_limit,
-			'no_found_rows'  => true,
-			'meta_key'       => 'class_start_date', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'orderby'        => 'meta_value',
-			'order'          => 'ASC',
-			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
-				array(
-					'key'     => 'class_start_date',
-					'value'   => wp_date( 'Ymd' ),
-					'compare' => '>=',
-				),
-			),
-			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery
-				array(
-					'taxonomy' => 'trinh_do',
-					'field'    => 'slug',
-					'terms'    => (string) $tcc_slug,
-				),
-			),
-		)
-	);
+foreach ( $tcc_groups as $tcc_slug => $tcc_classes ) :
 	?>
 <div class="e-classes" id="p-<?php echo esc_attr( $tcc_slug ); ?>" role="tabpanel" aria-labelledby="t-<?php echo esc_attr( $tcc_slug ); ?>"<?php echo $tcc_first ? '' : ' hidden'; ?>>
 	<?php
-	while ( $tcc_classes->have_posts() ) :
-		$tcc_classes->the_post();
+	foreach ( $tcc_classes as $tcc_post ) :
+		$GLOBALS['post'] = $tcc_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		setup_postdata( $tcc_post );
 		get_template_part( 'template-parts/cards/class' );
-	endwhile;
+	endforeach;
 	wp_reset_postdata();
 	?>
-  <p class="e-empty" data-empty<?php echo $tcc_classes->post_count ? ' hidden' : ''; ?>><?php esc_html_e( 'Chưa có lớp phù hợp bộ lọc. Để lại thông tin để Coach báo lịch sớm nhất.', 'tcc' ); ?></p>
+  <p class="e-empty" data-empty<?php echo $tcc_classes ? ' hidden' : ''; ?>><?php esc_html_e( 'Chưa có lớp phù hợp bộ lọc. Để lại thông tin để Coach báo lịch sớm nhất.', 'tcc' ); ?></p>
 </div>
 	<?php
 	$tcc_first = false;

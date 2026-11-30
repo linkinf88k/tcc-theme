@@ -8,7 +8,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tcc_cats  = wp_get_post_terms( get_the_ID(), 'nhom_khoa_hoc', array( 'fields' => 'slugs' ) );
+$tcc_cats  = get_the_terms( get_the_ID(), 'nhom_khoa_hoc' ); // Uses the term cache primed by the query.
+$tcc_cats  = is_array( $tcc_cats ) ? wp_list_pluck( $tcc_cats, 'slug' ) : array();
 $tcc_han   = (string) tcc_field( 'course_han' );
 $tcc_badge = tcc_field( 'course_badge' );
 ?>
