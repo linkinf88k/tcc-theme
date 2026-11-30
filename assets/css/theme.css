@@ -17,6 +17,15 @@ body.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
 /* Testimonial slider pause / play button (added by theme.js, same look as the arrows). */
 .c-slider-nav { flex-wrap: wrap; }
 
+/* Article categories as links (posts-board.php): same look as the Demo E filter chips (buttons). */
+.x-chips a { display: inline-flex; align-items: center; min-height: 40px; padding: .45rem 1rem; border: 1.5px solid var(--violet); background: var(--white); color: var(--violet); font: 600 .86rem/1 var(--f-body); border-radius: 999px; text-decoration: none; }
+.x-chips a[aria-current="page"] { background: var(--violet); color: var(--white); }
+@media (max-width: 640px) {
+  .x-chips a { width: 100%; justify-content: center; min-height: 48px; padding: .45rem .4rem; border-radius: 14px; border: 1.5px solid var(--line); color: var(--ink); font: 700 14px/1.25 var(--f-display); text-align: center; }
+  .x-chips a[aria-current="page"] { background: var(--violet); border-color: var(--violet); color: var(--white); }
+  .x-chips a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 /* Register form: spam trap field, never visible to people (inc/leads.php). */
 .tcc-hp { display: none !important; }
 

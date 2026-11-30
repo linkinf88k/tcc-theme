@@ -81,6 +81,27 @@
   });
 })();
 
+/* Article share buttons [data-share] (Zalo, Messenger): the phone's share sheet when available,
+   otherwise copy the link. Without JS the link simply opens the article URL. */
+(function () {
+  'use strict';
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('[data-share]');
+    if (!link) return;
+    e.preventDefault();
+    var url = link.getAttribute('href');
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function () {
+        var label = link.getAttribute('aria-label');
+        link.setAttribute('aria-label', 'Đã sao chép liên kết');
+        setTimeout(function () { link.setAttribute('aria-label', label); }, 2500);
+      });
+    }
+  });
+})();
+
 /* Mobile menu: Escape closes it and returns focus to the toggle; the toggle label follows the state.
    script.js opens/closes the menu on toggle click; this only adds keyboard and label behaviour. */
 (function () {
