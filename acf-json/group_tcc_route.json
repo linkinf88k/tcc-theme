@@ -1,0 +1,280 @@
+{
+    "key": "group_tcc_route",
+    "title": "Trang Lộ trình",
+    "fields": [
+        {
+            "key": "field_tcc_tab_10_7abf17",
+            "label": "Giai đoạn",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_route_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "route_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_route_title",
+            "label": "Tiêu đề",
+            "name": "route_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_route_intro",
+            "label": "Đoạn giới thiệu",
+            "name": "route_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_route_stages",
+            "label": "Giai đoạn",
+            "name": "route_stages",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_route_stages_label",
+                    "label": "Nhãn",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "VD: Giai đoạn 1",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_stages_level",
+                    "label": "Cấp độ",
+                    "name": "level",
+                    "type": "text",
+                    "instructions": "VD: HSK 1–2",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_stages_name",
+                    "label": "Tên giai đoạn",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_stages_title",
+                    "label": "Tiêu đề",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_stages_text",
+                    "label": "Mô tả",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_tcc_route_stages_links",
+                    "label": "Nút tới khóa học",
+                    "name": "links",
+                    "type": "repeater",
+                    "instructions": "",
+                    "required": 0,
+                    "layout": "table",
+                    "button_label": "Thêm dòng",
+                    "sub_fields": [
+                        {
+                            "key": "field_tcc_route_stages_links_text",
+                            "label": "Chữ trên nút",
+                            "name": "text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_tcc_route_stages_links_course",
+                            "label": "Khóa học",
+                            "name": "course",
+                            "type": "post_object",
+                            "instructions": "",
+                            "required": 0,
+                            "post_type": [
+                                "khoa_hoc"
+                            ],
+                            "return_format": "id",
+                            "allow_null": 1,
+                            "multiple": 0,
+                            "ui": 1
+                        }
+                    ],
+                    "min": 0,
+                    "max": 0
+                },
+                {
+                    "key": "field_tcc_route_stages_checks",
+                    "label": "Bạn làm được",
+                    "name": "checks",
+                    "type": "textarea",
+                    "instructions": "Mỗi dòng một ý.",
+                    "required": 0,
+                    "rows": 4,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_tab_11_fa4089",
+            "label": "Bảng cấp độ",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_route_table_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "route_table_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_route_table_title",
+            "label": "Tiêu đề",
+            "name": "route_table_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_route_table_intro",
+            "label": "Đoạn giới thiệu",
+            "name": "route_table_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_route_rows",
+            "label": "Các dòng",
+            "name": "route_rows",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_route_rows_stage",
+                    "label": "Dòng tiêu đề giai đoạn",
+                    "name": "stage",
+                    "type": "text",
+                    "instructions": "Chỉ điền ô này cho dòng tiêu đề, VD: Giai đoạn 1 · Khởi đầu",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_rows_level",
+                    "label": "Cấp độ",
+                    "name": "level",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_rows_can_do",
+                    "label": "Bạn làm được gì",
+                    "name": "can_do",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_rows_skills",
+                    "label": "Kỹ năng trọng tâm",
+                    "name": "skills",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_route_rows_time",
+                    "label": "Thời gian tham khảo",
+                    "name": "time",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_tab_12_058223",
+            "label": "Kêu gọi",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_route_cta_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "route_cta_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_route_cta_title",
+            "label": "Tiêu đề",
+            "name": "route_cta_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_route_cta_text",
+            "label": "Nội dung",
+            "name": "route_cta_text",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-lo-trinh.php"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

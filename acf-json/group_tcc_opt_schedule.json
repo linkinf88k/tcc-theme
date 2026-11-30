@@ -1,0 +1,98 @@
+{
+    "key": "group_tcc_opt_schedule",
+    "title": "Trang lịch khai giảng",
+    "fields": [
+        {
+            "key": "field_tcc_lk_hero_title",
+            "label": "Đầu trang: tiêu đề (H1)",
+            "name": "lk_hero_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_lk_hero_lead",
+            "label": "Đầu trang: đoạn giới thiệu",
+            "name": "lk_hero_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_lk_hero_han",
+            "label": "Đầu trang: chữ Hán (ô 田字格)",
+            "name": "lk_hero_han",
+            "type": "text",
+            "instructions": "VD: 课程. Để trống để ẩn khối chữ Hán. Bộ phận học thuật cần kiểm tra.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_lk_hero_pinyin",
+            "label": "Đầu trang: pinyin",
+            "name": "lk_hero_pinyin",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_lk_hero_vi",
+            "label": "Đầu trang: nghĩa tiếng Việt",
+            "name": "lk_hero_vi",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_lk_info",
+            "label": "Ô thông tin dưới bảng lịch",
+            "name": "lk_info",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_lk_info_title",
+                    "label": "Tiêu đề",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_lk_info_text",
+                    "label": "Mô tả",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "tcc-trang-lich"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

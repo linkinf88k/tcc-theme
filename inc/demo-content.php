@@ -159,8 +159,215 @@ function tcc_import_demo() {
 		)
 	);
 
+	$count += tcc_demo_fill();
 	tcc_demo_menu( $page_ids );
 	flush_rewrite_rules();
+
+	return $count;
+}
+
+/**
+ * Find a post ID by type and exact title (0 if none).
+ *
+ * @param string $type  Post type.
+ * @param string $title Title.
+ */
+function tcc_demo_find( $type, $title ) {
+	$ids = get_posts(
+		array(
+			'post_type'      => $type,
+			'title'          => $title,
+			'post_status'    => 'any',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+		)
+	);
+	return $ids ? (int) $ids[0] : 0;
+}
+
+/**
+ * Resolve references in demo values: [ post_type, title ] -> ID, [ post_type, [ titles ] ] -> IDs,
+ * [ 'url', demo page ] -> URL. Repeater rows are resolved recursively.
+ *
+ * @param mixed $value Value.
+ */
+function tcc_demo_resolve( $value ) {
+	if ( ! is_array( $value ) ) {
+		return $value;
+	}
+	if ( 2 === count( $value ) && isset( $value[0] ) && in_array( $value[0], array( 'khoa_hoc', 'giao_vien', 'cau_chuyen', 'url' ), true ) ) {
+		if ( 'url' === $value[0] ) {
+			return tcc_url( $value[1] );
+		}
+		if ( is_array( $value[1] ) ) {
+			return array_values( array_filter( array_map( fn( $t ) => tcc_demo_find( $value[0], $t ), $value[1] ) ) );
+		}
+		return tcc_demo_find( $value[0], $value[1] );
+	}
+	return array_map( 'tcc_demo_resolve', $value );
+}
+
+/**
+ * Set SCF fields (keys field_tcc_<name>) that were never saved on this object. Never overwrites,
+ * so client edits (even an emptied field) survive a second import.
+ *
+ * @param int|string $object Post ID or "option".
+ * @param array      $fields Field name => value.
+ */
+function tcc_demo_set( $object, $fields ) {
+	if ( ! function_exists( 'update_field' ) ) {
+		return;
+	}
+	foreach ( $fields as $name => $value ) {
+		$saved = 'option' === $object ? false !== get_option( 'options_' . $name ) : metadata_exists( 'post', $object, $name );
+		if ( ! $saved ) {
+			update_field( 'field_tcc_' . $name, tcc_demo_resolve( $value ), $object );
+		}
+	}
+}
+
+/**
+ * Phase-2 demo content (inc/demo-data-content.php): terms, detail fields, extra stories and articles,
+ * page fields and templates, options pages. Fills only what is missing. Returns the number of items created.
+ */
+function tcc_demo_fill() {
+	$d     = require TCC_DIR . '/inc/demo-data-content.php';
+	$count = 0;
+
+	foreach ( $d['terms'] as $tax => $list ) {
+		foreach ( $list as $slug => $name ) {
+			if ( ! term_exists( (string) $slug, $tax ) ) {
+				wp_insert_term( $name, $tax, array( 'slug' => (string) $slug ) );
+			}
+		}
+	}
+	$gt = get_term_by( 'slug', 'gt', 'trinh_do' );
+	if ( $gt && '' === $gt->description ) {
+		wp_update_term( $gt->term_id, 'trinh_do', array( 'description' => 'Giao tiếp' ) );
+	}
+
+	foreach ( $d['courses'] as $title => $fields ) {
+		$id = tcc_demo_find( 'khoa_hoc', $title );
+		if ( $id ) {
+			tcc_demo_set( $id, $fields );
+		}
+	}
+	foreach ( $d['classes'] as $title => $course ) {
+		$id = tcc_demo_find( 'lop_hoc', $title );
+		if ( $id ) {
+			tcc_demo_set( $id, array( 'class_course' => array( 'khoa_hoc', $course ) ) );
+		}
+	}
+
+	foreach ( $d['teachers'] as $title => $t ) {
+		$id = tcc_demo_find( 'giao_vien', $title );
+		if ( ! $id ) {
+			continue;
+		}
+		$post = get_post( $id );
+		$args = array( 'ID' => $id );
+		if ( '' === $post->post_excerpt ) {
+			$args['post_excerpt'] = $t[0];
+		}
+		if ( ! empty( $t[3] ) && '' === trim( $post->post_content ) ) {
+			$args['post_content'] = $t[3];
+		}
+		if ( count( $args ) > 1 ) {
+			wp_update_post( $args );
+		}
+		if ( ! get_the_terms( $id, 'chuyen_mon' ) ) {
+			wp_set_object_terms( $id, $t[1], 'chuyen_mon' );
+		}
+		tcc_demo_set( $id, $t[2] );
+	}
+
+	foreach ( $d['stories'] as $title => $s ) {
+		$extra = $s[4] ?? array();
+		$id    = tcc_demo_find( 'cau_chuyen', $title );
+		if ( ! $id && $extra ) {
+			$id = wp_insert_post(
+				array(
+					'post_type'    => 'cau_chuyen',
+					'post_title'   => $title,
+					'post_status'  => 'publish',
+					'menu_order'   => $extra['order'],
+					'post_content' => $extra['content'] ?? '',
+				)
+			);
+			update_post_meta( $id, '_tcc_demo_img', $s[2] );
+			update_post_meta( $id, 'story_meta', $extra['meta'] );
+			update_post_meta( $id, 'story_score', $extra['score'] );
+			++$count;
+		}
+		if ( ! $id ) {
+			continue;
+		}
+		if ( '' === get_post_field( 'post_excerpt', $id ) ) {
+			wp_update_post( array( 'ID' => $id, 'post_excerpt' => $s[0] ) );
+		}
+		if ( ! get_the_terms( $id, 'nhom_cau_chuyen' ) ) {
+			wp_set_object_terms( $id, $s[1], 'nhom_cau_chuyen' );
+		}
+		if ( ! get_post_meta( $id, '_tcc_demo_photo', true ) && get_post_meta( $id, '_tcc_demo_img', true ) ) {
+			update_post_meta( $id, '_tcc_demo_photo', $s[2] );
+		}
+		tcc_demo_set( $id, $s[3] );
+	}
+
+	$i = 0;
+	foreach ( $d['posts'] as $slug => $p ) {
+		$id = (int) ( get_page_by_path( $slug, OBJECT, 'post' )->ID ?? 0 );
+		if ( ! $id ) {
+			$id = tcc_demo_find( 'post', $p[0] );
+		}
+		if ( ! $id ) {
+			$id = wp_insert_post(
+				array(
+					'post_type'    => 'post',
+					'post_title'   => $p[0],
+					'post_name'    => $slug,
+					'post_status'  => 'publish',
+					'post_date'    => wp_date( 'Y-m-d H:i:s', time() - ( ++$i ) * HOUR_IN_SECONDS ),
+					'post_content' => '<p>Bài viết mẫu, nội dung đang được biên soạn.</p>',
+				)
+			);
+			++$count;
+		}
+		$post = get_post( $id );
+		if ( ! empty( $p[6] ) && ( '' === trim( $post->post_content ) || str_starts_with( $post->post_content, 'Bài viết mẫu. Nội dung hiển thị theo template' ) ) ) {
+			wp_update_post( array( 'ID' => $id, 'post_content' => $p[6] ) );
+		}
+		if ( ! empty( $p[5] ) && '' === $post->post_excerpt ) {
+			wp_update_post( array( 'ID' => $id, 'post_excerpt' => $p[5] ) );
+		}
+		$cats = wp_get_post_categories( $id );
+		if ( ! $cats || array( (int) get_option( 'default_category' ) ) === $cats ) {
+			$term = get_term_by( 'slug', $p[1], 'category' );
+			if ( $term ) {
+				wp_set_post_categories( $id, array( $term->term_id ) );
+			}
+		}
+		if ( ! get_post_meta( $id, '_tcc_demo_img', true ) && ! has_post_thumbnail( $id ) ) {
+			update_post_meta( $id, '_tcc_demo_img', $p[2] );
+		}
+		tcc_demo_set( $id, array_merge( array( 'image_caption' => $p[3], 'post_read_time' => $p[4] ), $p[7] ?? array() ) );
+		if ( ! empty( $p[8] ) && ! get_option( 'sticky_posts' ) ) {
+			stick_post( $id );
+		}
+	}
+
+	foreach ( $d['pages'] as $slug => $fields ) {
+		$page = get_page_by_path( $slug );
+		if ( ! $page ) {
+			continue;
+		}
+		if ( ! get_post_meta( $page->ID, '_wp_page_template', true ) || 'default' === get_post_meta( $page->ID, '_wp_page_template', true ) ) {
+			update_post_meta( $page->ID, '_wp_page_template', tcc_page_templates()[ $slug ] );
+		}
+		tcc_demo_set( $page->ID, $fields );
+	}
+
+	tcc_demo_set( 'option', $d['options'] );
 
 	return $count;
 }

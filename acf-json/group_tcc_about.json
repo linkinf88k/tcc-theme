@@ -1,0 +1,385 @@
+{
+    "key": "group_tcc_about",
+    "title": "Trang Giới thiệu",
+    "fields": [
+        {
+            "key": "field_tcc_tab_5_33f074",
+            "label": "Giới thiệu",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_about_s1_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "about_s1_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s1_title",
+            "label": "Tiêu đề",
+            "name": "about_s1_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s1_text",
+            "label": "Nội dung",
+            "name": "about_s1_text",
+            "type": "textarea",
+            "instructions": "Cách một dòng trống giữa các đoạn.",
+            "required": 0,
+            "rows": 6,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_about_s1_image",
+            "label": "Ảnh",
+            "name": "about_s1_image",
+            "type": "image",
+            "instructions": "Để trống sẽ dùng ảnh mẫu.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tcc_about_s1_caption",
+            "label": "Chú thích ảnh",
+            "name": "about_s1_caption",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_tab_6_e189c4",
+            "label": "Đội ngũ",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_about_s2_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "about_s2_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s2_title",
+            "label": "Tiêu đề",
+            "name": "about_s2_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s2_quote",
+            "label": "Câu nổi bật",
+            "name": "about_s2_quote",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_about_s2_text",
+            "label": "Nội dung",
+            "name": "about_s2_text",
+            "type": "textarea",
+            "instructions": "Cách một dòng trống giữa các đoạn.",
+            "required": 0,
+            "rows": 6,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_about_s2_image",
+            "label": "Ảnh",
+            "name": "about_s2_image",
+            "type": "image",
+            "instructions": "Để trống sẽ dùng ảnh mẫu.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tcc_about_s2_caption",
+            "label": "Chú thích ảnh",
+            "name": "about_s2_caption",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_tab_7_4772f8",
+            "label": "Phương pháp",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_about_s3_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "about_s3_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s3_title",
+            "label": "Tiêu đề",
+            "name": "about_s3_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s3_intro",
+            "label": "Đoạn giới thiệu",
+            "name": "about_s3_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_about_s3_cols",
+            "label": "Hai cột",
+            "name": "about_s3_cols",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_about_s3_cols_title",
+                    "label": "Tiêu đề",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_s3_cols_text",
+                    "label": "Nội dung",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_about_s3_pains",
+            "label": "Khó khăn thường gặp (4 ô)",
+            "name": "about_s3_pains",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_about_s3_pains_han",
+                    "label": "Chữ Hán",
+                    "name": "han",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_s3_pains_title",
+                    "label": "Tiêu đề",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_s3_pains_text",
+                    "label": "Mô tả",
+                    "name": "text",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_tab_8_c4e2e3",
+            "label": "Sứ mệnh",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_about_s4_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "about_s4_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s4_big",
+            "label": "Câu lớn",
+            "name": "about_s4_big",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_about_s4_text",
+            "label": "Nội dung",
+            "name": "about_s4_text",
+            "type": "textarea",
+            "instructions": "Cách một dòng trống giữa các đoạn.",
+            "required": 0,
+            "rows": 6,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_about_s4_pillars",
+            "label": "Ba trụ cột",
+            "name": "about_s4_pillars",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_about_s4_pillars_title",
+                    "label": "Tiêu đề",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_s4_pillars_text",
+                    "label": "Nội dung",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_tab_9_8e5b8c",
+            "label": "Thành tích",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_about_s5_eyebrow",
+            "label": "Dòng nhỏ",
+            "name": "about_s5_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_s5_title",
+            "label": "Tiêu đề",
+            "name": "about_s5_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_about_wins",
+            "label": "Thành tích",
+            "name": "about_wins",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_about_wins_kicker",
+                    "label": "Nhãn",
+                    "name": "kicker",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_wins_big",
+                    "label": "Kết quả (chữ lớn)",
+                    "name": "big",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_wins_small",
+                    "label": "Chữ nhỏ",
+                    "name": "small",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_wins_text",
+                    "label": "Mô tả",
+                    "name": "text",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_about_wins_ghost",
+                    "label": "Chữ Hán trang trí",
+                    "name": "ghost",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-gioi-thieu.php"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

@@ -1,0 +1,158 @@
+{
+    "key": "group_tcc_teacher_detail",
+    "title": "Giáo viên: thẻ danh sách & hồ sơ",
+    "fields": [
+        {
+            "key": "field_tcc_teacher_tag",
+            "label": "Nhãn trên ảnh",
+            "name": "teacher_tag",
+            "type": "text",
+            "instructions": "VD: Giám đốc học thuật. Để trống để ẩn.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_teacher_pills",
+            "label": "Thẻ chuyên môn (thẻ danh sách hiện 2 dòng đầu)",
+            "name": "teacher_pills",
+            "type": "textarea",
+            "instructions": "Mỗi dòng một ý.",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_teacher_intro",
+            "label": "Hồ sơ: đoạn giới thiệu đầu trang",
+            "name": "teacher_intro",
+            "type": "textarea",
+            "instructions": "Để trống sẽ dùng Đoạn trích (excerpt).",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_teacher_facts",
+            "label": "Hồ sơ: thông tin nhanh",
+            "name": "teacher_facts",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_teacher_facts_label",
+                    "label": "Nhãn",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_teacher_facts_value",
+                    "label": "Giá trị",
+                    "name": "value",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_teacher_timeline",
+            "label": "Hồ sơ: học vấn & kinh nghiệm",
+            "name": "teacher_timeline",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_teacher_timeline_time",
+                    "label": "Thời gian / bậc",
+                    "name": "time",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_teacher_timeline_title",
+                    "label": "Vị trí / ngành",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_teacher_timeline_place",
+                    "label": "Nơi",
+                    "name": "place",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_teacher_stories",
+            "label": "Hồ sơ: học viên nói về giáo viên",
+            "name": "teacher_stories",
+            "type": "relationship",
+            "instructions": "Dùng \"Cảm nhận ngắn\" của từng câu chuyện.",
+            "required": 0,
+            "post_type": [
+                "cau_chuyen"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ]
+        },
+        {
+            "key": "field_tcc_teacher_courses",
+            "label": "Hồ sơ: khóa học phụ trách",
+            "name": "teacher_courses",
+            "type": "relationship",
+            "instructions": "",
+            "required": 0,
+            "post_type": [
+                "khoa_hoc"
+            ],
+            "return_format": "id",
+            "filters": [
+                "search"
+            ]
+        },
+        {
+            "key": "field_tcc_teacher_cta",
+            "label": "Hồ sơ: tiêu đề khối đăng ký",
+            "name": "teacher_cta",
+            "type": "text",
+            "instructions": "VD: Học cùng cô Gia Hân. Để trống: \"Học cùng\" + tên.",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "giao_vien"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Phần giới thiệu trong hồ sơ = nội dung soạn thảo; mô tả trên thẻ danh sách = Đoạn trích (excerpt).",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

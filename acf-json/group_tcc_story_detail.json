@@ -1,0 +1,157 @@
+{
+    "key": "group_tcc_story_detail",
+    "title": "Câu chuyện: thẻ & trang chi tiết",
+    "fields": [
+        {
+            "key": "field_tcc_story_headline",
+            "label": "Tiêu đề câu chuyện",
+            "name": "story_headline",
+            "type": "text",
+            "instructions": "Hiện trên thẻ và đầu trang. Để trống: câu chuyện chỉ hiện trong phần cảm nhận.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_tag",
+            "label": "Nhãn thẻ",
+            "name": "story_tag",
+            "type": "text",
+            "instructions": "VD: HSK 4, Học bổng",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_featured",
+            "label": "Nhãn màu vàng (nổi bật)",
+            "name": "story_featured",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "ui": 1,
+            "default_value": 0
+        },
+        {
+            "key": "field_tcc_story_photo",
+            "label": "Ảnh lớn (thẻ câu chuyện & bài kể)",
+            "name": "story_photo",
+            "type": "image",
+            "instructions": "Để trống sẽ dùng Ảnh đại diện.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_tcc_story_image_caption",
+            "label": "Chú thích ảnh lớn",
+            "name": "story_image_caption",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_han",
+            "label": "Đầu trang: chữ Hán",
+            "name": "story_han",
+            "type": "text",
+            "instructions": "VD: 留学. Để trống để ẩn.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_pinyin",
+            "label": "Đầu trang: pinyin",
+            "name": "story_pinyin",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_vi",
+            "label": "Đầu trang: nghĩa tiếng Việt",
+            "name": "story_vi",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_role",
+            "label": "Học viên là ai",
+            "name": "story_role",
+            "type": "text",
+            "instructions": "VD: Học sinh lớp 12",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_path",
+            "label": "Lộ trình",
+            "name": "story_path",
+            "type": "text",
+            "instructions": "VD: Lộ trình HSK 1 → 5",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_story_lead",
+            "label": "Câu mở đầu (trích dẫn)",
+            "name": "story_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_story_facts",
+            "label": "Kết quả (cột phải)",
+            "name": "story_facts",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_story_facts_label",
+                    "label": "Nhãn",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_story_facts_value",
+                    "label": "Giá trị",
+                    "name": "value",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_story_cta",
+            "label": "Tiêu đề khối đăng ký",
+            "name": "story_cta",
+            "type": "text",
+            "instructions": "VD: Bạn muốn đi con đường giống Vy?",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "cau_chuyen"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Bài kể chi tiết = nội dung soạn thảo; mô tả trên thẻ = Đoạn trích (excerpt).",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

@@ -1,0 +1,94 @@
+{
+    "key": "group_tcc_page_hero",
+    "title": "Đầu trang (trang TCC)",
+    "fields": [
+        {
+            "key": "field_tcc_hero_title",
+            "label": "Tiêu đề lớn (H1)",
+            "name": "hero_title",
+            "type": "text",
+            "instructions": "Để trống sẽ dùng tên trang.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_hero_lead",
+            "label": "Đoạn giới thiệu",
+            "name": "hero_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_hero_han",
+            "label": "Chữ Hán (ô 田字格)",
+            "name": "hero_han",
+            "type": "text",
+            "instructions": "VD: 关于. Để trống để ẩn. Bộ phận học thuật cần kiểm tra chữ Hán và pinyin.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_hero_pinyin",
+            "label": "Pinyin",
+            "name": "hero_pinyin",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_hero_vi",
+            "label": "Nghĩa tiếng Việt",
+            "name": "hero_vi",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-gioi-thieu.php"
+            }
+        ],
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-lo-trinh.php"
+            }
+        ],
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-hoc-vien.php"
+            }
+        ],
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-tai-lieu.php"
+            }
+        ],
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-lien-he.php"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Đầu trang của các trang dùng mẫu TCC (template-parts/page-hero.php).",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

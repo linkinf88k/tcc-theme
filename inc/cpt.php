@@ -49,6 +49,10 @@ function tcc_register_types() {
 		'trinh_do'      => array( __( 'Trình độ', 'tcc' ), 'lop_hoc', 'trinh-do' ),
 		// Term slugs: cs1 | cs2 | online  (data-campus).
 		'co_so'         => array( __( 'Cơ sở', 'tcc' ), 'lop_hoc', 'co-so' ),
+		// Teacher list chips (data-cat). Term slugs: base | exam | talk | work | kids.
+		'chuyen_mon'    => array( __( 'Chuyên môn', 'tcc' ), 'giao_vien', 'chuyen-mon' ),
+		// Story chips on the Học viên page (data-cat). Term slugs: hsk | study | work.
+		'nhom_cau_chuyen' => array( __( 'Nhóm câu chuyện', 'tcc' ), 'cau_chuyen', 'nhom-cau-chuyen' ),
 	);
 	foreach ( $taxes as $tax => list( $label, $type, $slug ) ) {
 		register_taxonomy(
@@ -103,7 +107,7 @@ add_filter(
 add_action(
 	'init',
 	function () {
-		$version = '2';
+		$version = '3';
 		if ( get_option( 'tcc_rewrite_version' ) !== $version ) {
 			flush_rewrite_rules( false );
 			update_option( 'tcc_rewrite_version', $version, true );

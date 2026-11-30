@@ -1,0 +1,140 @@
+{
+    "key": "group_tcc_opt_teachers",
+    "title": "Trang danh sách giáo viên",
+    "fields": [
+        {
+            "key": "field_tcc_gv_hero_title",
+            "label": "Đầu trang: tiêu đề (H1)",
+            "name": "gv_hero_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_hero_lead",
+            "label": "Đầu trang: đoạn giới thiệu",
+            "name": "gv_hero_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_gv_hero_han",
+            "label": "Đầu trang: chữ Hán (ô 田字格)",
+            "name": "gv_hero_han",
+            "type": "text",
+            "instructions": "VD: 课程. Để trống để ẩn khối chữ Hán. Bộ phận học thuật cần kiểm tra.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_hero_pinyin",
+            "label": "Đầu trang: pinyin",
+            "name": "gv_hero_pinyin",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_hero_vi",
+            "label": "Đầu trang: nghĩa tiếng Việt",
+            "name": "gv_hero_vi",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_eyebrow",
+            "label": "Danh sách: dòng nhỏ",
+            "name": "gv_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_title",
+            "label": "Danh sách: tiêu đề",
+            "name": "gv_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_intro",
+            "label": "Danh sách: giới thiệu",
+            "name": "gv_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_gv_criteria_eyebrow",
+            "label": "Tiêu chuẩn: dòng nhỏ",
+            "name": "gv_criteria_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_criteria_heading",
+            "label": "Tiêu chuẩn: tiêu đề",
+            "name": "gv_criteria_heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_gv_criteria",
+            "label": "Tiêu chuẩn",
+            "name": "gv_criteria",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_gv_criteria_title",
+                    "label": "Tiêu đề",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_gv_criteria_text",
+                    "label": "Mô tả",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "tcc-trang-giao-vien"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Nút lọc = Chuyên môn của từng giáo viên.",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

@@ -1,0 +1,111 @@
+{
+    "key": "group_tcc_docs",
+    "title": "Trang Tài liệu",
+    "fields": [
+        {
+            "key": "field_tcc_docs_eyebrow",
+            "label": "Tài liệu miễn phí: dòng nhỏ",
+            "name": "docs_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_docs_title",
+            "label": "Tài liệu miễn phí: tiêu đề",
+            "name": "docs_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_docs_intro",
+            "label": "Tài liệu miễn phí: giới thiệu",
+            "name": "docs_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_docs_files",
+            "label": "Tài liệu",
+            "name": "docs_files",
+            "type": "repeater",
+            "instructions": "Nút \"Nhận tài liệu\" mở form đăng ký và ghi tên tài liệu vào đăng ký.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_docs_files_icon",
+                    "label": "Biểu tượng",
+                    "name": "icon",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "choices": {
+                        "book": "Sách",
+                        "medal": "Đề thi",
+                        "audio": "Âm thanh",
+                        "chat": "Hội thoại"
+                    },
+                    "default_value": "book"
+                },
+                {
+                    "key": "field_tcc_docs_files_title",
+                    "label": "Tên tài liệu",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_docs_files_meta",
+                    "label": "Mô tả ngắn",
+                    "name": "meta",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_docs_cta_title",
+            "label": "Khối bên phải bài viết: tiêu đề",
+            "name": "docs_cta_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_docs_cta_text",
+            "label": "Khối bên phải bài viết: mô tả",
+            "name": "docs_cta_text",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-tai-lieu.php"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Bài viết lấy từ menu Bài viết; bài được ghim (Sticky) là bài nổi bật; nút lọc = chuyên mục.",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

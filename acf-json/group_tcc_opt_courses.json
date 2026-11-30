@@ -1,0 +1,195 @@
+{
+    "key": "group_tcc_opt_courses",
+    "title": "Trang danh sách khóa học",
+    "fields": [
+        {
+            "key": "field_tcc_kh_hero_title",
+            "label": "Đầu trang: tiêu đề (H1)",
+            "name": "kh_hero_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_hero_lead",
+            "label": "Đầu trang: đoạn giới thiệu",
+            "name": "kh_hero_lead",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_kh_hero_han",
+            "label": "Đầu trang: chữ Hán (ô 田字格)",
+            "name": "kh_hero_han",
+            "type": "text",
+            "instructions": "VD: 课程. Để trống để ẩn khối chữ Hán. Bộ phận học thuật cần kiểm tra.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_hero_pinyin",
+            "label": "Đầu trang: pinyin",
+            "name": "kh_hero_pinyin",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_hero_vi",
+            "label": "Đầu trang: nghĩa tiếng Việt",
+            "name": "kh_hero_vi",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_eyebrow",
+            "label": "Danh sách: dòng nhỏ",
+            "name": "kh_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_title",
+            "label": "Danh sách: tiêu đề",
+            "name": "kh_title",
+            "type": "text",
+            "instructions": "{count} sẽ được thay bằng số khóa học.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_intro",
+            "label": "Danh sách: giới thiệu",
+            "name": "kh_intro",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_kh_goals_eyebrow",
+            "label": "Chọn theo mục tiêu: dòng nhỏ",
+            "name": "kh_goals_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_goals_heading",
+            "label": "Chọn theo mục tiêu: tiêu đề",
+            "name": "kh_goals_heading",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_goals",
+            "label": "Thẻ mục tiêu",
+            "name": "kh_goals",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_kh_goals_tag",
+                    "label": "Nhãn",
+                    "name": "tag",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_kh_goals_title",
+                    "label": "Tiêu đề",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_kh_goals_text",
+                    "label": "Mô tả",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_tcc_kh_goals_course",
+                    "label": "Dẫn tới khóa học",
+                    "name": "course",
+                    "type": "post_object",
+                    "instructions": "",
+                    "required": 0,
+                    "post_type": [
+                        "khoa_hoc"
+                    ],
+                    "return_format": "id",
+                    "allow_null": 1,
+                    "multiple": 0,
+                    "ui": 1
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_kh_btn1_text",
+            "label": "Nút chính (tím): chữ",
+            "name": "kh_btn1_text",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_btn1_url",
+            "label": "Nút chính: liên kết",
+            "name": "kh_btn1_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_btn2_text",
+            "label": "Nút phụ (viền): chữ",
+            "name": "kh_btn2_text",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_kh_btn2_url",
+            "label": "Nút phụ: liên kết",
+            "name": "kh_btn2_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "tcc-trang-khoa-hoc"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Nút lọc dùng nhãn ở Giao diện › Tùy biến › Trang chủ: Khóa học.",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

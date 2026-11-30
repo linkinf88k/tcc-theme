@@ -1,0 +1,88 @@
+{
+    "key": "group_tcc_contact_page",
+    "title": "Trang Liên hệ",
+    "fields": [
+        {
+            "key": "field_tcc_contact_campus_eyebrow",
+            "label": "Cơ sở: dòng nhỏ",
+            "name": "contact_campus_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_contact_campus_title",
+            "label": "Cơ sở: tiêu đề",
+            "name": "contact_campus_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_contact_faq_eyebrow",
+            "label": "Câu hỏi: dòng nhỏ",
+            "name": "contact_faq_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_contact_faq_title",
+            "label": "Câu hỏi: tiêu đề",
+            "name": "contact_faq_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_contact_faq",
+            "label": "Câu hỏi thường gặp",
+            "name": "contact_faq",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_contact_faq_question",
+                    "label": "Câu hỏi",
+                    "name": "question",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_contact_faq_answer",
+                    "label": "Trả lời",
+                    "name": "answer",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-lien-he.php"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Hotline, email, Zalo, Messenger: Giao diện › Tùy biến › Thông tin liên hệ. Cơ sở: Lịch khai giảng › Cơ sở.",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

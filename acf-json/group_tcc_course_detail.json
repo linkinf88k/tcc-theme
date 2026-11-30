@@ -1,0 +1,267 @@
+{
+    "key": "group_tcc_course_detail",
+    "title": "Khóa học: trang chi tiết & menu",
+    "fields": [
+        {
+            "key": "field_tcc_tab_1_affa81",
+            "label": "Đầu trang",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_course_vi",
+            "label": "Nghĩa tiếng Việt của chữ Hán",
+            "name": "course_vi",
+            "type": "text",
+            "instructions": "VD: Kỳ thi",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_course_level",
+            "label": "Nhãn cấp độ (thẻ khóa liên quan)",
+            "name": "course_level",
+            "type": "text",
+            "instructions": "VD: HSK 3–4. Để trống sẽ dùng nhóm khóa học.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_course_intro",
+            "label": "Đoạn giới thiệu đầu trang",
+            "name": "course_intro",
+            "type": "textarea",
+            "instructions": "Để trống sẽ dùng Đoạn trích (excerpt).",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_tab_2_ee7ca5",
+            "label": "Nội dung",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_course_facts",
+            "label": "Thông tin nhanh",
+            "name": "course_facts",
+            "type": "repeater",
+            "instructions": "VD: Đầu vào / HSK 2 hoặc tương đương.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_course_facts_label",
+                    "label": "Nhãn",
+                    "name": "label",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_course_facts_value",
+                    "label": "Giá trị",
+                    "name": "value",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_course_outcomes",
+            "label": "Bạn sẽ đạt được gì",
+            "name": "course_outcomes",
+            "type": "textarea",
+            "instructions": "Mỗi dòng một ý.",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_course_modules",
+            "label": "Nội dung chương trình",
+            "name": "course_modules",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_course_modules_title",
+                    "label": "Tên phần",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_course_modules_meta",
+                    "label": "Mô tả ngắn",
+                    "name": "meta",
+                    "type": "text",
+                    "instructions": "VD: 8 buổi · Rà soát phát âm…",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_course_modules_items",
+                    "label": "Nội dung",
+                    "name": "items",
+                    "type": "textarea",
+                    "instructions": "Mỗi dòng một ý.",
+                    "required": 0,
+                    "rows": 4,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_course_audience",
+            "label": "Khóa học này dành cho",
+            "name": "course_audience",
+            "type": "textarea",
+            "instructions": "Mỗi dòng một ý.",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_course_teacher",
+            "label": "Giáo viên phụ trách",
+            "name": "course_teacher",
+            "type": "post_object",
+            "instructions": "",
+            "required": 0,
+            "post_type": [
+                "giao_vien"
+            ],
+            "return_format": "id",
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_tcc_course_faq",
+            "label": "Câu hỏi thường gặp",
+            "name": "course_faq",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_course_faq_question",
+                    "label": "Câu hỏi",
+                    "name": "question",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_course_faq_answer",
+                    "label": "Trả lời",
+                    "name": "answer",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": ""
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_tab_3_d0a14d",
+            "label": "Khối đăng ký (cột phải)",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_course_price",
+            "label": "Học phí",
+            "name": "course_price",
+            "type": "text",
+            "instructions": "VD: Liên hệ",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_course_price_note",
+            "label": "Ghi chú học phí",
+            "name": "course_price_note",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_course_ticks",
+            "label": "Quyền lợi (dấu tích)",
+            "name": "course_ticks",
+            "type": "textarea",
+            "instructions": "Mỗi dòng một ý.",
+            "required": 0,
+            "rows": 4,
+            "new_lines": ""
+        },
+        {
+            "key": "field_tcc_tab_4_0184a7",
+            "label": "Menu Khóa học",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_tcc_course_in_menu",
+            "label": "Hiện trong menu Khóa học (tối đa 6)",
+            "name": "course_in_menu",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "ui": 1,
+            "default_value": 0
+        },
+        {
+            "key": "field_tcc_course_menu_title",
+            "label": "Tên trong menu",
+            "name": "course_menu_title",
+            "type": "text",
+            "instructions": "Để trống sẽ dùng tên khóa học.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_course_menu_line",
+            "label": "Dòng mô tả trong menu",
+            "name": "course_menu_line",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "khoa_hoc"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

@@ -1,0 +1,86 @@
+{
+    "key": "group_tcc_students",
+    "title": "Trang Học viên",
+    "fields": [
+        {
+            "key": "field_tcc_students_stats",
+            "label": "Số liệu nổi bật",
+            "name": "students_stats",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Thêm dòng",
+            "sub_fields": [
+                {
+                    "key": "field_tcc_students_stats_big",
+                    "label": "Chữ lớn",
+                    "name": "big",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                },
+                {
+                    "key": "field_tcc_students_stats_small",
+                    "label": "Dòng phụ",
+                    "name": "small",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0
+                }
+            ],
+            "min": 0,
+            "max": 0
+        },
+        {
+            "key": "field_tcc_students_eyebrow",
+            "label": "Câu chuyện: dòng nhỏ",
+            "name": "students_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_students_title",
+            "label": "Câu chuyện: tiêu đề",
+            "name": "students_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_students_reviews_eyebrow",
+            "label": "Cảm nhận: dòng nhỏ",
+            "name": "students_reviews_eyebrow",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_students_reviews_title",
+            "label": "Cảm nhận: tiêu đề",
+            "name": "students_reviews_title",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-templates/tpl-hoc-vien.php"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Câu chuyện và cảm nhận lấy từ menu Câu chuyện học viên. Video: Giao diện › Tùy biến › Trang chủ: Thành tích.",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

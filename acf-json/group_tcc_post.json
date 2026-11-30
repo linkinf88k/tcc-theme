@@ -1,0 +1,88 @@
+{
+    "key": "group_tcc_post",
+    "title": "Bài viết: thông tin thêm",
+    "fields": [
+        {
+            "key": "field_tcc_word_han",
+            "label": "Đầu trang: chữ Hán",
+            "name": "word_han",
+            "type": "text",
+            "instructions": "VD: 声调. Để trống để ẩn.",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_word_pinyin",
+            "label": "Đầu trang: pinyin",
+            "name": "word_pinyin",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_word_vi",
+            "label": "Đầu trang: nghĩa tiếng Việt",
+            "name": "word_vi",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_post_teacher",
+            "label": "Tác giả (giáo viên)",
+            "name": "post_teacher",
+            "type": "post_object",
+            "instructions": "Để trống sẽ dùng tên người đăng bài.",
+            "required": 0,
+            "post_type": [
+                "giao_vien"
+            ],
+            "return_format": "id",
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_tcc_post_role",
+            "label": "Vai trò tác giả",
+            "name": "post_role",
+            "type": "text",
+            "instructions": "VD: Coach phát âm",
+            "required": 0
+        },
+        {
+            "key": "field_tcc_post_read_time",
+            "label": "Số phút đọc",
+            "name": "post_read_time",
+            "type": "number",
+            "instructions": "Để trống sẽ tự tính theo độ dài bài.",
+            "required": 0,
+            "min": 1
+        },
+        {
+            "key": "field_tcc_image_caption",
+            "label": "Chú thích ảnh trên thẻ bài viết",
+            "name": "image_caption",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795700000
+}

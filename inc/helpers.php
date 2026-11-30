@@ -55,6 +55,10 @@ function tcc_url( $page ) {
 		);
 		return $first ? get_permalink( $first[0] ) : tcc_url( $fallback );
 	}
+	// Pages with a TCC template are found by template, so a renamed slug keeps working (inc/content.php).
+	if ( function_exists( 'tcc_page_id' ) && tcc_page_id( $page ) ) {
+		return get_permalink( tcc_page_id( $page ) );
+	}
 	return home_url( "/{$page}/" );
 }
 
@@ -68,7 +72,13 @@ function tcc_url( $page ) {
  */
 function tcc_field( $name, $post_id = null, $default = '' ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
-	$value   = function_exists( 'get_field' ) ? get_field( $name, $post_id ) : get_post_meta( $post_id, $name, true );
+	if ( function_exists( 'get_field' ) ) {
+		$value = get_field( $name, $post_id );
+	} elseif ( 'option' === $post_id ) {
+		$value = get_option( 'options_' . $name );
+	} else {
+		$value = get_post_meta( $post_id, $name, true );
+	}
 	return ( '' === $value || null === $value || false === $value ) ? $default : $value;
 }
 
