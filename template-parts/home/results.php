@@ -32,7 +32,7 @@ $tcc_has_btns = $tcc_res( 'btn_1_text' ) || $tcc_res( 'btn_2_text' );
     <?php if ( $tcc_wins ) : ?>
     <div class="c-wins e-wins">
       <?php foreach ( $tcc_wins as $tcc_n ) : ?>
-      <article class="c-win"><?php echo tcc_mod_img( 'results', "win_{$tcc_n}_image", array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in tcc_mod_img(). ?><div><?php if ( $tcc_res( "win_{$tcc_n}_kicker" ) ) : ?><span class="win-kicker"><?php echo esc_html( $tcc_res( "win_{$tcc_n}_kicker" ) ); ?></span><?php endif; ?><span class="win-big"><?php echo esc_html( $tcc_res( "win_{$tcc_n}_big" ) ); ?><?php if ( $tcc_res( "win_{$tcc_n}_small" ) ) : ?> <small><?php echo esc_html( $tcc_res( "win_{$tcc_n}_small" ) ); ?></small><?php endif; ?></span><?php if ( $tcc_res( "win_{$tcc_n}_text" ) ) : ?><p><?php echo esc_html( $tcc_res( "win_{$tcc_n}_text" ) ); ?></p><?php endif; ?></div></article>
+      <article class="c-win"><?php echo tcc_mod_img( 'results', "win_{$tcc_n}_image", array( 'alt' => '' ), 'tcc-card' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in tcc_mod_img(). ?><div><?php if ( $tcc_res( "win_{$tcc_n}_kicker" ) ) : ?><span class="win-kicker"><?php echo esc_html( $tcc_res( "win_{$tcc_n}_kicker" ) ); ?></span><?php endif; ?><span class="win-big"><?php echo esc_html( $tcc_res( "win_{$tcc_n}_big" ) ); ?><?php if ( $tcc_res( "win_{$tcc_n}_small" ) ) : ?> <small><?php echo esc_html( $tcc_res( "win_{$tcc_n}_small" ) ); ?></small><?php endif; ?></span><?php if ( $tcc_res( "win_{$tcc_n}_text" ) ) : ?><p><?php echo esc_html( $tcc_res( "win_{$tcc_n}_text" ) ); ?></p><?php endif; ?></div></article>
       <?php endforeach; ?>
     </div>
     <?php endif; ?>

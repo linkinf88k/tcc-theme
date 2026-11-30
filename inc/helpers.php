@@ -17,6 +17,43 @@ function tcc_asset( $path ) {
 }
 
 /**
+ * <img> for a bundled image in assets/, with its real width/height (no layout shift) and lazy loading
+ * unless 'loading' is given (pass 'eager' for the first screen). Attribute order: src, given attributes, size.
+ *
+ * @param string $path Path relative to assets/, e.g. "img/p/g1.jpg".
+ * @param array  $attr Attributes (alt, class, loading, fetchpriority…).
+ */
+function tcc_asset_img( $path, $attr = array() ) {
+	static $sizes = array();
+	$file = get_theme_file_path( 'assets/' . ltrim( $path, '/' ) );
+	if ( ! isset( $sizes[ $file ] ) ) {
+		$sizes[ $file ] = array();
+		if ( is_readable( $file ) ) {
+			if ( str_ends_with( $file, '.svg' ) ) {
+				$svg = (string) file_get_contents( $file, false, null, 0, 2048 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				if ( preg_match( '~viewBox="[\d.\s-]*?\s([\d.]+)\s+([\d.]+)"~', $svg, $m ) ) {
+					$sizes[ $file ] = array( (int) $m[1], (int) $m[2] );
+				}
+			} else {
+				$info = wp_getimagesize( $file );
+				if ( $info ) {
+					$sizes[ $file ] = array( $info[0], $info[1] );
+				}
+			}
+		}
+	}
+	$attr = wp_parse_args( $attr, array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) );
+	if ( $sizes[ $file ] ) {
+		$attr += array( 'width' => $sizes[ $file ][0], 'height' => $sizes[ $file ][1] );
+	}
+	$html = '<img src="' . esc_url( tcc_asset( $path ) ) . '"';
+	foreach ( $attr as $key => $val ) {
+		$html .= ' ' . esc_attr( $key ) . '="' . esc_attr( $val ) . '"';
+	}
+	return $html . '>';
+}
+
+/**
  * Map a Demo E page name ("khoa-hoc", "giao-vien-chi-tiet"...) to its WordPress URL.
  * Lets the static ports keep working while content moves into post types.
  *
@@ -97,12 +134,7 @@ function tcc_post_image( $post_id, $size = 'tcc-card', $attr = array() ) {
 	if ( ! $demo ) {
 		return '';
 	}
-	$attr = wp_parse_args( $attr, array( 'alt' => '' ) );
-	$html = '<img src="' . esc_url( tcc_asset( 'img/' . $demo ) ) . '"';
-	foreach ( $attr as $key => $val ) {
-		$html .= ' ' . esc_attr( $key ) . '="' . esc_attr( $val ) . '"';
-	}
-	return $html . '>';
+	return tcc_asset_img( 'img/' . $demo, $attr );
 }
 
 /**

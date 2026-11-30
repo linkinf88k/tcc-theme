@@ -1,5 +1,9 @@
 /* WordPress-only additions. Loaded after style.css (the Demo E design, kept unchanged). */
 
+/* Images carry width/height (no layout shift, and WordPress uploads always do): keep their ratio.
+   style.css only sets max-width; rules with a class (object-fit: cover boxes) still set their own height. */
+img { height: auto; }
+
 /* Generic content from the editor (pages / posts without a ported template). */
 .tcc-content > * + * { margin-top: 1em; }
 .tcc-content img { max-width: 100%; height: auto; }

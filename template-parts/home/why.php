@@ -57,7 +57,7 @@ $tcc_icon_paths = array(
             continue;
           }
           ?>
-        <li><figure><?php echo tcc_mod_img( 'why', "step_{$tcc_n}_image", array( 'alt' => '', 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in tcc_mod_img(). ?></figure><h3><?php echo esc_html( $tcc_w( "step_{$tcc_n}_title" ) ); ?></h3><?php if ( $tcc_w( "step_{$tcc_n}_text" ) ) : ?><p><?php echo esc_html( $tcc_w( "step_{$tcc_n}_text" ) ); ?></p><?php endif; ?></li>
+        <li><figure><?php echo tcc_mod_img( 'why', "step_{$tcc_n}_image", array( 'alt' => '', 'loading' => 'lazy' ), 'tcc-card' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in tcc_mod_img(). ?></figure><h3><?php echo esc_html( $tcc_w( "step_{$tcc_n}_title" ) ); ?></h3><?php if ( $tcc_w( "step_{$tcc_n}_text" ) ) : ?><p><?php echo esc_html( $tcc_w( "step_{$tcc_n}_text" ) ); ?></p><?php endif; ?></li>
         <?php endfor; ?>
       </ol>
     </div>

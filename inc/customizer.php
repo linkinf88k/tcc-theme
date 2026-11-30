@@ -418,19 +418,15 @@ function tcc_hero( $key ) {
  *
  * @param string $section Section id.
  * @param string $key     Media field key.
- * @param array  $attr    Attributes (alt, loading, fetchpriority...).
+ * @param array  $attr    Attributes (alt, loading, fetchpriority...). Lazy by default; pass 'loading' => 'eager' above the fold.
+ * @param string $size    Image size of a chosen attachment (e.g. 'tcc-card' for small thumbnails).
  */
-function tcc_mod_img( $section, $key, $attr = array() ) {
+function tcc_mod_img( $section, $key, $attr = array(), $size = 'large' ) {
 	$id = tcc_mod( $section, $key );
 	if ( $id && wp_attachment_is_image( $id ) ) {
-		return wp_get_attachment_image( $id, 'large', false, $attr );
+		return wp_get_attachment_image( $id, $size, false, $attr );
 	}
-	$attr = array_merge( array( 'src' => tcc_asset( tcc_customizer_sections()[ $section ]['fields'][ $key ]['default'] ) ), $attr );
-	$html = '<img';
-	foreach ( $attr as $name => $val ) {
-		$html .= ' ' . esc_attr( $name ) . '="' . ( 'src' === $name ? esc_url( $val ) : esc_attr( $val ) ) . '"';
-	}
-	return $html . '>';
+	return tcc_asset_img( tcc_customizer_sections()[ $section ]['fields'][ $key ]['default'], $attr );
 }
 
 /**
