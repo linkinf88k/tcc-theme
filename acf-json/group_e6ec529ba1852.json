@@ -36,8 +36,8 @@
     "style": "default",
     "label_placement": "top",
     "instruction_placement": "label",
-    "active": true,
-    "description": "",
+    "active": false,
+    "description": "Đã chuyển sang Giao diện › Tùy biến › Trang chủ: Hero. Chỉ còn dùng làm giá trị dự phòng.",
     "show_in_rest": 0,
     "modified": 1795525515
 }

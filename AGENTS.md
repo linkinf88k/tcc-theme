@@ -30,7 +30,7 @@ Fonts: Montserrat (headings, buttons), Inter (body), Noto Sans SC / Noto Serif S
   `<p class="eyebrow"><span class="e-tag"><b lang="zh">选择</b>xuǎnzé</span>Vì sao chọn The Chinese Coach</p>`
   Chinese words and pinyin must be checked by the academic team before launch.
 
-## 4. CTAs (fixed wording)
+## 4. CTAs (fixed wording; buttons are editable by the client in the Customizer, these are their defaults)
 - Main CTA, gold: **"Đăng ký học thử miễn phí"** (header, hero, sections, form submit).
 - Secondary CTA, outline: **"Nhận tư vấn"**.
 - Only exception: the per-class button in the schedule says **"Đăng ký"**.
@@ -55,7 +55,7 @@ Fonts: Montserrat (headings, buttons), Inter (body), Noto Sans SC / Noto Serif S
 - Home page height targets: desktop ≤ 7,500px, mobile ≤ 11,500px. Check after every change to the home page.
 
 ## 7. WordPress structure
-- Classic PHP theme + **ACF Pro** (field groups saved as JSON in `acf-json/`). No page builders.
+- Classic PHP theme + **Secure Custom Fields** (SCF, free fork of ACF on wordpress.org; field groups saved as JSON in `acf-json/`). No page builders. Do not use or require ACF / ACF Pro. SCF keeps the ACF API (`get_field()`, `acf/...` hooks, `acf-json/`), so code using those names is correct. Repeater, flexible content, gallery, clone and options pages are built into SCF.
 - Enqueue `assets/css/style.css` and `assets/js/script.js` unchanged; add new CSS in `assets/css/theme.css` loaded after it. Do not rename existing classes: the JS depends on them.
 - Templates:
   - `header.php` (top bar, `wp_nav_menu` + mega-menu walker), `footer.php` (Community strip + footer + floating contact).
@@ -63,21 +63,27 @@ Fonts: Montserrat (headings, buttons), Inter (body), Noto Sans SC / Noto Serif S
   - `template-parts/register.php` is shared by every page.
 - Custom post types (slugs): `giao_vien`, `khoa_hoc`, `lop_hoc` (schedule), `cau_chuyen` (student stories/testimonials). Articles = default Posts.
 - Taxonomies feed the JS filters. Print term slugs into the same attributes the demo uses: `data-cat`, `data-campus`, `data-mode`, tab ids `t-12/p-12`, `t-34`, `t-56`, `t-gt`.
-- ACF field naming: `snake_case`, prefixed by context (`hero_title`, `teacher_degree`, `course_han`, `course_pinyin`, `class_start_date`, `class_seats`...).
+- SCF field naming: `snake_case`, prefixed by context (`hero_title`, `teacher_degree`, `course_han`, `course_pinyin`, `class_start_date`, `class_seats`...).
 - Every Chinese label is two fields: `*_han` and `*_pinyin`.
 - Images via `wp_get_attachment_image()` (srcset + alt). Escape all output (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`).
 - Forms: Fluent Forms or Contact Form 7, rendered with the demo markup/classes.
 - Text domain `tcc`. All UI strings in Vietnamese, wrapped in `__()` / `esc_html__()`.
 
 ## 7b. Current state of the skeleton (update this list as you port)
-Helpers (`inc/helpers.php`): `tcc_field()` (ACF or post meta fallback), `tcc_post_image()` (featured image or bundled demo image), `tcc_url()` (Demo E page name → WP URL), `tcc_asset()`, `tcc_icon()`, `tcc_empty_note()`, `tcc_static_page()`.
+Helpers (`inc/helpers.php`): `tcc_field()` (SCF or post meta fallback), `tcc_post_image()` (featured image or bundled demo image), `tcc_url()` (Demo E page name → WP URL), `tcc_asset()`, `tcc_icon()`, `tcc_empty_note()`, `tcc_static_page()`.
+Customizer (`inc/customizer.php`): add a section to `tcc_customizer_sections()` (fields via `tcc_cf()`), read with `tcc_mod()` / `tcc_mod_img()`. Live preview re-renders the template part; `[data-reveal]` and `[data-draw]` items are shown immediately in the preview. Sections whose JS binds once on load (sliders, rails, tabs) set `'refresh' => true` to preview with a full reload instead. Sections show only on the homepage unless they set `'everywhere' => true`. Field types: text, textarea, html, url, media, number, select (`choices` callable).
 
 | Where | State |
 |---|---|
-| `header.php`, `footer.php` | Done. Menus: `primary` (item with CSS class `has-mega` shows `template-parts/nav-mega.php`), `footer_about`, `footer_courses`, `footer_support`. Fallback links when no menu is assigned. Hotline, email, addresses, social links still hard-coded. |
-| Home `hero` | Title + lead from ACF (`hero_title`, `hero_lead`), rest static. |
-| Home `teachers`, `courses`, `schedule`, testimonials in `results` | Dynamic (CPT queries, cards in `template-parts/cards/`, schedule in `template-parts/schedule-board.php`). |
-| Home `why`, `roadmap`, wins in `results`, `register` | Static, to port (repeaters). |
+| `header.php`, `footer.php` | Done. Menus: `primary` (item with CSS class `has-mega` shows `template-parts/nav-mega.php`), `footer_about`, `footer_courses`, `footer_support`. Fallback links when no menu is assigned. Footer: Customizer section "Chân trang (mọi trang)" (`tcc_mod( 'footer', 'key' )`, `'everywhere' => true`): Community strip (image, title, text, 3 links), brand text, 4 social URLs, 3 menu column titles, 3 campuses (name, 2 lines, link text + URL), copyright text after "© year", floating buttons (hotline number → `tel:` link, Zalo, Messenger). Empty social/float URL, campus name, link text or line hides it. Icons fixed per position. Header: Customizer section "Đầu trang (mọi trang)" (`tcc_mod( 'header', 'key' )`): top bar promo title + text (both empty hides the bar), link text + URL, header CTA text + link (defaults = §4 wording, `#dang-ky`). Logo and menu toggle fixed. |
+| Home `hero` | Customizer section "Trang chủ: Hero" (`inc/customizer.php`, theme mods `tcc_hero_*`, read with `tcc_hero( 'key' )`, live preview via selective refresh): title, lead, 2 CTA buttons (text + link; defaults = §4 wording, `#dang-ky`, page `lien-he`), 3 ticks, image + alt, 2 badges. Old SCF `hero_title`/`hero_lead` are only a fallback (field group disabled). Chinese eyebrow fixed. |
+| Home `teachers` | Cards from CPT `giao_vien`. Customizer section "Trang chủ: Giáo viên" (`tcc_mod( 'teachers', 'key' )`): eyebrow, title, intro, lead teacher (`auto` = first with `teacher_is_lead`, `none`, or a teacher ID; deleted/unpublished ID falls back to `auto`), count (incl. lead), "Chuyên môn:" label, button text + link. Previews with full reload (`'refresh' => true`) because the rail JS binds once. |
+| Home `courses` | Cards from CPT `khoa_hoc`. Customizer section "Trang chủ: Khóa học" (`tcc_mod( 'courses', 'key' )`): eyebrow, title, intro, 4 opportunities (title + text; Chinese word fixed per position), chip labels (+ optional short mobile label; slugs `cert`/`work`/`org` fixed, they must match `nhom_khoa_hoc` terms), count, 2 buttons (text + link). Empty label hides an item/chip/button; no chips hides the filter bar. Previews with full reload (chip JS binds once). |
+| Home `results` | Testimonials from CPT `cau_chuyen`. Customizer section "Trang chủ: Thành tích" (`tcc_mod( 'results', 'key' )`): eyebrow, title, intro, 3 wins (image, kicker, big result, small note, text; empty big result hides the win), reviews sub-title, testimonial count, video card (image, title, meta, link; empty title hides it and the slider goes full width via `.e-no-video` in theme.css), 2 buttons. Previews with full reload (slider JS binds once). |
+| Home `schedule` | Customizer section "Trang chủ: Lịch khai giảng" (`tcc_mod( 'schedule', 'key' )`): eyebrow, title, intro, classes per level (`limit` passed to the shared board), 2 buttons. Board tabs/filters stay in `template-parts/schedule-board.php` (shared with the Lịch khai giảng page; level slugs fixed). Previews with full reload (tabs/filter JS binds once). |
+| Home `why` (+ method) | Customizer section "Trang chủ: Vì sao chọn" (`tcc_mod( 'why', 'key' )`): eyebrow, title, intro, photo + alt + caption, 6 reasons (title + text, icon fixed per position), method title, 4 steps (image, title, text). Empty title hides a reason/step. Chinese tags fixed. |
+| Home `roadmap` | Customizer section "Trang chủ: Lộ trình" (`tcc_mod( 'roadmap', 'key' )`): eyebrow, title, intro, timeline marks (comma-separated), 3 stages (level, title, text), CTA bar text + 2 buttons (text + link). Empty stage title hides the stage; empty CTA text and buttons hide the bar. Chinese tag fixed. |
+| `register` (shared form, every page) | Customizer section "Form đăng ký học thử (mọi trang)" (`tcc_mod( 'register', 'key' )`; `'everywhere' => true` shows it on every page, not only the homepage): eyebrow, title, lead, 4 ticks, hotline, email, form title, labels + options (one per line) of the 3 selects, submit text, note, error, success title + text. Name/phone fields fixed (script.js validation). Empty tick/hotline/email/note hides it. Previews with full reload (form JS binds once). |
 | `/lich-khai-giang/` (archive `lop_hoc`) | Class board dynamic, hero + info static. |
 | `/giao-vien/`, `/khoa-hoc/`, singles of `giao_vien`, `khoa_hoc`, `cau_chuyen`, pages `gioi-thieu`, `lo-trinh`, `hoc-vien`, `tai-lieu`, `lien-he` | Static ports in `template-parts/pages/{slug}.php`. `page.php` loads the port whose name equals the page slug. |
 | Posts | `single.php` generic layout; post slug `bai-viet-mau` shows the Demo E article port. |

@@ -10,3 +10,6 @@ body.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
 
 /* Notice shown to editors when a section has no data yet. */
 .tcc-empty-note { padding: 1rem 1.25rem; border: 2px dashed var(--violet, #57068C); border-radius: 12px; font-size: 1rem; }
+
+/* Home results: video card hidden in the Customizer, let the testimonial slider use the full width. */
+.c-reviews.e-no-video { grid-template-columns: 1fr; }

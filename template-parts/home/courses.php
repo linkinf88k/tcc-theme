@@ -1,36 +1,63 @@
 <?php
 /**
  * Home: Courses: cards from post type khoa_hoc; chips filter by nhom_khoa_hoc slugs.
+ * Section copy, opportunities, chip labels, count and buttons come from the Customizer
+ * (Appearance > Customize > "Trang chủ: Khóa học"), see inc/customizer.php.
+ * Chip slugs (cert, work, org) and the Chinese words stay fixed.
  *
  * @package tcc
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$tcc_c = function ( $key ) {
+	return tcc_mod( 'courses', $key );
+};
+
+$tcc_opp_han = array( 1 => '考试', 2 => '留学', 3 => '工作', 4 => '交流' );
+$tcc_chips   = array();
+foreach ( array( 1 => 'cert', 2 => 'work', 3 => 'org' ) as $tcc_n => $tcc_slug ) {
+	if ( $tcc_c( "chip_{$tcc_n}" ) ) {
+		$tcc_chips[ $tcc_slug ] = array( $tcc_c( "chip_{$tcc_n}" ), $tcc_c( "chip_{$tcc_n}_short" ) );
+	}
+}
+$tcc_opps = array_filter(
+	array_keys( $tcc_opp_han ),
+	function ( $n ) use ( $tcc_c ) {
+		return (bool) $tcc_c( "opp_{$n}_title" );
+	}
+);
+$tcc_has_btns = $tcc_c( 'btn_1_text' ) || $tcc_c( 'btn_2_text' );
 ?>
 <section class="band band-soft e-home-courses" id="khoa-hoc" aria-labelledby="course-title">
   <div class="wrap">
     <div class="sec-head split e-head">
-      <div><p class="eyebrow"><span class="e-tag"><b lang="zh">课程</b>kèchéng</span>Các khóa học nổi bật</p><h2 id="course-title">Khóa học phù hợp, chinh phục đúng mục tiêu</h2></div>
-      <p>Tiếng Trung là công cụ giúp bạn kết nối, khám phá tri thức và mở rộng cơ hội trong học tập, công việc và cuộc sống. Hãy chọn chương trình tương ứng với nhu cầu của bạn.</p>
+      <div><p class="eyebrow"><span class="e-tag"><b lang="zh">课程</b>kèchéng</span><?php echo esc_html( $tcc_c( 'eyebrow' ) ); ?></p><h2 id="course-title"><?php echo esc_html( $tcc_c( 'title' ) ); ?></h2></div>
+      <?php if ( $tcc_c( 'intro' ) ) : ?>
+      <p><?php echo esc_html( $tcc_c( 'intro' ) ); ?></p>
+      <?php endif; ?>
     </div>
+    <?php if ( $tcc_opps ) : ?>
     <ul class="e-opps" aria-label="Cơ hội rộng mở cùng tiếng Trung">
-      <li><b lang="zh">考试</b><span><strong>Chinh phục HSK – HSKK</strong>Tự tin tham gia kỳ thi</span></li>
-      <li><b lang="zh">留学</b><span><strong>Du học và học bổng</strong>Cơ hội học tập tại Trung Quốc</span></li>
-      <li><b lang="zh">工作</b><span><strong>Phát triển sự nghiệp</strong>Lợi thế khi ứng tuyển</span></li>
-      <li><b lang="zh">交流</b><span><strong>Tự tin giao tiếp</strong>Du lịch, giao lưu văn hóa</span></li>
+      <?php foreach ( $tcc_opps as $tcc_n ) : ?>
+      <li><b lang="zh"><?php echo esc_html( $tcc_opp_han[ $tcc_n ] ); ?></b><span><strong><?php echo esc_html( $tcc_c( "opp_{$tcc_n}_title" ) ); ?></strong><?php echo esc_html( $tcc_c( "opp_{$tcc_n}_text" ) ); ?></span></li>
+      <?php endforeach; ?>
     </ul>
+    <?php endif; ?>
+    <?php if ( $tcc_chips ) : ?>
     <div class="e-filter" data-chips="course-list" role="group" aria-label="Lọc khóa học">
-        <button type="button" data-chip="all" aria-pressed="true">Tất cả</button>
-        <button type="button" data-chip="cert" aria-pressed="false">Nền tảng &amp; chứng chỉ</button>
-        <button type="button" data-chip="work" aria-pressed="false">Giao tiếp &amp; công việc</button>
-        <button type="button" data-chip="org" aria-pressed="false"><span class="e-long">Trẻ em, doanh nghiệp, trường học</span><span class="e-short" aria-hidden="true">Trẻ em &amp; tổ chức</span></button>
+        <button type="button" data-chip="all" aria-pressed="true"><?php echo esc_html( $tcc_c( 'chip_all' ) ); ?></button>
+        <?php foreach ( $tcc_chips as $tcc_slug => $tcc_chip ) : ?>
+        <button type="button" data-chip="<?php echo esc_attr( $tcc_slug ); ?>" aria-pressed="false"><?php if ( $tcc_chip[1] ) : ?><span class="e-long"><?php echo esc_html( $tcc_chip[0] ); ?></span><span class="e-short" aria-hidden="true"><?php echo esc_html( $tcc_chip[1] ); ?></span><?php else : ?><?php echo esc_html( $tcc_chip[0] ); ?><?php endif; ?></button>
+        <?php endforeach; ?>
       </div>
+    <?php endif; ?>
       <div class="e-courses" id="course-list">
         <?php
         $tcc_courses = new WP_Query(
           array(
             'post_type'      => 'khoa_hoc',
-            'posts_per_page' => 8,
+            'posts_per_page' => $tcc_c( 'count' ),
             'orderby'        => 'menu_order date',
             'order'          => 'ASC',
             'no_found_rows'  => true,
@@ -47,6 +74,8 @@ defined( 'ABSPATH' ) || exit;
         ?>
       </div>
 
-    <div class="btn-row e-center"><a class="btn btn-violet" href="<?php echo esc_url( tcc_url( 'khoa-hoc' ) ); ?>">Tìm hiểu khóa học</a><a class="btn btn-line" href="<?php echo esc_url( tcc_url( 'lien-he' ) ); ?>">Nhận tư vấn</a></div>
+    <?php if ( $tcc_has_btns ) : ?>
+    <div class="btn-row e-center"><?php if ( $tcc_c( 'btn_1_text' ) ) : ?><a class="btn btn-violet" href="<?php echo esc_url( $tcc_c( 'btn_1_url' ) ); ?>"><?php echo esc_html( $tcc_c( 'btn_1_text' ) ); ?></a><?php endif; ?><?php if ( $tcc_c( 'btn_2_text' ) ) : ?><a class="btn btn-line" href="<?php echo esc_url( $tcc_c( 'btn_2_url' ) ); ?>"><?php echo esc_html( $tcc_c( 'btn_2_text' ) ); ?></a><?php endif; ?></div>
+    <?php endif; ?>
   </div>
 </section>
