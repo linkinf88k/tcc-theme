@@ -19,9 +19,9 @@ Read `AGENTS.md` first; its rules still apply.
 | D2 ✔ (b) | May `assets/js/script.js` be changed? AGENTS.md says "unchanged", but its form block always fakes success and its slider has no pause | (a) allow small edits, keep classes and behaviour; (b) move those blocks into a new `theme.js` and delete them from `script.js` | (b): `script.js` stays a Demo E file minus 3 blocks; WordPress logic lives in `theme.js` | 1.1, 1.5 |
 | D3 ✔ | Filter groups for teachers and stories | Teachers: base / exam / talk / work / kids. Stories: hsk / study / work (from Demo E) | Keep the Demo E groups as new taxonomies | 2.3, 2.5 |
 | D4 ✔ (a) | Where long page text is edited | (a) SCF fields on each page (via page templates) + SCF options pages for archives; (b) Customizer | (a): the Customizer stays for site-wide and homepage settings | 2.8 |
-| D5 | SEO plugin | Rank Math or Yoast | Either; Rank Math free includes more schema types | 5.x |
-| D6 | Button on a full class (0 seats) | Keep "Đăng ký"; disable it; or change the wording (CTA rule, AGENTS.md §4) | Disable the button, keep "Hết chỗ" in the meta | 4.2 |
-| D7 | AGENTS.md §7 asks every UI string to be wrapped in `__()` | Enforce (and ship a `.pot`), or relax for this single-language site | Relax for page copy that becomes fields anyway; keep for UI labels | 4.8 |
+| D5 ✔ (none yet) | SEO plugin | Rank Math or Yoast | Decided: the theme does the basics itself (`inc/seo.php`: meta description, Open Graph, schema) and steps back when a plugin is active. Install Rank Math later only if marketing wants per-page titles/descriptions or redirects | 5.x |
+| D6 ✔ | Button on a full class (0 seats) | Keep "Đăng ký"; disable it; or change the wording (CTA rule, AGENTS.md §4) | Done as recommended: same "Đăng ký" label, disabled (`aria-disabled`, not a link), "Hết chỗ" in the meta | 4.2 |
+| D7 ✔ (relax) | AGENTS.md §7 asks every UI string to be wrapped in `__()` | Enforce (and ship a `.pot`), or relax for this single-language site | Relaxed: UI labels in `__()`, page copy comes from fields; no `.pot` / `languages/` until a second language is planned | 4.8 |
 | D8 ✔ | Chinese labels (eyebrow tags, page-hero words) | Keep fixed in templates, or `*_han` / `*_pinyin` fields as AGENTS.md §7 says | Fields only on page heroes (2.8); keep section tags fixed until the academic team signs them off | 2.8 |
 
 ---
@@ -119,22 +119,26 @@ Notes: Chinese fonts stay on Google Fonts (sliced per character; self-hosting al
 
 ## Phase 4: admin and maintenance (M)
 
-- [ ] **4.1 Class admin list**: columns for start date, seats, level, campus; sort by start date; daily cron sets past classes to draft (or a "Đã khai giảng" filter).
-- [ ] **4.2 Full classes** (D6).
-- [ ] **4.3 Empty testimonials**: hide the slider and show `tcc_empty_note()` when there are no stories (as courses and teachers already do).
-- [ ] **4.4 Demo importer** only when `wp_get_environment_type()` is not `production`.
-- [ ] **4.5 Icons**: extend `tcc_icon()` (phone, mail, zalo, messenger, facebook, tiktok, folder, play, map…) and replace the pasted inline SVGs.
-- [ ] **4.6 Split `inc/customizer.php`** into one file per section under `inc/customizer/`.
-- [ ] **4.7 Checks**: `phpcs.xml.dist` (WordPress-Extra) + GitHub Action running `php -l`, phpcs and the QA script.
-- [ ] **4.8 Housekeeping**: `screenshot.png` (1200×900); `languages/` + `.pot` or relax the rule (D7); move inline `style=""` from 3 page templates into `theme.css`.
-- [ ] **4.9 Docs**: README (`npm i`, `npm run qa`, Customizer sections, lead emails); AGENTS.md §7b after each phase.
+- [x] **4.1 Class admin list**: done in `inc/admin.php`: columns Khai giảng (with "Đã khai giảng (ẩn trên web)"), Lịch học, Số chỗ còn ("Hết chỗ" in red), Hình thức, plus the existing level/campus columns; sorted by start date by default; views "Sắp khai giảng (n)" / "Đã khai giảng (n)". **No cron**: every front-end query already hides classes whose start date has passed, so unpublishing would only lose the history.
+  - columns for start date, seats, level, campus; sort by start date; daily cron sets past classes to draft (or a "Đã khai giảng" filter).
+- [x] **4.2 Full classes** (D6): done in `cards/class.php` + `.e-class .btn.is-full` in theme.css.
+- [x] **4.3 Empty testimonials**: the slider was already hidden with no stories; editors now also get the note when only the video card is left.
+- [x] **4.4 Demo importer** only when `wp_get_environment_type()` is not `production` (`tcc_demo_allowed()`; `define( 'TCC_DEMO', true )` forces it, e.g. on a staging server that does not set the type). Menu, form handler, `wp tcc demo` and the "Nhập dữ liệu mẫu" link in empty notes all check it.
+- [x] **4.5 Icons**: `tcc_icon()` has the full set (22 icons); no pasted `<svg>` left in templates. Rendered HTML identical on 29 pages.
+- [x] **4.6 Split `inc/customizer.php`**: sections in `inc/customizer/<id>.php` (each returns its array, loaded in its own scope); the engine stays in `inc/customizer.php`. Same 11 sections / 186 fields (hash compared).
+- [x] **4.7 Checks**: `phpcs.xml.dist` (WordPress-Extra; whitespace/layout sniffs off for the Demo E templates) passes with 0 issues; `composer.json` (`composer install`, `composer run lint`); `.github/workflows/checks.yml`: `php -l` on PHP 8.1 + 8.3 and phpcs on every push / PR; mobile QA by hand (Run workflow + staging URL) because it needs a live WordPress with demo content.
+  - Fixed on the way: 14 missing translator comments, reserved words as parameter names (`$default`, `$class`, `$object`, `$parent`), `$link` WP global overwritten.
+- [x] **4.8 Housekeeping**: `screenshot.png` (homepage, 1200×900); D7 relaxed; inline `style=""` moved from 4 page templates into modifier classes in `theme.css` (`.x-facts-2x2`, `.is-flush`, `.is-top`, `.is-boxed`, `.x-person.is-row`), same rendering.
+- [x] **4.9 Docs**: README (dev tools, Customizer sections, leads, demo import rule, checks); AGENTS.md §7b.
 
 ## Phase 5: SEO (S)
 
-- [ ] **5.1** Install the SEO plugin (D5): title/description templates per post type, social share image.
-- [ ] **5.2** Breadcrumbs from the plugin in `page-hero.php` (BreadcrumbList schema).
-- [ ] **5.3** Schema: `Course` on course pages, `FAQPage` from the FAQ repeaters, organization + campuses (from `co_so` fields).
-- [ ] **5.4** Check the sitemap after phase 2; add redirects for any slug that changed.
+- [x] **5.1** SEO basics (D5, no plugin needed): `inc/seo.php` prints meta description (the text under each H1: hero lead, options-page lead, excerpt, `course_intro`, `teacher_intro`, `story_lead`, category description), Open Graph + Twitter card (featured image → bundled demo image → share image). Customizer section "SEO & chia sẻ" (`inc/customizer/seo.php`): homepage description + default share image. Titles: WordPress `title-tag` ("Page – The Chinese Coach"). With Rank Math / Yoast / SEOPress / AIOSEO active the theme prints none of this.
+- [x] **5.2** Breadcrumbs: the Demo E breadcrumb stays (`page-hero.php`, own hero on Giới thiệu); a `BreadcrumbList` is printed from the same crumbs (posts get category link + title). Skipped when Yoast is active or Rank Math breadcrumbs are on.
+- [x] **5.3** Schema (JSON-LD, filter `tcc_schema`): `Course` on course pages (level, price only when it is a number, upcoming classes as `CourseInstance` with mode / start date / campus), `FAQPage` from `course_faq` and `contact_faq` (always, plugins do not build these), `EducationalOrganization` with campuses as `Place` + `WebSite` on the homepage (no plugin).
+- [x] **5.4** Sitemap checked: 43 URLs (posts, pages, teachers, courses, stories, categories), all 200; classes, level/campus terms and authors 404. No slug changed in phase 2, so no redirects needed (WordPress already redirects renamed posts; renamed **pages** do not redirect: add one by hand or with Rank Math's redirections if a page slug is changed after launch). WordPress's own "Chào mọi người" post and "Trang mẫu" page are in the sitemap: the Dashboard go-live notice now lists them until they are deleted.
+
+**Measured after phases 4–5:** DB queries unchanged (home 57, khoa-hoc 32, lich-khai-giang 39); QA passes on 15 pages × 7 widths; lead form e2e passes; phpcs 0 issues.
 
 ## Phase 6: go-live checklist
 
