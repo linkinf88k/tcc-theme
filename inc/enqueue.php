@@ -16,6 +16,8 @@ add_action(
 		wp_enqueue_style( 'tcc-style', tcc_asset( 'css/style.css' ), array( 'tcc-fonts' ), $ver );
 		wp_enqueue_style( 'tcc-theme', tcc_asset( 'css/theme.css' ), array( 'tcc-style' ), $ver );
 		wp_enqueue_script( 'tcc-script', tcc_asset( 'js/script.js' ), array(), $ver, array( 'in_footer' => true ) );
+		// WordPress-only behaviour (lead form submission); script.js stays the Demo E file.
+		wp_enqueue_script( 'tcc-theme', tcc_asset( 'js/theme.js' ), array( 'tcc-script' ), $ver, array( 'in_footer' => true ) );
 	}
 );
 

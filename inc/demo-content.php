@@ -63,6 +63,7 @@ function tcc_import_demo() {
 			}
 		}
 	}
+	tcc_seed_campuses(); // Campus address, phone, hours, map (inc/contact.php); skips campuses already filled.
 
 	foreach ( $data['teachers'] as $i => $t ) {
 		list( $id, $new ) = tcc_demo_post( 'giao_vien', $t['title'], array( 'menu_order' => $i ) );

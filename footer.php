@@ -1,8 +1,8 @@
 <?php
 /**
  * Community strip, footer (3 menu locations), floating contact buttons.
- * Copy, social links, campuses and contact buttons come from the Customizer
- * (Appearance > Customize > "Chân trang (mọi trang)"), see inc/customizer.php.
+ * Copy: Customizer "Chân trang (mọi trang)". Hotline, email, social and chat links:
+ * Customizer "Thông tin liên hệ" (tcc_contact()). Campuses: co_so terms (tcc_campuses(), inc/contact.php).
  * Footer links are menus (Appearance > Menus). Icons stay fixed per position.
  *
  * @package tcc
@@ -29,8 +29,8 @@ $tcc_socials    = array_filter(
 		'zalo'      => 'Zalo',
 		'messenger' => 'Messenger',
 	),
-	function ( $slug ) use ( $tcc_f ) {
-		return (bool) $tcc_f( "social_{$slug}" );
+	function ( $slug ) {
+		return '' !== tcc_contact( "{$slug}_url" );
 	},
 	ARRAY_FILTER_USE_KEY
 );
@@ -40,14 +40,9 @@ $tcc_comm      = array_filter(
 		return (bool) $tcc_f( "comm_link_{$n}_text" );
 	}
 );
-$tcc_campuses  = array_filter(
-	array( 1, 2, 3 ),
-	function ( $n ) use ( $tcc_f ) {
-		return (bool) $tcc_f( "campus_{$n}_name" );
-	}
-);
-$tcc_phone     = $tcc_f( 'float_phone' );
-$tcc_has_float = $tcc_phone || $tcc_f( 'float_zalo' ) || $tcc_f( 'float_messenger' );
+$tcc_campuses  = tcc_campuses();
+$tcc_phone     = tcc_contact( 'hotline' );
+$tcc_has_float = $tcc_phone || tcc_contact( 'zalo_url' ) || tcc_contact( 'messenger_url' );
 ?>
 </main>
 <section class="e-comm" aria-label="Cộng đồng The Chinese Coach">
@@ -76,7 +71,7 @@ $tcc_has_float = $tcc_phone || $tcc_f( 'float_zalo' ) || $tcc_f( 'float_messenge
         <?php if ( $tcc_socials ) : ?>
         <div class="socials">
           <?php foreach ( $tcc_socials as $tcc_slug => $tcc_social ) : ?>
-          <a href="<?php echo esc_url( $tcc_f( "social_{$tcc_slug}" ) ); ?>" aria-label="<?php echo esc_attr( $tcc_social ); ?>"><?php echo $tcc_icons[ $tcc_slug ]; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></a>
+          <a href="<?php echo esc_url( tcc_contact( "{$tcc_slug}_url" ) ); ?>" aria-label="<?php echo esc_attr( $tcc_social ); ?>"><?php echo $tcc_icons[ $tcc_slug ]; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></a>
           <?php endforeach; ?>
         </div>
         <?php endif; ?>
@@ -96,8 +91,13 @@ $tcc_has_float = $tcc_phone || $tcc_f( 'float_zalo' ) || $tcc_f( 'float_messenge
     </div>
     <?php if ( $tcc_campuses ) : ?>
     <div class="campuses">
-      <?php foreach ( $tcc_campuses as $tcc_n ) : ?>
-      <div class="campus"><b><?php echo esc_html( $tcc_f( "campus_{$tcc_n}_name" ) ); ?></b><?php if ( $tcc_f( "campus_{$tcc_n}_line_1" ) ) : ?><span><?php echo esc_html( $tcc_f( "campus_{$tcc_n}_line_1" ) ); ?></span><?php endif; ?><?php if ( $tcc_f( "campus_{$tcc_n}_line_2" ) ) : ?><span><?php echo esc_html( $tcc_f( "campus_{$tcc_n}_line_2" ) ); ?></span><?php endif; ?><?php if ( $tcc_f( "campus_{$tcc_n}_link_text" ) ) : ?><a class="map" href="<?php echo esc_url( $tcc_f( "campus_{$tcc_n}_link_url" ) ); ?>"><?php echo esc_html( $tcc_f( "campus_{$tcc_n}_link_text" ) ); ?></a><?php endif; ?></div>
+      <?php
+      foreach ( $tcc_campuses as $tcc_c ) :
+        // Offline: hotline + map link. Online: email + "Nhận tư vấn" link.
+        $tcc_line = $tcc_c['phone'] ? 'Hotline: ' . $tcc_c['phone'] : ( $tcc_c['email'] ? 'Email: ' . $tcc_c['email'] : '' );
+        $tcc_link = $tcc_c['online'] ? array( $tcc_f( 'campus_online_url' ), $tcc_f( 'campus_online_text' ) ) : array( $tcc_c['map'], $tcc_c['map'] ? $tcc_f( 'campus_map_text' ) : '' );
+        ?>
+      <div class="campus"><b><?php echo esc_html( $tcc_c['name'] ); ?></b><?php if ( $tcc_c['address'] ) : ?><span><?php echo esc_html( $tcc_c['address'] ); ?></span><?php endif; ?><?php if ( $tcc_line ) : ?><span><?php echo esc_html( $tcc_line ); ?></span><?php endif; ?><?php if ( $tcc_link[1] ) : ?><a class="map" href="<?php echo esc_url( $tcc_link[0] ); ?>"><?php echo esc_html( $tcc_link[1] ); ?></a><?php endif; ?></div>
       <?php endforeach; ?>
     </div>
     <?php endif; ?>
@@ -109,13 +109,13 @@ $tcc_has_float = $tcc_phone || $tcc_f( 'float_zalo' ) || $tcc_f( 'float_messenge
 <?php if ( $tcc_has_float ) : ?>
 <div class="float-contact" aria-label="Liên hệ nhanh">
   <?php if ( $tcc_phone ) : ?>
-  <a class="call" href="<?php echo esc_url( 'tel:' . preg_replace( '~[^0-9+]~', '', $tcc_phone ) ); ?>" aria-label="<?php echo esc_attr( 'Gọi hotline ' . $tcc_phone ); ?>"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></a>
+  <a class="call" href="<?php echo esc_url( tcc_tel( $tcc_phone ) ); ?>" aria-label="<?php echo esc_attr( 'Gọi hotline ' . $tcc_phone ); ?>"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></a>
   <?php endif; ?>
-  <?php if ( $tcc_f( 'float_zalo' ) ) : ?>
-  <a href="<?php echo esc_url( $tcc_f( 'float_zalo' ) ); ?>" aria-label="Chat Zalo"><?php echo $tcc_icons['zalo']; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></a>
+  <?php if ( tcc_contact( 'zalo_url' ) ) : ?>
+  <a href="<?php echo esc_url( tcc_contact( 'zalo_url' ) ); ?>" aria-label="Chat Zalo"><?php echo $tcc_icons['zalo']; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></a>
   <?php endif; ?>
-  <?php if ( $tcc_f( 'float_messenger' ) ) : ?>
-  <a href="<?php echo esc_url( $tcc_f( 'float_messenger' ) ); ?>" aria-label="Chat Messenger"><?php echo $tcc_icons['messenger']; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></a>
+  <?php if ( tcc_contact( 'messenger_url' ) ) : ?>
+  <a href="<?php echo esc_url( tcc_contact( 'messenger_url' ) ); ?>" aria-label="Chat Messenger"><?php echo $tcc_icons['messenger']; // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></a>
   <?php endif; ?>
 </div>
 <?php endif; ?>

@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  * Field definition.
  *
  * @param string     $label    Control label.
- * @param string     $type     text | textarea | html (text allowing <mark>) | url | media | number | select.
+ * @param string     $type     text | textarea | html (text allowing <mark>) | url | email | media | number | select.
  * @param string|int $fallback Demo E default. url: full URL, "#anchor" or a Demo page name for tcc_url().
  *                             media: bundled asset path used when no image is chosen.
  * @param bool       $required true = an emptied value falls back to the default; false = empty hides the element.
@@ -267,7 +267,7 @@ function tcc_customizer_sections() {
 		// Shared by every page (not only the homepage). The form JS binds once on load, so it previews with a full reload.
 		'register' => array(
 			'title'       => __( 'Form đăng ký học thử (mọi trang)', 'tcc' ),
-			'description' => __( 'Khối đăng ký ở cuối mọi trang. Để trống một ý chính, hotline hoặc email để ẩn. Các lựa chọn trong ô chọn: mỗi dòng một lựa chọn.', 'tcc' ),
+			'description' => __( 'Khối đăng ký ở cuối mọi trang. Để trống một ý chính để ẩn. Hotline và email lấy từ mục "Thông tin liên hệ". Các lựa chọn trong ô chọn: mỗi dòng một lựa chọn.', 'tcc' ),
 			'refresh'     => true,
 			'everywhere'  => true,
 			'fields'      => array(
@@ -278,8 +278,6 @@ function tcc_customizer_sections() {
 				'tick_2'         => tcc_cf( __( 'Ý chính 2', 'tcc' ), 'text', 'Hướng dẫn xác định trình độ hiện tại' ),
 				'tick_3'         => tcc_cf( __( 'Ý chính 3', 'tcc' ), 'text', 'Nhận lịch khai giảng mới nhất' ),
 				'tick_4'         => tcc_cf( __( 'Ý chính 4', 'tcc' ), 'text', 'Nhận thông tin ưu đãi thực tế đang áp dụng' ),
-				'phone'          => tcc_cf( __( 'Hotline', 'tcc' ), 'text', '0900 000 001' ),
-				'email'          => tcc_cf( __( 'Email', 'tcc' ), 'text', 'hello@thechinesecoach.vn' ),
 				'form_title'     => tcc_cf( __( 'Form: tiêu đề', 'tcc' ), 'text', 'Đăng ký học thử miễn phí', true ),
 				'goal_label'     => tcc_cf( __( 'Ô chọn mục tiêu: nhãn', 'tcc' ), 'text', 'Mục tiêu', true ),
 				'goal_options'   => tcc_cf( __( 'Ô chọn mục tiêu: lựa chọn', 'tcc' ), 'textarea', "HSK\nHSKK\nGiao tiếp\nCông việc\nDu học", true ),
@@ -289,15 +287,17 @@ function tcc_customizer_sections() {
 				'campus_options' => tcc_cf( __( 'Ô chọn cơ sở: lựa chọn', 'tcc' ), 'textarea', "Cơ sở 1\nCơ sở 2\nHọc online", true ),
 				'btn_text'       => tcc_cf( __( 'Nút gửi (vàng): chữ', 'tcc' ), 'text', 'Đăng ký học thử miễn phí', true ),
 				'note'           => tcc_cf( __( 'Ghi chú dưới nút', 'tcc' ), 'text', 'Thông tin của bạn chỉ dùng để tư vấn khóa học.' ),
+				'privacy_text'   => tcc_cf( __( 'Chữ liên kết chính sách bảo mật (sau ghi chú)', 'tcc' ), 'text', 'Xem chính sách bảo mật.', false, array( 'description' => __( 'Chỉ hiện khi đã chọn trang chính sách ở Cài đặt › Quyền riêng tư. Để trống để ẩn.', 'tcc' ) ) ),
 				'error'          => tcc_cf( __( 'Thông báo lỗi', 'tcc' ), 'text', 'Vui lòng nhập họ tên và số điện thoại hợp lệ.', true ),
+				'server_error'   => tcc_cf( __( 'Thông báo khi gửi không thành công', 'tcc' ), 'text', 'Chưa gửi được thông tin. Vui lòng thử lại hoặc gọi hotline.', true ),
 				'success_title'  => tcc_cf( __( 'Sau khi gửi: tiêu đề', 'tcc' ), 'text', 'Cảm ơn bạn đã đăng ký!', true ),
 				'success_text'   => tcc_cf( __( 'Sau khi gửi: nội dung', 'tcc' ), 'textarea', 'Thông tin đã được ghi nhận. Đội ngũ tư vấn sẽ liên hệ để hỗ trợ lựa chọn chương trình học phù hợp.' ),
+				'notify_email'   => tcc_cf( __( 'Email nhận thông báo đăng ký mới', 'tcc' ), 'email', '', false, array( 'description' => __( 'Một địa chỉ (muốn nhiều người nhận, dùng email nhóm). Để trống sẽ gửi tới email quản trị (Cài đặt › Tổng quan). Danh sách đăng ký: menu "Đăng ký học thử".', 'tcc' ) ) ),
 			),
 		),
 	);
 
-	// Show the Customizer sections in the same order as on the home page.
-	$optional_url = array( 'required' => false, 'description' => __( 'Để trống để ẩn.', 'tcc' ) );
+	$optional_url =array( 'required' => false, 'description' => __( 'Để trống để ẩn.', 'tcc' ) );
 	$footer       = array(
 		'comm_image'  => tcc_cf( __( 'Dải cộng đồng: ảnh nhỏ', 'tcc' ), 'media', 'img/p/talk.jpg' ),
 		'comm_title'  => tcc_cf( __( 'Dải cộng đồng: tiêu đề', 'tcc' ), 'text', 'Cộng đồng học tiếng Trung cùng Coach', true ),
@@ -315,44 +315,37 @@ function tcc_customizer_sections() {
 		$footer[ "comm_link_{$n}_url" ] = tcc_cf( sprintf( __( 'Dải cộng đồng: liên kết %d, địa chỉ', 'tcc' ), $n ), 'url', $link[1] );
 	}
 	$footer += array(
-		'about'           => tcc_cf( __( 'Chân trang: đoạn giới thiệu dưới logo', 'tcc' ), 'textarea', 'Đồng hành cùng bạn trên hành trình chinh phục tiếng Trung, từ những bước đầu tiên đến mục tiêu học tập và nghề nghiệp.' ),
-		'social_facebook' => tcc_cf( __( 'Mạng xã hội: Facebook', 'tcc' ), 'url', '#', false, $optional_url ),
-		'social_tiktok'   => tcc_cf( __( 'Mạng xã hội: TikTok', 'tcc' ), 'url', '#', false, $optional_url ),
-		'social_zalo'     => tcc_cf( __( 'Mạng xã hội: Zalo', 'tcc' ), 'url', '#', false, $optional_url ),
-		'social_messenger' => tcc_cf( __( 'Mạng xã hội: Messenger', 'tcc' ), 'url', '#', false, $optional_url ),
-		'col_1_title'     => tcc_cf( __( 'Cột menu 1: tiêu đề', 'tcc' ), 'text', 'Về chúng tôi', true, array( 'description' => __( 'Các liên kết trong cột sửa ở Giao diện › Menu (vị trí "Chân trang").', 'tcc' ) ) ),
-		'col_2_title'     => tcc_cf( __( 'Cột menu 2: tiêu đề', 'tcc' ), 'text', 'Khóa học', true ),
-		'col_3_title'     => tcc_cf( __( 'Cột menu 3: tiêu đề', 'tcc' ), 'text', 'Hỗ trợ', true ),
-	);
-	$campuses = array(
-		1 => array( 'Cơ sở 1', 'Địa chỉ cơ sở (cập nhật sau)', 'Hotline: 0900 000 001', 'Chỉ đường Google Maps', '#' ),
-		2 => array( 'Cơ sở 2', 'Địa chỉ cơ sở (cập nhật sau)', 'Hotline: 0900 000 002', 'Chỉ đường Google Maps', '#' ),
-		3 => array( 'Học online', 'Lớp trực tuyến qua Zoom / Google Meet', 'Email: hello@thechinesecoach.vn', 'Nhận tư vấn', 'lien-he' ),
-	);
-	foreach ( $campuses as $n => $c ) {
-		/* translators: %d: campus number. */
-		$footer[ "campus_{$n}_name" ] = tcc_cf( sprintf( __( 'Cơ sở %d: tên', 'tcc' ), $n ), 'text', $c[0] );
-		/* translators: %d: campus number. */
-		$footer[ "campus_{$n}_line_1" ] = tcc_cf( sprintf( __( 'Cơ sở %d: dòng 1 (địa chỉ)', 'tcc' ), $n ), 'text', $c[1] );
-		/* translators: %d: campus number. */
-		$footer[ "campus_{$n}_line_2" ] = tcc_cf( sprintf( __( 'Cơ sở %d: dòng 2 (hotline / email)', 'tcc' ), $n ), 'text', $c[2] );
-		/* translators: %d: campus number. */
-		$footer[ "campus_{$n}_link_text" ] = tcc_cf( sprintf( __( 'Cơ sở %d: chữ liên kết', 'tcc' ), $n ), 'text', $c[3] );
-		/* translators: %d: campus number. */
-		$footer[ "campus_{$n}_link_url" ] = tcc_cf( sprintf( __( 'Cơ sở %d: liên kết (ví dụ Google Maps)', 'tcc' ), $n ), 'url', $c[4] );
-	}
-	$footer += array(
-		'copyright'      => tcc_cf( __( 'Dòng bản quyền (sau "© năm")', 'tcc' ), 'text', 'The Chinese Coach. Thành viên hệ sinh thái The English Coach.', true ),
-		'float_phone'    => tcc_cf( __( 'Nút nổi: số hotline', 'tcc' ), 'text', '0900 000 001', false, array( 'description' => __( 'Nút gọi ở góc màn hình. Để trống để ẩn.', 'tcc' ) ) ),
-		'float_zalo'     => tcc_cf( __( 'Nút nổi: link chat Zalo', 'tcc' ), 'url', '#', false, $optional_url ),
-		'float_messenger' => tcc_cf( __( 'Nút nổi: link chat Messenger', 'tcc' ), 'url', '#', false, $optional_url ),
+		'about'              => tcc_cf( __( 'Chân trang: đoạn giới thiệu dưới logo', 'tcc' ), 'textarea', 'Đồng hành cùng bạn trên hành trình chinh phục tiếng Trung, từ những bước đầu tiên đến mục tiêu học tập và nghề nghiệp.' ),
+		'col_1_title'        => tcc_cf( __( 'Cột menu 1: tiêu đề', 'tcc' ), 'text', 'Về chúng tôi', true, array( 'description' => __( 'Các liên kết trong cột sửa ở Giao diện › Menu (vị trí "Chân trang").', 'tcc' ) ) ),
+		'col_2_title'        => tcc_cf( __( 'Cột menu 2: tiêu đề', 'tcc' ), 'text', 'Khóa học', true ),
+		'col_3_title'        => tcc_cf( __( 'Cột menu 3: tiêu đề', 'tcc' ), 'text', 'Hỗ trợ', true ),
+		'campus_map_text'    => tcc_cf( __( 'Cơ sở: chữ liên kết bản đồ', 'tcc' ), 'text', 'Chỉ đường Google Maps', true, array( 'description' => __( 'Địa chỉ, điện thoại, giờ mở cửa và link bản đồ của từng cơ sở: Lịch khai giảng › Cơ sở.', 'tcc' ) ) ),
+		'campus_online_text' => tcc_cf( __( 'Học online: chữ liên kết', 'tcc' ), 'text', 'Nhận tư vấn', true ),
+		'campus_online_url'  => tcc_cf( __( 'Học online: liên kết', 'tcc' ), 'url', 'lien-he', false, array( 'description' => __( 'Để trống sẽ dẫn tới trang Liên hệ.', 'tcc' ) ) ),
+		'copyright'          => tcc_cf( __( 'Dòng bản quyền (sau "© năm")', 'tcc' ), 'text', 'The Chinese Coach. Thành viên hệ sinh thái The English Coach.', true ),
 	);
 	$sections['footer'] = array(
 		'title'       => __( 'Chân trang (mọi trang)', 'tcc' ),
-		'description' => __( 'Dải cộng đồng, chân trang và các nút liên hệ nổi. Để trống tên một cơ sở, chữ một liên kết hoặc dòng phụ để ẩn. Liên kết có thể là URL đầy đủ.', 'tcc' ),
+		'description' => __( 'Dải cộng đồng và chân trang. Hotline, email, mạng xã hội và nút liên hệ nổi: mục "Thông tin liên hệ". Cơ sở: Lịch khai giảng › Cơ sở. Để trống chữ một liên kết hoặc dòng phụ để ẩn.', 'tcc' ),
 		'refresh'     => true,
 		'everywhere'  => true,
 		'fields'      => $footer,
+	);
+
+	// One source for contact details: footer, floating buttons, register form and the Liên hệ page read these.
+	$sections['contact'] = array(
+		'title'       => __( 'Thông tin liên hệ (mọi trang)', 'tcc' ),
+		'description' => __( 'Dùng ở chân trang, nút liên hệ nổi, form đăng ký và trang Liên hệ. Để trống một mục để ẩn ở mọi nơi. Địa chỉ từng cơ sở: Lịch khai giảng › Cơ sở.', 'tcc' ),
+		'refresh'     => true,
+		'everywhere'  => true,
+		'fields'      => array(
+			'hotline'       => tcc_cf( __( 'Hotline', 'tcc' ), 'text', '0900 000 001', false, array( 'description' => __( 'Hiển thị đúng như nhập; nút gọi tự bỏ dấu cách, dấu chấm.', 'tcc' ) ) ),
+			'email'         => tcc_cf( __( 'Email', 'tcc' ), 'email', 'hello@thechinesecoach.vn' ),
+			'zalo_url'      => tcc_cf( __( 'Zalo (link chat, ví dụ https://zalo.me/…)', 'tcc' ), 'url', '#', false, $optional_url ),
+			'messenger_url' => tcc_cf( __( 'Messenger (ví dụ https://m.me/…)', 'tcc' ), 'url', '#', false, $optional_url ),
+			'facebook_url'  => tcc_cf( __( 'Facebook', 'tcc' ), 'url', '#', false, $optional_url ),
+			'tiktok_url'    => tcc_cf( __( 'TikTok', 'tcc' ), 'url', '#', false, $optional_url ),
+		),
 	);
 
 	// Menu links are edited in Appearance > Menus. The mobile menu JS binds once on load, so it previews with a full reload.
@@ -371,7 +364,8 @@ function tcc_customizer_sections() {
 		),
 	);
 
-	$order    = array( 'header', 'hero', 'why', 'teachers', 'roadmap', 'courses', 'results', 'schedule', 'register', 'footer' );
+	// Site-wide sections first, then the home sections in page order.
+	$order    = array( 'contact', 'header', 'hero', 'why', 'teachers', 'roadmap', 'courses', 'results', 'schedule', 'register', 'footer' );
 	$sections = array_merge( array_intersect_key( array_flip( $order ), $sections ), $sections );
 	return $sections;
 }
@@ -455,6 +449,7 @@ add_action(
 			'media'    => 'absint',
 			'number'   => 'absint',
 			'text'     => 'sanitize_text_field',
+			'email'    => 'sanitize_email',
 		);
 		$priority   = 30;
 

@@ -11,5 +11,17 @@ body.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
 /* Notice shown to editors when a section has no data yet. */
 .tcc-empty-note { padding: 1rem 1.25rem; border: 2px dashed var(--violet, #57068C); border-radius: 12px; font-size: 1rem; }
 
+/* Skip link ("Bỏ qua menu") becomes visible when it gets keyboard focus (.sr-only in style.css hides it). */
+.sr-only:focus { position: fixed; top: .75rem; left: .75rem; z-index: 1000; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; padding: .75rem 1.25rem; background: var(--violet); color: var(--white); border-radius: var(--radius); font-weight: 700; text-decoration: none; }
+
+/* Testimonial slider pause / play button (added by theme.js, same look as the arrows). */
+.c-slider-nav { flex-wrap: wrap; }
+
+/* Register form: spam trap field, never visible to people (inc/leads.php). */
+.tcc-hp { display: none !important; }
+
+/* Register form: button while the lead is being sent (assets/js/theme.js). */
+.reg-form button[aria-busy="true"] { opacity: .7; cursor: progress; }
+
 /* Home results: video card hidden in the Customizer, let the testimonial slider use the full width. */
 .c-reviews.e-no-video { grid-template-columns: 1fr; }

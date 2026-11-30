@@ -1,0 +1,83 @@
+{
+    "key": "group_7c4a1e9b2d035",
+    "title": "Cơ sở",
+    "fields": [
+        {
+            "key": "field_7c4a1e9b2d101",
+            "label": "Tên hiển thị (chân trang, trang Liên hệ)",
+            "name": "campus_title",
+            "type": "text",
+            "instructions": "Để trống sẽ dùng tên cơ sở. VD: Học online",
+            "required": 0
+        },
+        {
+            "key": "field_7c4a1e9b2d102",
+            "label": "Địa chỉ",
+            "name": "campus_address",
+            "type": "text",
+            "instructions": "Cơ sở online: mô tả hình thức học, VD: Lớp trực tuyến qua Zoom / Google Meet",
+            "required": 0
+        },
+        {
+            "key": "field_7c4a1e9b2d103",
+            "label": "Điện thoại",
+            "name": "campus_phone",
+            "type": "text",
+            "instructions": "Để trống: cơ sở thường dùng hotline chung (Giao diện › Tùy biến › Thông tin liên hệ); cơ sở online hiện email.",
+            "required": 0
+        },
+        {
+            "key": "field_7c4a1e9b2d104",
+            "label": "Email",
+            "name": "campus_email",
+            "type": "email",
+            "instructions": "Chỉ hiện khi không có điện thoại. Để trống sẽ dùng email chung.",
+            "required": 0
+        },
+        {
+            "key": "field_7c4a1e9b2d105",
+            "label": "Giờ mở cửa",
+            "name": "campus_hours",
+            "type": "text",
+            "instructions": "VD: T2 – CN · 8:00 – 21:30",
+            "required": 0
+        },
+        {
+            "key": "field_7c4a1e9b2d106",
+            "label": "Link Google Maps",
+            "name": "campus_map_url",
+            "type": "url",
+            "instructions": "Để trống sẽ ẩn nút chỉ đường.",
+            "required": 0
+        },
+        {
+            "key": "field_7c4a1e9b2d107",
+            "label": "Ảnh (trang Liên hệ)",
+            "name": "campus_image",
+            "type": "image",
+            "instructions": "Để trống sẽ dùng hình bản đồ mẫu (cơ sở online: ảnh lớp học).",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "co_so"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "description": "Thông tin từng cơ sở cho chân trang và trang Liên hệ (inc/contact.php). Slug cs1 / cs2 / online giữ nguyên.",
+    "show_in_rest": 0,
+    "modified": 1795600000
+}
