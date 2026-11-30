@@ -98,11 +98,24 @@ Order matters: course detail adds the class → course link that the teacher pro
 
 Baseline (Local, default content): homepage 84 DB queries; 49 `<img>` without width/height, 41 without lazy loading.
 
-- [ ] **3.1 Fewer queries** · S: `get_the_terms()` instead of `wp_get_post_terms()` in `cards/course.php` and `cards/class.php` (17 queries on the homepage); one query for all schedule tabs instead of 4.
-- [ ] **3.2 Images** · S: width/height + `loading="lazy"` on the remaining static images (most disappear in phase 2); size parameter for `tcc_mod_img()`; compress / WebP the bundled `assets/img/p/` fallbacks (3.3 MB).
-- [ ] **3.3 Self-hosted fonts** · M: Inter + Montserrat (latin + vietnamese subsets, only the weights `style.css` uses), Noto Sans/Serif SC subset to the characters on the site; `@font-face` in `theme.css`, drop the Google Fonts request and preconnects.
-- [ ] **3.4 Cache busting + defer** · S: version CSS/JS by file modification time (or theme version bumped per release); `'strategy' => 'defer'` for scripts.
+- [x] **3.1 Fewer queries** · S: `get_the_terms()` instead of `wp_get_post_terms()` in `cards/course.php` and `cards/class.php` (17 queries on the homepage); one query for all schedule tabs instead of 4.
+- [x] **3.2 Images** · S: width/height + `loading="lazy"` on the remaining static images (most disappear in phase 2); size parameter for `tcc_mod_img()`; compress / WebP the bundled `assets/img/p/` fallbacks (3.3 MB).
+- [x] **3.3 Self-hosted fonts** · M: Inter + Montserrat (latin + vietnamese subsets, only the weights `style.css` uses), Noto Sans/Serif SC subset to the characters on the site; `@font-face` in `theme.css`, drop the Google Fonts request and preconnects.
+- [x] **3.4 Cache busting + defer** · S: version CSS/JS by file modification time (or theme version bumped per release); `'strategy' => 'defer'` for scripts.
 - Done when: QA passes, homepage ≤ 70 queries, Lighthouse mobile scores recorded before and after in the commit message.
+
+**Done (December 2026).** Measured on Local (Playwright, 390px, cold cache; Lighthouse not installed):
+
+| | Before | After |
+|---|---|---|
+| DB queries: home / khoa-hoc / lich-khai-giang | 103 / 86 / 82 | 57 / 32 / 39 |
+| Home transfer | 3.8 MB | 3.0 MB |
+| External requests: home / khoa-hoc | 19 / 16 | 13 / 10 |
+| Images with width/height | 0 | all |
+| CLS (worst page) | 0.014 | 0.000 |
+| Bundled JPEGs | 3.4 MB | 2.8 MB (max 1200px, q80) |
+
+Notes: Chinese fonts stay on Google Fonts (sliced per character; self-hosting all slices adds 10–20 MB, subsetting breaks new text). Options-page values are autoloaded (`tcc_autoload_options()`). Added `img { height: auto }` (also fixes stretched WordPress uploads). Page heights unchanged on 13 pages × 2 widths.
 
 ## Phase 4: admin and maintenance (M)
 

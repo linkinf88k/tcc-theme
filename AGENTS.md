@@ -20,7 +20,7 @@ This theme turns **Demo E** (static HTML in `design/demo-e/`) into a WordPress t
 | `--violet-l2` | #EEE6F3 | soft bands, card ground |
 | `--gold` | #F4CD30 | main CTA + highlight only. **Never white text on gold.** |
 
-Fonts: Montserrat (headings, buttons), Inter (body), Noto Sans SC / Noto Serif SC (Chinese). No other fonts.
+Fonts: Montserrat (headings, buttons), Inter (body), Noto Sans SC / Noto Serif SC (Chinese). No other fonts. Inter + Montserrat are self-hosted (`assets/fonts/`, `assets/css/fonts.css`, variable fonts, latin / latin-ext / vietnamese); the Chinese fonts load from Google Fonts (`inc/enqueue.php`). A new weight must stay inside the ranges in fonts.css (Inter 400–700, Montserrat 500–800).
 
 ## 3. Layout and colour rhythm
 - Sections alternate white → soft violet (`band-soft`) → deep violet (`band-deep`). Two neighbouring sections never share a background.
@@ -56,6 +56,7 @@ Fonts: Montserrat (headings, buttons), Inter (body), Noto Sans SC / Noto Serif S
 
 ## 7. WordPress structure
 - Classic PHP theme + **Secure Custom Fields** (SCF, free fork of ACF on wordpress.org; field groups saved as JSON in `acf-json/`). No page builders. Do not use or require ACF / ACF Pro. SCF keeps the ACF API (`get_field()`, `acf/...` hooks, `acf-json/`), so code using those names is correct. Repeater, flexible content, gallery, clone and options pages are built into SCF.
+- Performance rules: assets are versioned by file time (`tcc_asset_ver()`), scripts are deferred, every `<img>` has width/height (`theme.css` sets `img { height: auto }`), lazy loading except the first screen (pass `'loading' => 'eager'`), terms via `get_the_terms()` (cached), not `wp_get_post_terms()`. Homepage target: ≤ 70 DB queries.
 - Enqueue `assets/css/style.css` and `assets/js/script.js` unchanged; add new CSS in `assets/css/theme.css` loaded after it. Do not rename existing classes: the JS depends on them.
 - Templates:
   - `header.php` (top bar, `wp_nav_menu` + mega-menu walker), `footer.php` (Community strip + footer + floating contact).
@@ -71,7 +72,7 @@ Fonts: Montserrat (headings, buttons), Inter (body), Noto Sans SC / Noto Serif S
 - Text domain `tcc`. All UI strings in Vietnamese, wrapped in `__()` / `esc_html__()`.
 
 ## 7b. Current state of the skeleton (update this list as you port)
-Helpers (`inc/helpers.php`): `tcc_field()` (SCF or post meta fallback), `tcc_post_image()` (featured image or bundled demo image), `tcc_url()` (Demo E page name → WP URL), `tcc_asset()`, `tcc_icon()`, `tcc_empty_note()`, `tcc_sample_note()` (Demo E "nội dung mẫu" notes, printed only for editors; remove the call when real content is in), `tcc_static_page()`.
+Helpers (`inc/helpers.php`): `tcc_asset_img()` (bundled image with real width/height, lazy by default; use it for every `assets/` image), `tcc_field()` (SCF or post meta fallback), `tcc_post_image()` (featured image or bundled demo image), `tcc_url()` (Demo E page name → WP URL), `tcc_asset()`, `tcc_icon()`, `tcc_empty_note()`, `tcc_sample_note()` (Demo E "nội dung mẫu" notes, printed only for editors; remove the call when real content is in), `tcc_static_page()`.
 Content (`inc/content.php`): `tcc_opt()` (options pages), `tcc_rows()` (repeaters), `tcc_lines()` (one-per-line textareas), `tcc_paras()`, `tcc_image()`, `tcc_story_photo()`, `tcc_page_id()` (page by TCC template), `tcc_upcoming_classes()`, `tcc_class_date()`, `tcc_teacher_name()`, `tcc_read_time()`, `tcc_toc()`, `tcc_initials()`. Shared parts: `template-parts/page-hero.php` (breadcrumb, Chinese tag, H1, lead, 田字格 word), `course-chips.php`, `reviews.php` (testimonial slider + video), `posts-board.php` (category links, cards, pagination), `cards/story.php`.
 Contact (`inc/contact.php`): `tcc_contact( 'hotline' | 'email' | 'zalo_url' | 'messenger_url' | 'facebook_url' | 'tiktok_url' )`, `tcc_tel()`, `tcc_campuses()`, `tcc_term_field()`. Never hard-code a phone, email, social link or address: read these.
 `assets/js/theme.js` blocks: lead form, "Nhận tài liệu" `[data-doc]` buttons, mobile menu (Escape, label from `data-label-close`), slider pause button (added by JS, not with reduced motion), tab arrow keys.
