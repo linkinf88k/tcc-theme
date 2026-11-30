@@ -17,12 +17,12 @@ Read `AGENTS.md` first; its rules still apply.
 |---|---|---|---|---|
 | D1 ✔ (a) | Form backend | (a) theme handler: saves each lead as a private "Đăng ký" post + email; (b) Contact Form 7 + Flamingo; (c) Fluent Forms | (a): keeps the Demo E markup and Customizer labels exactly, no plugin to style around | 1.1 |
 | D2 ✔ (b) | May `assets/js/script.js` be changed? AGENTS.md says "unchanged", but its form block always fakes success and its slider has no pause | (a) allow small edits, keep classes and behaviour; (b) move those blocks into a new `theme.js` and delete them from `script.js` | (b): `script.js` stays a Demo E file minus 3 blocks; WordPress logic lives in `theme.js` | 1.1, 1.5 |
-| D3 | Filter groups for teachers and stories | Teachers: base / exam / talk / work / kids. Stories: hsk / study / work (from Demo E) | Keep the Demo E groups as new taxonomies | 2.3, 2.5 |
-| D4 | Where long page text is edited | (a) SCF fields on each page (via page templates) + SCF options pages for archives; (b) Customizer | (a): the Customizer stays for site-wide and homepage settings | 2.8 |
+| D3 ✔ | Filter groups for teachers and stories | Teachers: base / exam / talk / work / kids. Stories: hsk / study / work (from Demo E) | Keep the Demo E groups as new taxonomies | 2.3, 2.5 |
+| D4 ✔ (a) | Where long page text is edited | (a) SCF fields on each page (via page templates) + SCF options pages for archives; (b) Customizer | (a): the Customizer stays for site-wide and homepage settings | 2.8 |
 | D5 | SEO plugin | Rank Math or Yoast | Either; Rank Math free includes more schema types | 5.x |
 | D6 | Button on a full class (0 seats) | Keep "Đăng ký"; disable it; or change the wording (CTA rule, AGENTS.md §4) | Disable the button, keep "Hết chỗ" in the meta | 4.2 |
 | D7 | AGENTS.md §7 asks every UI string to be wrapped in `__()` | Enforce (and ship a `.pot`), or relax for this single-language site | Relax for page copy that becomes fields anyway; keep for UI labels | 4.8 |
-| D8 | Chinese labels (eyebrow tags, page-hero words) | Keep fixed in templates, or `*_han` / `*_pinyin` fields as AGENTS.md §7 says | Fields only on page heroes (2.8); keep section tags fixed until the academic team signs them off | 2.8 |
+| D8 ✔ | Chinese labels (eyebrow tags, page-hero words) | Keep fixed in templates, or `*_han` / `*_pinyin` fields as AGENTS.md §7 says | Fields only on page heroes (2.8); keep section tags fixed until the academic team signs them off | 2.8 |
 
 ---
 
@@ -61,35 +61,37 @@ Read `AGENTS.md` first; its rules still apply.
 
 Order matters: course detail adds the class → course link that the teacher profile reuses.
 
-- [ ] **2.1 Course list** (`archive-khoa_hoc.php`) · S
+**Done (December 2026).** Notes: the course-list button keeps Demo E's link to Lộ trình (editable); stories list shows all stories (no pagination); article chips are category links with real pagination; Zalo/Messenger share use the phone's share sheet (or copy the link), Facebook uses its sharer; demo copy for every new field is in `inc/demo-data-content.php`.
+
+- [x] **2.1 Course list** (`archive-khoa_hoc.php`) · S
   - Loop `khoa_hoc` with the existing `template-parts/cards/course.php`; chips from `nhom_khoa_hoc` term names (slugs `cert`/`work`/`org` fixed); heading count from the real number of courses.
   - Page text and the 3 "Chọn theo mục tiêu" cards: SCF options page "Trang Khóa học" (D4).
   - Check Demo E for the bottom "Đăng ký học thử miễn phí" button: it currently links to Lộ trình instead of `#dang-ky`.
-- [ ] **2.2 Course detail** (`single-khoa_hoc.php`) · L
+- [x] **2.2 Course detail** (`single-khoa_hoc.php`) · L
   - New course fields: facts (entry level, outcome, duration, session length, class size, format), outcomes list, curriculum (repeater: title, meta, items), "dành cho" list, teacher (relationship), FAQ (repeater), price note, CTA ticks.
   - New class field `class_course` (relationship) → "Lớp sắp khai giảng" box lists that course's next classes.
   - "Có thể bạn quan tâm": other courses in the same `nhom_khoa_hoc`.
-- [ ] **2.3 Teacher list** (`archive-giao_vien.php`) · M
+- [x] **2.3 Teacher list** (`archive-giao_vien.php`) · M
   - New taxonomy `chuyen_mon` (D3) for the chips; cards from existing `teacher_*` fields + photo; alt text = teacher name.
   - Selection criteria box ("Mỗi Coach đều qua 3 vòng"): options page "Trang Giáo viên".
-- [ ] **2.4 Teacher profile** (`single-giao_vien.php`) · M
+- [x] **2.4 Teacher profile** (`single-giao_vien.php`) · M
   - From fields: name, degree, role, quote, pills, facts (new: experience, students, format), about = editor content, timeline (repeater), stories (relationship → `cau_chuyen`), courses (relationship → `khoa_hoc`), next classes (via `class_course`, or new `class_teacher`).
-- [ ] **2.5 Stories + Học viên page** · M
+- [x] **2.5 Stories + Học viên page** · M
   - `single-cau_chuyen.php`: article = editor content, lead = `story_quote`, result facts (repeater), "Câu chuyện khác" = other stories.
   - New taxonomy `nhom_cau_chuyen` (D3); Học viên page loops stories and the testimonial slider from `cau_chuyen` (same source as the homepage); stats row → page fields.
   - Pagination vs chips: chips filter only what is on the page, so either list all stories (recommended while under ~30) or turn chips into term links.
-- [ ] **2.6 Articles + Tài liệu page** · M
+- [x] **2.6 Articles + Tài liệu page** · M
   - Tài liệu loops Posts: featured = sticky post, chips = categories (slugs `pron`/`hanzi`/`hsk`/`news`), real pagination (chips become category links).
   - Every post uses the designed article layout (today only slug `bai-viet-mau` does): reading time, table of contents built from the post's h2s, working share links (Facebook, Zalo, Messenger), related posts from the same category.
   - Free downloads list → repeater on the Tài liệu page (feeds 1.2).
-- [ ] **2.7 Mega menu** · S
+- [x] **2.7 Mega menu** · S
   - Items from courses with a new "Hiện trong menu" checkbox (image, title, short line); CTA text from the "Đầu trang" Customizer section.
-- [ ] **2.8 Page templates + page fields** (D4, D8) · L
+- [x] **2.8 Page templates + page fields** (D4, D8) · L
   - Replace slug matching in `page.php` with page templates (`Template Name:`), so renaming a page no longer drops its design; `tcc_url()` finds pages by template instead of by slug.
   - Shared `template-parts/page-hero.php` + "Page hero" field group (breadcrumb from the page tree, h1 = title, lead, Chinese word han/pinyin + Vietnamese label).
   - Fields per template: Giới thiệu, Lộ trình (level table = repeater), Liên hệ (FAQ repeater; channels from 1.3), Lịch khai giảng info boxes (options page).
   - Editor notice on pages whose body text is not used.
-- [ ] **2.9 Schedule tab labels from terms** · S
+- [x] **2.9 Schedule tab labels from terms** · S
   - Tab labels from `trinh_do` term names, short mobile label from the term description; slugs stay fixed.
 
 ## Phase 3: performance (S–M)
