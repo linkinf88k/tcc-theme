@@ -26,6 +26,12 @@ $tcc_rows = function ( $key ) use ( $tcc_page ) {
     <div class="btn-row"><a class="btn btn-gold" href="#dang-ky"><?php esc_html_e( 'Đăng ký học thử miễn phí', 'tcc' ); ?></a><a class="btn btn-ghost" href="<?php echo esc_url( tcc_url( 'lo-trinh' ) ); ?>"><?php esc_html_e( 'Xem lộ trình', 'tcc' ); ?></a></div>
   </div>
 </section>
+<?php
+// Own hero layout (not page-hero.php), so print its BreadcrumbList here (inc/seo.php).
+if ( tcc_schema_breadcrumbs_wanted() ) {
+	tcc_schema_print( array( tcc_schema_breadcrumbs( array(), get_the_title( $tcc_page ) ) ) );
+}
+?>
 
 <?php if ( $tcc_f( 'about_s1_title' ) ) : ?>
 <!-- S1 · GIỚI THIỆU -->

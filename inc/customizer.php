@@ -69,7 +69,7 @@ function tcc_customizer_sections() {
 		return require $file;
 	};
 	$sections = array();
-	foreach ( array( 'contact', 'header', 'hero', 'why', 'teachers', 'roadmap', 'courses', 'results', 'schedule', 'register', 'footer' ) as $id ) {
+	foreach ( array( 'contact', 'header', 'seo', 'hero', 'why', 'teachers', 'roadmap', 'courses', 'results', 'schedule', 'register', 'footer' ) as $id ) {
 		$sections[ $id ] = $load( __DIR__ . "/customizer/{$id}.php" );
 	}
 	return $sections;

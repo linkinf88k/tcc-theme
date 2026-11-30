@@ -63,6 +63,19 @@ function tcc_launch_issues() {
 		$issues[] = array( sprintf( __( 'Đăng ký mới đang gửi tới email quản trị %s. Đặt email nhận thông báo nếu cần.', 'tcc' ), get_option( 'admin_email' ) ), admin_url( 'customize.php?autofocus[section]=tcc_register' ) );
 	}
 
+	// WordPress's own sample post/page (English or Vietnamese install): they end up in the sitemap.
+	$samples = get_posts(
+		array(
+			'post_type'      => array( 'post', 'page' ),
+			'post_name__in'  => array( 'hello-world', 'chao-moi-nguoi', 'sample-page', 'trang-mau' ),
+			'posts_per_page' => 4,
+		)
+	);
+	foreach ( $samples as $sample ) {
+		/* translators: %s: post title. */
+		$issues[] = array( sprintf( __( 'Xóa bài/trang mặc định của WordPress: "%s".', 'tcc' ), get_the_title( $sample ) ), get_edit_post_link( $sample->ID, 'url' ) );
+	}
+
 	if ( ! get_option( 'blog_public' ) ) {
 		$issues[] = array( __( 'Website đang chặn Google (Cài đặt › Đọc). Bỏ chặn khi ra mắt.', 'tcc' ), admin_url( 'options-reading.php' ) );
 	}
