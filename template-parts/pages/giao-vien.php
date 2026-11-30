@@ -1,47 +1,75 @@
 <?php
 /**
- * giao-vien
- * Static port of design/demo-e/giao-vien.html. Replace hard-coded content with
- * fields/loops section by section (skill: tcc-port-section).
+ * Teacher list (archive of giao_vien, /giao-vien/).
+ * Cards: post type giao_vien (title, teacher_title, excerpt, teacher_tag, teacher_pills, photo).
+ * Chips: taxonomy chuyen_mon (term slug = data-cat). Page text: Giáo viên › Trang danh sách (gv_* options).
  *
  * @package tcc
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$tcc_chips    = get_terms(
+	array(
+		'taxonomy'   => 'chuyen_mon',
+		'hide_empty' => true,
+		'orderby'    => 'term_id', // Creation order (the importer creates them in Demo E order).
+	)
+);
+$tcc_chips    = is_array( $tcc_chips ) ? $tcc_chips : array();
+$tcc_criteria = tcc_rows( 'gv_criteria', 'option' );
+
+get_template_part(
+	'template-parts/page-hero',
+	null,
+	array(
+		'crumbs'  => tcc_page_id( 'gioi-thieu' ) ? array( array( get_the_title( tcc_page_id( 'gioi-thieu' ) ), tcc_url( 'gioi-thieu' ) ) ) : array(),
+		'current' => __( 'Đội ngũ giáo viên', 'tcc' ),
+		'tag'     => array( '老师', 'lǎoshī' ),
+		'title'   => tcc_opt( 'gv_hero_title', __( 'Đội ngũ giáo viên', 'tcc' ) ),
+		'lead'    => tcc_opt( 'gv_hero_lead' ),
+		'word'    => array( tcc_opt( 'gv_hero_han' ), tcc_opt( 'gv_hero_pinyin' ), tcc_opt( 'gv_hero_vi' ) ),
+	)
+);
 ?>
-<section class="page-hero"><div class="wrap ph-grid"><div class="ph-copy"><p class="crumbs"><a href="<?php echo esc_url( tcc_url( 'index' ) ); ?>">Trang chủ</a> / <a href="<?php echo esc_url( tcc_url( 'gioi-thieu' ) ); ?>">Giới thiệu</a> / <span aria-current="page">Đội ngũ giáo viên</span></p><p class="e-ph-tag"><span class="e-tag"><b lang="zh">老师</b>lǎoshī</span></p><h1>Truyền cảm hứng, dẫn lối thành công</h1><p>Đằng sau hành trình tiến bộ của học viên là đội ngũ bảo trợ học thuật và giáo viên giàu chuyên môn, tận tâm và không ngừng đổi mới phương pháp giảng dạy.</p></div><div class="ph-word" aria-hidden="true"><div class="ph-cells"><div class="tzg"><span>老</span></div><div class="tzg fill-gold"><span>师</span></div></div><span class="py">lǎoshī</span><span class="vi">Giáo viên</span></div></div></section>
 
 <section class="band x-sec"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Bảo trợ học thuật &amp; giáo viên 5 sao</p><h2>Thạc sĩ, Tiến sĩ Hán ngữ trực tiếp đứng lớp</h2><p>Giỏi tiếng Trung là nền tảng. Biết cách truyền đạt mới tạo nên người thầy giỏi.</p></div>
-  <div class="x-chips" data-chips="people" role="group" aria-label="Lọc giáo viên">
-    <button type="button" data-chip="all" aria-pressed="true">Tất cả</button>
-    <button type="button" data-chip="base" aria-pressed="false">Nền tảng</button>
-    <button type="button" data-chip="exam" aria-pressed="false">Luyện thi HSK – HSKK</button>
-    <button type="button" data-chip="talk" aria-pressed="false">Giao tiếp</button>
-    <button type="button" data-chip="work" aria-pressed="false">Công sở &amp; doanh nghiệp</button>
-    <button type="button" data-chip="kids" aria-pressed="false">Trẻ em</button>
+  <div class="sec-head"><?php if ( tcc_opt( 'gv_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( tcc_opt( 'gv_eyebrow' ) ); ?></p><?php endif; ?><?php if ( tcc_opt( 'gv_title' ) ) : ?><h2><?php echo esc_html( tcc_opt( 'gv_title' ) ); ?></h2><?php endif; ?><?php if ( tcc_opt( 'gv_intro' ) ) : ?><p><?php echo esc_html( tcc_opt( 'gv_intro' ) ); ?></p><?php endif; ?></div>
+  <?php if ( count( $tcc_chips ) > 1 ) : ?>
+  <div class="x-chips" data-chips="people" role="group" aria-label="<?php esc_attr_e( 'Lọc giáo viên', 'tcc' ); ?>">
+    <button type="button" data-chip="all" aria-pressed="true"><?php esc_html_e( 'Tất cả', 'tcc' ); ?></button>
+    <?php foreach ( $tcc_chips as $tcc_term ) : ?>
+    <button type="button" data-chip="<?php echo esc_attr( $tcc_term->slug ); ?>" aria-pressed="false"><?php echo esc_html( $tcc_term->name ); ?></button>
+    <?php endforeach; ?>
   </div>
+  <?php endif; ?>
   <div class="x-people" id="people">
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="exam"><div class="x-portrait"><span class="x-tag gold">Giám đốc học thuật</span><img src="<?php echo esc_url( tcc_asset( 'img/p/t1.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>TS. Nguyễn Minh Thư</h3><span class="x-role">Giám đốc học thuật · Tiến sĩ Hán ngữ</span><p>Xây dựng giáo trình chuẩn HSK 3.0, phụ trách lớp HSK 5–6.</p><div class="x-pills"><span>HSK 5–6</span><span>Học thuật</span></div></div></a>
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="base"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t2.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Trần Hoài An</h3><span class="x-role">Thạc sĩ Hán ngữ · HSK 6</span><p>Phát âm, thanh điệu và lớp nền tảng cho người mới.</p><div class="x-pills"><span>Pinyin</span><span>HSK 1–3</span></div></div></a>
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="exam"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t3.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Lê Gia Hân</h3><span class="x-role">Thạc sĩ Giáo dục Hán ngữ</span><p>Luyện thi HSK 4–5 và HSKK trung cấp.</p><div class="x-pills"><span>HSK 4–5</span><span>HSKK</span></div></div></a>
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="work"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t4.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Phạm Đức Long</h3><span class="x-role">Thạc sĩ Ngôn ngữ Trung Quốc</span><p>Tiếng Trung thương mại, giao tiếp công sở và đàm phán.</p><div class="x-pills"><span>Công sở</span><span>Thương mại</span></div></div></a>
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="kids"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t5.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Vũ Thanh Mai</h3><span class="x-role">Thạc sĩ Hán ngữ quốc tế</span><p>Lớp trẻ em và CLB tiếng Trung trong trường học.</p><div class="x-pills"><span>Trẻ em</span><span>CLB</span></div></div></a>
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="work"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t6.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Đỗ Quang Huy</h3><span class="x-role">Thạc sĩ Biên – phiên dịch</span><p>Phiên dịch, tiếng Trung doanh nghiệp theo ngành.</p><div class="x-pills"><span>Doanh nghiệp</span><span>Biên dịch</span></div></div></a>
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="talk"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t7.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Hoàng Ngọc Ánh</h3><span class="x-role">Thạc sĩ Hán ngữ · HSKK cao cấp</span><p>Giao tiếp phản xạ và luyện thi HSKK.</p><div class="x-pills"><span>Giao tiếp</span><span>HSKK</span></div></div></a>
-      <a class="x-person" href="<?php echo esc_url( tcc_url( 'giao-vien-chi-tiet' ) ); ?>" data-cat="exam"><div class="x-portrait"><img src="<?php echo esc_url( tcc_asset( 'img/p/t8.jpg' ) ); ?>" alt="Ảnh minh hoạ giáo viên"></div><div class="x-card-body"><h3>ThS. Bùi Khánh Linh</h3><span class="x-role">Thạc sĩ Văn học Trung Quốc</span><p>Đọc hiểu, viết luận cho HSK 5–6.</p><div class="x-pills"><span>HSK 5–6</span><span>Viết</span></div></div></a>
+    <?php
+    if ( ! have_posts() ) {
+      tcc_empty_note( __( 'giáo viên', 'tcc' ) );
+    }
+    while ( have_posts() ) :
+      the_post();
+      $tcc_cats  = get_the_terms( get_the_ID(), 'chuyen_mon' );
+      $tcc_pills = array_slice( tcc_lines( tcc_field( 'teacher_pills' ) ), 0, 2 );
+      ?>
+      <a class="x-person" href="<?php the_permalink(); ?>" data-cat="<?php echo esc_attr( is_array( $tcc_cats ) ? implode( ' ', wp_list_pluck( $tcc_cats, 'slug' ) ) : '' ); ?>"><div class="x-portrait"><?php if ( tcc_field( 'teacher_tag' ) ) : ?><span class="x-tag gold"><?php echo esc_html( tcc_field( 'teacher_tag' ) ); ?></span><?php endif; ?><?php echo tcc_post_image( get_the_ID(), 'tcc-portrait', array( 'alt' => sprintf( __( 'Ảnh %s', 'tcc' ), get_the_title() ), 'loading' => 'lazy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div><div class="x-card-body"><h3><?php the_title(); ?></h3><?php if ( tcc_field( 'teacher_title' ) ) : ?><span class="x-role"><?php echo esc_html( tcc_field( 'teacher_title' ) ); ?></span><?php endif; ?><?php if ( has_excerpt() ) : ?><p><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?><?php if ( $tcc_pills ) : ?><div class="x-pills"><?php foreach ( $tcc_pills as $tcc_pill ) : ?><span><?php echo esc_html( $tcc_pill ); ?></span><?php endforeach; ?></div><?php endif; ?></div></a>
+    <?php endwhile; ?>
   </div>
   <?php tcc_sample_note( 'Hồ sơ giáo viên là thông tin mẫu để minh hoạ bố cục.' ); ?>
 </div></section>
 
+<?php if ( $tcc_criteria ) : ?>
 <section class="band band-soft x-sec"><div class="wrap">
-  <div class="sec-head"><p class="eyebrow">Tiêu chuẩn tuyển chọn</p><h2>Mỗi Coach đều qua 3 vòng</h2></div>
+  <?php if ( tcc_opt( 'gv_criteria_heading' ) ) : ?>
+  <div class="sec-head"><?php if ( tcc_opt( 'gv_criteria_eyebrow' ) ) : ?><p class="eyebrow"><?php echo esc_html( tcc_opt( 'gv_criteria_eyebrow' ) ); ?></p><?php endif; ?><h2><?php echo esc_html( tcc_opt( 'gv_criteria_heading' ) ); ?></h2></div>
+  <?php endif; ?>
   <div class="x-info" style="margin-top:0">
-    <div><b>Chuyên môn</b><span>Thạc sĩ Hán ngữ trở lên, chữ Hán và phát âm chuẩn.</span></div>
-    <div><b>Sư phạm</b><span>Dạy thử trước hội đồng học thuật, giải thích dễ hiểu cho người Việt.</span></div>
-    <div><b>Đồng hành</b><span>Theo sát tiến độ từng học viên, phản hồi sau mỗi bài kiểm tra.</span></div>
+    <?php foreach ( $tcc_criteria as $tcc_row ) : ?>
+    <div><b><?php echo esc_html( $tcc_row['title'] ); ?></b><span><?php echo esc_html( $tcc_row['text'] ); ?></span></div>
+    <?php endforeach; ?>
   </div>
 </div></section>
+<?php endif; ?>
 
 <?php get_template_part( 'template-parts/register' ); ?>
-
