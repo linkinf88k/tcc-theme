@@ -11,6 +11,19 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Whether the importer is offered (PLAN.md 4.4): not on production, so nobody fills the live site with
+ * sample teachers and classes by mistake. WordPress reports "production" when WP_ENVIRONMENT_TYPE is not set,
+ * so a staging server needs `define( 'WP_ENVIRONMENT_TYPE', 'staging' );` (LocalWP sets "local"), or
+ * `define( 'TCC_DEMO', true );` to force it.
+ */
+function tcc_demo_allowed() {
+	if ( defined( 'TCC_DEMO' ) ) {
+		return (bool) TCC_DEMO;
+	}
+	return 'production' !== wp_get_environment_type();
+}
+
+/**
  * Create or find a post by title.
  *
  * @param string $type  Post type.
@@ -211,17 +224,17 @@ function tcc_demo_resolve( $value ) {
  * Set SCF fields (keys field_tcc_<name>) that were never saved on this object. Never overwrites,
  * so client edits (even an emptied field) survive a second import.
  *
- * @param int|string $object Post ID or "option".
+ * @param int|string $target Post ID or "option".
  * @param array      $fields Field name => value.
  */
-function tcc_demo_set( $object, $fields ) {
+function tcc_demo_set( $target, $fields ) {
 	if ( ! function_exists( 'update_field' ) ) {
 		return;
 	}
 	foreach ( $fields as $name => $value ) {
-		$saved = 'option' === $object ? false !== get_option( 'options_' . $name ) : metadata_exists( 'post', $object, $name );
+		$saved = 'option' === $target ? false !== get_option( 'options_' . $name ) : metadata_exists( 'post', $target, $name );
 		if ( ! $saved ) {
-			update_field( 'field_tcc_' . $name, tcc_demo_resolve( $value ), $object );
+			update_field( 'field_tcc_' . $name, tcc_demo_resolve( $value ), $target );
 		}
 	}
 }
@@ -390,7 +403,7 @@ function tcc_demo_menu( $page_ids ) {
 	if ( ! $menu_id ) {
 		return;
 	}
-	$add = function ( $title, $args, $parent = 0 ) use ( $menu_id ) {
+	$add = function ( $title, $args, $parent_id = 0 ) use ( $menu_id ) {
 		return wp_update_nav_menu_item(
 			$menu_id,
 			0,
@@ -398,7 +411,7 @@ function tcc_demo_menu( $page_ids ) {
 				array(
 					'menu-item-title'     => $title,
 					'menu-item-status'    => 'publish',
-					'menu-item-parent-id' => $parent,
+					'menu-item-parent-id' => $parent_id,
 				),
 				$args
 			)
@@ -437,6 +450,9 @@ function tcc_demo_menu( $page_ids ) {
 add_action(
 	'admin_menu',
 	function () {
+		if ( ! tcc_demo_allowed() ) {
+			return;
+		}
 		add_theme_page( 'Dữ liệu mẫu TCC', 'Dữ liệu mẫu TCC', 'manage_options', 'tcc-demo', 'tcc_demo_screen' );
 	}
 );
@@ -446,7 +462,7 @@ add_action(
  */
 function tcc_demo_screen() {
 	$done = null;
-	if ( isset( $_POST['tcc_demo'] ) && check_admin_referer( 'tcc_demo' ) && current_user_can( 'manage_options' ) ) {
+	if ( isset( $_POST['tcc_demo'] ) && check_admin_referer( 'tcc_demo' ) && current_user_can( 'manage_options' ) && tcc_demo_allowed() ) {
 		$done = tcc_import_demo();
 	}
 	echo '<div class="wrap"><h1>Dữ liệu mẫu TCC</h1>';
@@ -464,6 +480,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	WP_CLI::add_command(
 		'tcc demo',
 		function () {
+			if ( ! tcc_demo_allowed() ) {
+				WP_CLI::error( 'Demo import is off on production. Set WP_ENVIRONMENT_TYPE to local/staging or define TCC_DEMO as true.' );
+			}
 			WP_CLI::success( sprintf( 'Imported %d items.', tcc_import_demo() ) );
 		}
 	);

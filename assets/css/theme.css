@@ -38,3 +38,6 @@ body.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
 
 /* Home results: video card hidden in the Customizer, let the testimonial slider use the full width. */
 .c-reviews.e-no-video { grid-template-columns: 1fr; }
+
+/* Schedule: full class (0 seats) keeps the "Đăng ký" label but cannot be clicked (PLAN.md D6, cards/class.php). */
+.e-class .btn.is-full { opacity: .45; cursor: not-allowed; pointer-events: none; }

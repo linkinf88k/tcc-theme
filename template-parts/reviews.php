@@ -32,6 +32,10 @@ if ( ! $tcc_stories->have_posts() && ! $tcc_video ) {
 	tcc_empty_note( __( 'câu chuyện học viên', 'tcc' ) );
 	return;
 }
+if ( ! $tcc_stories->have_posts() ) {
+	// Video only: the slider is hidden, tell editors why (PLAN.md 4.3).
+	tcc_empty_note( __( 'câu chuyện học viên có "Cảm nhận ngắn"', 'tcc' ) );
+}
 ?>
 <div class="c-reviews<?php echo $tcc_video && $tcc_stories->have_posts() ? '' : ' e-no-video'; ?>">
       <?php if ( $tcc_stories->have_posts() ) : ?>
@@ -53,16 +57,16 @@ if ( ! $tcc_stories->have_posts() && ! $tcc_video ) {
           ?>
         </div>
         <div class="c-slider-nav">
-          <button type="button" class="c-arrow" data-prev aria-label="Cảm nhận trước"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="c-arrow" data-prev aria-label="Cảm nhận trước"><?php echo tcc_icon( 'prev' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
           <div class="c-dots" data-dots></div>
-          <button type="button" class="c-arrow" data-next aria-label="Cảm nhận tiếp theo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="button" class="c-arrow" data-next aria-label="Cảm nhận tiếp theo"><?php echo tcc_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
         </div>
       </div>
       <?php endif; ?>
       <?php if ( $tcc_video ) : ?>
       <a class="c-video" href="<?php echo esc_url( tcc_mod( 'results', 'video_url' ) ); ?>">
         <?php echo tcc_mod_img( 'results', 'video_image', array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in tcc_mod_img(). ?>
-        <span class="c-play"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg></span>
+        <span class="c-play"><?php echo tcc_icon( 'play' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
         <span class="c-video-cap"><b><?php echo esc_html( $tcc_video ); ?></b><?php if ( tcc_mod( 'results', 'video_meta' ) ) : ?><small><?php echo esc_html( tcc_mod( 'results', 'video_meta' ) ); ?></small><?php endif; ?></span>
       </a>
       <?php endif; ?>
